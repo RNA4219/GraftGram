@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "elapsed_sec": 71.19,
+  "kernel_report": {
+    "direct_kernel_max_abs_diff": 0.0,
+    "d2_non_selected_bias_leak": 0.0,
+    "value_proj_bias_l2": 25.09833
+  },
+  "g0_a_repeat": {
+    "tok_mismatches": 0,
+    "max_logprob_diff": 0.0
+  },
+  "g1_c_alpha0_vs_a": {
+    "tok_mismatches": 0,
+    "max_logprob_diff": 0.0
+  },
+  "g2_g3_c_vs_d1": {
+    "tok_mismatches": 0,
+    "max_logprob_diff": 0.0,
+    "c_hy_read_bytes": 4501504,
+    "c_ds_read_bytes": 5517312,
+    "d1_hy_read_bytes": 4501504,
+    "d1_ds_read_bytes": 5517312,
+    "c_first_record": {
+      "mode": "C",
+      "hy_start_ns": 676192229024919,
+      "hy_end_ns": 676192230774036,
+      "ds_start_ns": 676192228921812,
+      "ds_end_ns": 676192230912009
+    },
+    "d1_first_record": {
+      "mode": "D-1",
+      "hy_start_ns": 676193343681995,
+      "hy_end_ns": 676193346844744,
+      "ds_start_ns": 676193346862873,
+      "ds_end_ns": 676193348464833
+    }
+  },
+  "g6_a_cycle_restore": {
+    "tok_mismatches": 0,
+    "max_logprob_diff": 0.0
+  },
+  "g5_breakable_cg_vs_eager_same_chunk256": {
+    "A": {
+      "tok_mismatches": 0,
+      "max_logprob_diff": 0.0
+    },
+    "D-2": {
+      "tok_mismatches": 0,
+      "max_logprob_diff": 0.0
+    }
+  },
+  "g4_chunk256_vs_chunk16_fp8_ds_mla": {
+    "A": {
+      "tok_mismatches": 0,
+      "max_logprob_diff": 0.062744140625
+    },
+    "D-2": {
+      "tok_mismatches": 0,
+      "max_logprob_diff": 0.05611419677734375
+    }
+  },
+  "d2_telemetry": {
+    "hy_selected_positions": 43,
+    "ds_selected_positions": 35,
+    "ds_incomplete_utf8_withheld": 2,
+    "min_mem_available_gib": 31.2255,
+    "max_swap_delta_mib": 0.0
+  },
+  "sample_ttft_s": -1797476864.669937
+}

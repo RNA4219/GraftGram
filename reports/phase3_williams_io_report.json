@@ -1,0 +1,1555 @@
+{
+  "schema": "hy4-phase3-williams-io-report/v1",
+  "elapsed_sec": 678.58,
+  "engine_load_sec": 147.62,
+  "williams_6x6_matrix": [
+    [
+      "A0",
+      "A",
+      "D-2",
+      "B",
+      "D-1",
+      "C"
+    ],
+    [
+      "A",
+      "B",
+      "A0",
+      "C",
+      "D-2",
+      "D-1"
+    ],
+    [
+      "B",
+      "C",
+      "A",
+      "D-1",
+      "A0",
+      "D-2"
+    ],
+    [
+      "C",
+      "D-1",
+      "B",
+      "D-2",
+      "A",
+      "A0"
+    ],
+    [
+      "D-1",
+      "D-2",
+      "C",
+      "A0",
+      "B",
+      "A"
+    ],
+    [
+      "D-2",
+      "A0",
+      "D-1",
+      "A",
+      "C",
+      "B"
+    ]
+  ],
+  "parity_42layer_gates": {
+    "c_alpha0_vs_a_max_logprob_diff": 0.0,
+    "mode_switch_cycle_restore_diff": 0.0,
+    "cycle_switches": [
+      {
+        "mode": "A0",
+        "switch_ms": 187.932,
+        "first_4_tokens": [
+          2547,
+          390,
+          80383,
+          220
+        ]
+      },
+      {
+        "mode": "B",
+        "switch_ms": 272.447,
+        "first_4_tokens": [
+          2547,
+          390,
+          80383,
+          220
+        ]
+      },
+      {
+        "mode": "C",
+        "switch_ms": 299.23,
+        "first_4_tokens": [
+          2547,
+          390,
+          80383,
+          220
+        ]
+      },
+      {
+        "mode": "D-1",
+        "switch_ms": 265.861,
+        "first_4_tokens": [
+          2547,
+          390,
+          80383,
+          220
+        ]
+      },
+      {
+        "mode": "D-2",
+        "switch_ms": 281.55,
+        "first_4_tokens": [
+          2547,
+          390,
+          80383,
+          220
+        ]
+      },
+      {
+        "mode": "A",
+        "switch_ms": 10.447,
+        "first_4_tokens": [
+          2547,
+          390,
+          80383,
+          220
+        ]
+      }
+    ]
+  },
+  "resident_1m_context_feasibility": {
+    "target_context_per_slot": 524288,
+    "target_slots": 2,
+    "total_tokens": 1048576,
+    "num_sparse_indexpool_layers": 12,
+    "num_swa_512_layers": 30,
+    "sliding_window": 512,
+    "kv_1m_gib_with_swa_reclamation": 9.647,
+    "kv_1m_gib_without_swa_reclamation": 28.828,
+    "recommended_fixed_kv_reservation_gib": 10.0,
+    "uma_headroom_for_ssd_page_cache_at_1m_gib": 12.52,
+    "physically_feasible_with_swa_reclamation": true,
+    "physically_feasible_without_swa_reclamation": false,
+    "live_32k_engine_kv_telemetry": {
+      "engine_load_sec": 147.62,
+      "num_gpu_blocks": 1065,
+      "block_size": 256,
+      "kv_cache_memory_bytes": 2684354560
+    }
+  },
+  "mode_summaries": {
+    "A0": {
+      "n_cells": 6,
+      "cold_ttft_p50_ms": 1262.12,
+      "cold_ttft_max_ms": 1993.28,
+      "warm_ttft_p50_ms": 1258.47,
+      "cold_tbt_p50_ms": 84.115,
+      "cold_tbt_max_ms": 84.308,
+      "warm_tbt_p50_ms": 84.115,
+      "cold_decode_tps_median": 11.889,
+      "warm_decode_tps_median": 11.889,
+      "cold_mean_hy_read_mb": 0.0,
+      "cold_mean_ds_read_mb": 0.0,
+      "warm_mean_total_read_mb": 0.0,
+      "cold_mean_dual_l1_overlap_ratio": 0.0,
+      "min_mem_available_gib": 11.8136,
+      "max_swap_delta_mib": 0.0
+    },
+    "A": {
+      "n_cells": 6,
+      "cold_ttft_p50_ms": 1417.18,
+      "cold_ttft_max_ms": 1446.21,
+      "warm_ttft_p50_ms": 1307.38,
+      "cold_tbt_p50_ms": 86.183,
+      "cold_tbt_max_ms": 86.552,
+      "warm_tbt_p50_ms": 85.799,
+      "cold_decode_tps_median": 11.603,
+      "warm_decode_tps_median": 11.655,
+      "cold_mean_hy_read_mb": 443.77,
+      "cold_mean_ds_read_mb": 0.0,
+      "warm_mean_total_read_mb": 0.0,
+      "cold_mean_dual_l1_overlap_ratio": 0.0,
+      "min_mem_available_gib": 12.0833,
+      "max_swap_delta_mib": 0.0
+    },
+    "B": {
+      "n_cells": 6,
+      "cold_ttft_p50_ms": 1574.76,
+      "cold_ttft_max_ms": 1608.91,
+      "warm_ttft_p50_ms": 1460.73,
+      "cold_tbt_p50_ms": 86.666,
+      "cold_tbt_max_ms": 86.871,
+      "warm_tbt_p50_ms": 86.05,
+      "cold_decode_tps_median": 11.539,
+      "warm_decode_tps_median": 11.621,
+      "cold_mean_hy_read_mb": 0.0,
+      "cold_mean_ds_read_mb": 124.42,
+      "warm_mean_total_read_mb": 0.0,
+      "cold_mean_dual_l1_overlap_ratio": 0.0,
+      "min_mem_available_gib": 12.2541,
+      "max_swap_delta_mib": 0.0
+    },
+    "C": {
+      "n_cells": 6,
+      "cold_ttft_p50_ms": 1731.67,
+      "cold_ttft_max_ms": 1760.02,
+      "warm_ttft_p50_ms": 1498.41,
+      "cold_tbt_p50_ms": 89.212,
+      "cold_tbt_max_ms": 89.723,
+      "warm_tbt_p50_ms": 88.572,
+      "cold_decode_tps_median": 11.209,
+      "warm_decode_tps_median": 11.29,
+      "cold_mean_hy_read_mb": 441.63,
+      "cold_mean_ds_read_mb": 124.46,
+      "warm_mean_total_read_mb": 0.0,
+      "cold_mean_dual_l1_overlap_ratio": 0.088,
+      "min_mem_available_gib": 12.2955,
+      "max_swap_delta_mib": 0.0
+    },
+    "D-1": {
+      "n_cells": 6,
+      "cold_ttft_p50_ms": 1712.2,
+      "cold_ttft_max_ms": 1739.63,
+      "warm_ttft_p50_ms": 1497.63,
+      "cold_tbt_p50_ms": 88.548,
+      "cold_tbt_max_ms": 89.024,
+      "warm_tbt_p50_ms": 88.014,
+      "cold_decode_tps_median": 11.294,
+      "warm_decode_tps_median": 11.362,
+      "cold_mean_hy_read_mb": 441.63,
+      "cold_mean_ds_read_mb": 124.46,
+      "warm_mean_total_read_mb": 0.0,
+      "cold_mean_dual_l1_overlap_ratio": 0.0,
+      "min_mem_available_gib": 12.4252,
+      "max_swap_delta_mib": 0.0
+    },
+    "D-2": {
+      "n_cells": 6,
+      "cold_ttft_p50_ms": 1693.74,
+      "cold_ttft_max_ms": 2466.55,
+      "warm_ttft_p50_ms": 1405.42,
+      "cold_tbt_p50_ms": 87.034,
+      "cold_tbt_max_ms": 87.654,
+      "warm_tbt_p50_ms": 86.879,
+      "cold_decode_tps_median": 11.489,
+      "warm_decode_tps_median": 11.511,
+      "cold_mean_hy_read_mb": 234.24,
+      "cold_mean_ds_read_mb": 67.86,
+      "warm_mean_total_read_mb": 0.0,
+      "cold_mean_dual_l1_overlap_ratio": 0.0,
+      "min_mem_available_gib": 12.3273,
+      "max_swap_delta_mib": 0.0
+    }
+  },
+  "cells": [
+    {
+      "seq_idx": 0,
+      "period_idx": 0,
+      "domain": "Finance",
+      "prompt_len": 2050,
+      "mode": "A0",
+      "cold": {
+        "ttft_ms": 1993.28,
+        "mean_tbt_ms": 83.303,
+        "decode_tps": 12.004,
+        "wall_s": 7.2436,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 0.0,
+        "ds_l1_ms_sum": 0.0,
+        "dual_l1_overlap": {
+          "records": 0,
+          "mean_overlap_ratio": 0.0,
+          "serial_barrier_violations": 0
+        },
+        "min_mem_available_gib": 11.8136,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1247.25,
+        "mean_tbt_ms": 83.345,
+        "decode_tps": 11.998,
+        "wall_s": 6.5007,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 0.0,
+        "ds_l1_ms_sum": 0.0,
+        "min_mem_available_gib": 12.0387,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 0,
+      "period_idx": 1,
+      "domain": "Finance",
+      "prompt_len": 2050,
+      "mode": "A",
+      "cold": {
+        "ttft_ms": 1418.9,
+        "mean_tbt_ms": 85.35,
+        "decode_tps": 11.716,
+        "wall_s": 6.7981,
+        "hy_read_bytes": 441311232,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 141.05,
+        "ds_l1_ms_sum": 0.0,
+        "dual_l1_overlap": {
+          "records": 0,
+          "mean_overlap_ratio": 0.0,
+          "serial_barrier_violations": 0
+        },
+        "min_mem_available_gib": 12.0833,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1298.48,
+        "mean_tbt_ms": 85.197,
+        "decode_tps": 11.738,
+        "wall_s": 6.6683,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 18.77,
+        "ds_l1_ms_sum": 0.0,
+        "min_mem_available_gib": 12.2749,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 0,
+      "period_idx": 2,
+      "domain": "Finance",
+      "prompt_len": 2050,
+      "mode": "D-2",
+      "cold": {
+        "ttft_ms": 1680.68,
+        "mean_tbt_ms": 86.602,
+        "decode_tps": 11.547,
+        "wall_s": 7.1398,
+        "hy_read_bytes": 235139072,
+        "ds_read_bytes": 69246976,
+        "hy_l1_ms_sum": 80.44,
+        "ds_l1_ms_sum": 270.42,
+        "dual_l1_overlap": {
+          "records": 0,
+          "mean_overlap_ratio": 0.0,
+          "serial_barrier_violations": 0
+        },
+        "min_mem_available_gib": 12.3273,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1392.44,
+        "mean_tbt_ms": 86.023,
+        "decode_tps": 11.625,
+        "wall_s": 6.8143,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 9.73,
+        "ds_l1_ms_sum": 28.51,
+        "min_mem_available_gib": 12.5098,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 0,
+      "period_idx": 3,
+      "domain": "Finance",
+      "prompt_len": 2050,
+      "mode": "B",
+      "cold": {
+        "ttft_ms": 1575.58,
+        "mean_tbt_ms": 85.882,
+        "decode_tps": 11.644,
+        "wall_s": 6.9885,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 126910464,
+        "hy_l1_ms_sum": 0.0,
+        "ds_l1_ms_sum": 167.7,
+        "dual_l1_overlap": {
+          "records": 0,
+          "mean_overlap_ratio": 0.0,
+          "serial_barrier_violations": 0
+        },
+        "min_mem_available_gib": 12.2541,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1458.03,
+        "mean_tbt_ms": 85.389,
+        "decode_tps": 11.711,
+        "wall_s": 6.8405,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 0.0,
+        "ds_l1_ms_sum": 35.53,
+        "min_mem_available_gib": 12.8455,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 0,
+      "period_idx": 4,
+      "domain": "Finance",
+      "prompt_len": 2050,
+      "mode": "D-1",
+      "cold": {
+        "ttft_ms": 1700.38,
+        "mean_tbt_ms": 87.932,
+        "decode_tps": 11.372,
+        "wall_s": 7.242,
+        "hy_read_bytes": 440672256,
+        "ds_read_bytes": 126894080,
+        "hy_l1_ms_sum": 140.52,
+        "ds_l1_ms_sum": 148.08,
+        "dual_l1_overlap": {
+          "records": 64,
+          "mean_overlap_ratio": 0.0,
+          "max_overlap_ratio": 0.0,
+          "non_serial_records": 0
+        },
+        "min_mem_available_gib": 12.4561,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1489.28,
+        "mean_tbt_ms": 87.407,
+        "decode_tps": 11.441,
+        "wall_s": 6.9986,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 18.45,
+        "ds_l1_ms_sum": 31.72,
+        "min_mem_available_gib": 12.5719,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 0,
+      "period_idx": 5,
+      "domain": "Finance",
+      "prompt_len": 2050,
+      "mode": "C",
+      "cold": {
+        "ttft_ms": 1756.09,
+        "mean_tbt_ms": 88.917,
+        "decode_tps": 11.246,
+        "wall_s": 7.3604,
+        "hy_read_bytes": 440672256,
+        "ds_read_bytes": 126894080,
+        "hy_l1_ms_sum": 301.29,
+        "ds_l1_ms_sum": 313.15,
+        "dual_l1_overlap": {
+          "records": 64,
+          "mean_overlap_ratio": 0.0967,
+          "max_overlap_ratio": 0.9039,
+          "non_serial_records": 64
+        },
+        "min_mem_available_gib": 12.3182,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1493.27,
+        "mean_tbt_ms": 88.211,
+        "decode_tps": 11.336,
+        "wall_s": 7.0534,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 31.77,
+        "ds_l1_ms_sum": 47.33,
+        "min_mem_available_gib": 12.7681,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 1,
+      "period_idx": 0,
+      "domain": "Health",
+      "prompt_len": 2054,
+      "mode": "A",
+      "cold": {
+        "ttft_ms": 1411.9,
+        "mean_tbt_ms": 85.689,
+        "decode_tps": 11.67,
+        "wall_s": 6.8131,
+        "hy_read_bytes": 433131520,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 135.71,
+        "ds_l1_ms_sum": 0.0,
+        "dual_l1_overlap": {
+          "records": 0,
+          "mean_overlap_ratio": 0.0,
+          "serial_barrier_violations": 0
+        },
+        "min_mem_available_gib": 12.966,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1301.2,
+        "mean_tbt_ms": 85.33,
+        "decode_tps": 11.719,
+        "wall_s": 6.68,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 17.87,
+        "ds_l1_ms_sum": 0.0,
+        "min_mem_available_gib": 13.0615,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 1,
+      "period_idx": 1,
+      "domain": "Health",
+      "prompt_len": 2054,
+      "mode": "B",
+      "cold": {
+        "ttft_ms": 1562.97,
+        "mean_tbt_ms": 86.116,
+        "decode_tps": 11.612,
+        "wall_s": 6.9916,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 119750656,
+        "hy_l1_ms_sum": 0.0,
+        "ds_l1_ms_sum": 158.71,
+        "dual_l1_overlap": {
+          "records": 0,
+          "mean_overlap_ratio": 0.0,
+          "serial_barrier_violations": 0
+        },
+        "min_mem_available_gib": 12.6848,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1459.58,
+        "mean_tbt_ms": 85.594,
+        "decode_tps": 11.683,
+        "wall_s": 6.8543,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 0.0,
+        "ds_l1_ms_sum": 31.47,
+        "min_mem_available_gib": 13.0922,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 1,
+      "period_idx": 2,
+      "domain": "Health",
+      "prompt_len": 2054,
+      "mode": "A0",
+      "cold": {
+        "ttft_ms": 1257.07,
+        "mean_tbt_ms": 83.755,
+        "decode_tps": 11.94,
+        "wall_s": 6.5364,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 0.0,
+        "ds_l1_ms_sum": 0.0,
+        "dual_l1_overlap": {
+          "records": 0,
+          "mean_overlap_ratio": 0.0,
+          "serial_barrier_violations": 0
+        },
+        "min_mem_available_gib": 13.164,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1258.15,
+        "mean_tbt_ms": 83.776,
+        "decode_tps": 11.937,
+        "wall_s": 6.5388,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 0.0,
+        "ds_l1_ms_sum": 0.0,
+        "min_mem_available_gib": 13.3337,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 1,
+      "period_idx": 3,
+      "domain": "Health",
+      "prompt_len": 2054,
+      "mode": "C",
+      "cold": {
+        "ttft_ms": 1707.59,
+        "mean_tbt_ms": 89.506,
+        "decode_tps": 11.172,
+        "wall_s": 7.3497,
+        "hy_read_bytes": 430747648,
+        "ds_read_bytes": 118689792,
+        "hy_l1_ms_sum": 274.54,
+        "ds_l1_ms_sum": 293.04,
+        "dual_l1_overlap": {
+          "records": 64,
+          "mean_overlap_ratio": 0.1141,
+          "max_overlap_ratio": 0.9907,
+          "non_serial_records": 64
+        },
+        "min_mem_available_gib": 12.9371,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1491.29,
+        "mean_tbt_ms": 88.72,
+        "decode_tps": 11.271,
+        "wall_s": 7.0838,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 34.57,
+        "ds_l1_ms_sum": 43.19,
+        "min_mem_available_gib": 12.98,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 1,
+      "period_idx": 4,
+      "domain": "Health",
+      "prompt_len": 2054,
+      "mode": "D-2",
+      "cold": {
+        "ttft_ms": 1714.43,
+        "mean_tbt_ms": 86.851,
+        "decode_tps": 11.514,
+        "wall_s": 7.188,
+        "hy_read_bytes": 231223296,
+        "ds_read_bytes": 66183168,
+        "hy_l1_ms_sum": 121.33,
+        "ds_l1_ms_sum": 258.89,
+        "dual_l1_overlap": {
+          "records": 0,
+          "mean_overlap_ratio": 0.0,
+          "serial_barrier_violations": 0
+        },
+        "min_mem_available_gib": 12.4844,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1406.83,
+        "mean_tbt_ms": 86.888,
+        "decode_tps": 11.509,
+        "wall_s": 6.8835,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 9.78,
+        "ds_l1_ms_sum": 28.93,
+        "min_mem_available_gib": 12.8266,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 1,
+      "period_idx": 5,
+      "domain": "Health",
+      "prompt_len": 2054,
+      "mode": "D-1",
+      "cold": {
+        "ttft_ms": 1739.63,
+        "mean_tbt_ms": 89.024,
+        "decode_tps": 11.233,
+        "wall_s": 7.3503,
+        "hy_read_bytes": 430747648,
+        "ds_read_bytes": 118689792,
+        "hy_l1_ms_sum": 199.99,
+        "ds_l1_ms_sum": 140.83,
+        "dual_l1_overlap": {
+          "records": 64,
+          "mean_overlap_ratio": 0.0,
+          "max_overlap_ratio": 0.0,
+          "non_serial_records": 0
+        },
+        "min_mem_available_gib": 12.5762,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1499.49,
+        "mean_tbt_ms": 94.2,
+        "decode_tps": 10.616,
+        "wall_s": 7.4364,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 17.92,
+        "ds_l1_ms_sum": 31.02,
+        "min_mem_available_gib": 12.6007,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 2,
+      "period_idx": 0,
+      "domain": "Humanities and Social Sciences",
+      "prompt_len": 2052,
+      "mode": "B",
+      "cold": {
+        "ttft_ms": 1573.94,
+        "mean_tbt_ms": 86.553,
+        "decode_tps": 11.554,
+        "wall_s": 7.0296,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 125464576,
+        "hy_l1_ms_sum": 0.0,
+        "ds_l1_ms_sum": 166.14,
+        "dual_l1_overlap": {
+          "records": 0,
+          "mean_overlap_ratio": 0.0,
+          "serial_barrier_violations": 0
+        },
+        "min_mem_available_gib": 12.4494,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1461.88,
+        "mean_tbt_ms": 85.983,
+        "decode_tps": 11.63,
+        "wall_s": 6.8819,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 0.0,
+        "ds_l1_ms_sum": 35.56,
+        "min_mem_available_gib": 12.7475,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 2,
+      "period_idx": 1,
+      "domain": "Humanities and Social Sciences",
+      "prompt_len": 2052,
+      "mode": "C",
+      "cold": {
+        "ttft_ms": 1699.4,
+        "mean_tbt_ms": 88.557,
+        "decode_tps": 11.292,
+        "wall_s": 7.2817,
+        "hy_read_bytes": 454529024,
+        "ds_read_bytes": 125603840,
+        "hy_l1_ms_sum": 250.96,
+        "ds_l1_ms_sum": 259.85,
+        "dual_l1_overlap": {
+          "records": 64,
+          "mean_overlap_ratio": 0.0722,
+          "max_overlap_ratio": 0.9267,
+          "non_serial_records": 64
+        },
+        "min_mem_available_gib": 12.2955,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1496.33,
+        "mean_tbt_ms": 88.336,
+        "decode_tps": 11.32,
+        "wall_s": 7.0645,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 35.84,
+        "ds_l1_ms_sum": 44.79,
+        "min_mem_available_gib": 12.4188,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 2,
+      "period_idx": 2,
+      "domain": "Humanities and Social Sciences",
+      "prompt_len": 2052,
+      "mode": "A",
+      "cold": {
+        "ttft_ms": 1410.9,
+        "mean_tbt_ms": 86.088,
+        "decode_tps": 11.616,
+        "wall_s": 6.8362,
+        "hy_read_bytes": 454234112,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 131.86,
+        "ds_l1_ms_sum": 0.0,
+        "dual_l1_overlap": {
+          "records": 0,
+          "mean_overlap_ratio": 0.0,
+          "serial_barrier_violations": 0
+        },
+        "min_mem_available_gib": 12.8687,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1303.15,
+        "mean_tbt_ms": 85.557,
+        "decode_tps": 11.688,
+        "wall_s": 6.6955,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 18.56,
+        "ds_l1_ms_sum": 0.0,
+        "min_mem_available_gib": 13.0466,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 2,
+      "period_idx": 3,
+      "domain": "Humanities and Social Sciences",
+      "prompt_len": 2052,
+      "mode": "D-1",
+      "cold": {
+        "ttft_ms": 1707.31,
+        "mean_tbt_ms": 87.956,
+        "decode_tps": 11.369,
+        "wall_s": 7.2502,
+        "hy_read_bytes": 454529024,
+        "ds_read_bytes": 125603840,
+        "hy_l1_ms_sum": 131.53,
+        "ds_l1_ms_sum": 149.36,
+        "dual_l1_overlap": {
+          "records": 64,
+          "mean_overlap_ratio": 0.0,
+          "max_overlap_ratio": 0.0,
+          "non_serial_records": 0
+        },
+        "min_mem_available_gib": 12.4252,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1493.08,
+        "mean_tbt_ms": 87.746,
+        "decode_tps": 11.396,
+        "wall_s": 7.0235,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 18.38,
+        "ds_l1_ms_sum": 32.75,
+        "min_mem_available_gib": 12.7667,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 2,
+      "period_idx": 4,
+      "domain": "Humanities and Social Sciences",
+      "prompt_len": 2052,
+      "mode": "A0",
+      "cold": {
+        "ttft_ms": 1251.79,
+        "mean_tbt_ms": 84.015,
+        "decode_tps": 11.903,
+        "wall_s": 6.5469,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 0.0,
+        "ds_l1_ms_sum": 0.0,
+        "dual_l1_overlap": {
+          "records": 0,
+          "mean_overlap_ratio": 0.0,
+          "serial_barrier_violations": 0
+        },
+        "min_mem_available_gib": 13.1492,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1252.93,
+        "mean_tbt_ms": 83.973,
+        "decode_tps": 11.909,
+        "wall_s": 6.5456,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 0.0,
+        "ds_l1_ms_sum": 0.0,
+        "min_mem_available_gib": 13.3449,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 2,
+      "period_idx": 5,
+      "domain": "Humanities and Social Sciences",
+      "prompt_len": 2052,
+      "mode": "D-2",
+      "cold": {
+        "ttft_ms": 1692.55,
+        "mean_tbt_ms": 86.946,
+        "decode_tps": 11.501,
+        "wall_s": 7.1722,
+        "hy_read_bytes": 236630016,
+        "ds_read_bytes": 67833856,
+        "hy_l1_ms_sum": 86.1,
+        "ds_l1_ms_sum": 263.48,
+        "dual_l1_overlap": {
+          "records": 0,
+          "mean_overlap_ratio": 0.0,
+          "serial_barrier_violations": 0
+        },
+        "min_mem_available_gib": 12.9644,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1398.9,
+        "mean_tbt_ms": 87.016,
+        "decode_tps": 11.492,
+        "wall_s": 6.8836,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 9.89,
+        "ds_l1_ms_sum": 27.64,
+        "min_mem_available_gib": 12.9868,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 3,
+      "period_idx": 0,
+      "domain": "Law",
+      "prompt_len": 2055,
+      "mode": "C",
+      "cold": {
+        "ttft_ms": 1760.02,
+        "mean_tbt_ms": 88.918,
+        "decode_tps": 11.246,
+        "wall_s": 7.3639,
+        "hy_read_bytes": 433704960,
+        "ds_read_bytes": 127655936,
+        "hy_l1_ms_sum": 281.11,
+        "ds_l1_ms_sum": 303.82,
+        "dual_l1_overlap": {
+          "records": 64,
+          "mean_overlap_ratio": 0.118,
+          "max_overlap_ratio": 0.883,
+          "non_serial_records": 64
+        },
+        "min_mem_available_gib": 12.3857,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1503.19,
+        "mean_tbt_ms": 88.593,
+        "decode_tps": 11.288,
+        "wall_s": 7.0867,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 31.85,
+        "ds_l1_ms_sum": 48.3,
+        "min_mem_available_gib": 12.7708,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 3,
+      "period_idx": 1,
+      "domain": "Law",
+      "prompt_len": 2055,
+      "mode": "D-1",
+      "cold": {
+        "ttft_ms": 1713.2,
+        "mean_tbt_ms": 88.601,
+        "decode_tps": 11.287,
+        "wall_s": 7.2973,
+        "hy_read_bytes": 433704960,
+        "ds_read_bytes": 127655936,
+        "hy_l1_ms_sum": 138.15,
+        "ds_l1_ms_sum": 150.42,
+        "dual_l1_overlap": {
+          "records": 64,
+          "mean_overlap_ratio": 0.0,
+          "max_overlap_ratio": 0.0,
+          "non_serial_records": 0
+        },
+        "min_mem_available_gib": 12.7222,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1501.95,
+        "mean_tbt_ms": 88.024,
+        "decode_tps": 11.361,
+        "wall_s": 7.0501,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 17.97,
+        "ds_l1_ms_sum": 32.18,
+        "min_mem_available_gib": 12.9815,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 3,
+      "period_idx": 2,
+      "domain": "Law",
+      "prompt_len": 2055,
+      "mode": "B",
+      "cold": {
+        "ttft_ms": 1608.91,
+        "mean_tbt_ms": 86.852,
+        "decode_tps": 11.514,
+        "wall_s": 7.0838,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 126840832,
+        "hy_l1_ms_sum": 0.0,
+        "ds_l1_ms_sum": 204.74,
+        "dual_l1_overlap": {
+          "records": 0,
+          "mean_overlap_ratio": 0.0,
+          "serial_barrier_violations": 0
+        },
+        "min_mem_available_gib": 12.5652,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1471.21,
+        "mean_tbt_ms": 86.118,
+        "decode_tps": 11.612,
+        "wall_s": 6.8991,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 0.0,
+        "ds_l1_ms_sum": 35.29,
+        "min_mem_available_gib": 13.0109,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 3,
+      "period_idx": 3,
+      "domain": "Law",
+      "prompt_len": 2055,
+      "mode": "D-2",
+      "cold": {
+        "ttft_ms": 1686.5,
+        "mean_tbt_ms": 87.122,
+        "decode_tps": 11.478,
+        "wall_s": 7.1779,
+        "hy_read_bytes": 231448576,
+        "ds_read_bytes": 69177344,
+        "hy_l1_ms_sum": 85.22,
+        "ds_l1_ms_sum": 267.32,
+        "dual_l1_overlap": {
+          "records": 0,
+          "mean_overlap_ratio": 0.0,
+          "serial_barrier_violations": 0
+        },
+        "min_mem_available_gib": 12.6969,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1404.99,
+        "mean_tbt_ms": 86.869,
+        "decode_tps": 11.512,
+        "wall_s": 6.8803,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 10.12,
+        "ds_l1_ms_sum": 28.23,
+        "min_mem_available_gib": 12.7862,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 3,
+      "period_idx": 4,
+      "domain": "Law",
+      "prompt_len": 2055,
+      "mode": "A",
+      "cold": {
+        "ttft_ms": 1415.46,
+        "mean_tbt_ms": 86.278,
+        "decode_tps": 11.59,
+        "wall_s": 6.8541,
+        "hy_read_bytes": 433160192,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 134.55,
+        "ds_l1_ms_sum": 0.0,
+        "dual_l1_overlap": {
+          "records": 0,
+          "mean_overlap_ratio": 0.0,
+          "serial_barrier_violations": 0
+        },
+        "min_mem_available_gib": 12.9981,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1313.18,
+        "mean_tbt_ms": 86.105,
+        "decode_tps": 11.614,
+        "wall_s": 6.7397,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 18.11,
+        "ds_l1_ms_sum": 0.0,
+        "min_mem_available_gib": 13.0832,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 3,
+      "period_idx": 5,
+      "domain": "Law",
+      "prompt_len": 2055,
+      "mode": "A0",
+      "cold": {
+        "ttft_ms": 1265.21,
+        "mean_tbt_ms": 84.215,
+        "decode_tps": 11.874,
+        "wall_s": 6.574,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 0.0,
+        "ds_l1_ms_sum": 0.0,
+        "dual_l1_overlap": {
+          "records": 0,
+          "mean_overlap_ratio": 0.0,
+          "serial_barrier_violations": 0
+        },
+        "min_mem_available_gib": 13.335,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1262.26,
+        "mean_tbt_ms": 84.258,
+        "decode_tps": 11.868,
+        "wall_s": 6.5736,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 0.0,
+        "ds_l1_ms_sum": 0.0,
+        "min_mem_available_gib": 13.4873,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 4,
+      "period_idx": 0,
+      "domain": "Science Engineering and Mathematics",
+      "prompt_len": 2055,
+      "mode": "D-1",
+      "cold": {
+        "ttft_ms": 1725.78,
+        "mean_tbt_ms": 88.793,
+        "decode_tps": 11.262,
+        "wall_s": 7.3219,
+        "hy_read_bytes": 457789440,
+        "ds_read_bytes": 129490944,
+        "hy_l1_ms_sum": 143.87,
+        "ds_l1_ms_sum": 156.59,
+        "dual_l1_overlap": {
+          "records": 64,
+          "mean_overlap_ratio": 0.0,
+          "max_overlap_ratio": 0.0,
+          "non_serial_records": 0
+        },
+        "min_mem_available_gib": 12.8107,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1509.99,
+        "mean_tbt_ms": 88.563,
+        "decode_tps": 11.291,
+        "wall_s": 7.0919,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 19.51,
+        "ds_l1_ms_sum": 36.41,
+        "min_mem_available_gib": 12.9062,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 4,
+      "period_idx": 1,
+      "domain": "Science Engineering and Mathematics",
+      "prompt_len": 2055,
+      "mode": "D-2",
+      "cold": {
+        "ttft_ms": 1694.94,
+        "mean_tbt_ms": 87.391,
+        "decode_tps": 11.443,
+        "wall_s": 7.2033,
+        "hy_read_bytes": 242794496,
+        "ds_read_bytes": 69844992,
+        "hy_l1_ms_sum": 94.96,
+        "ds_l1_ms_sum": 265.2,
+        "dual_l1_overlap": {
+          "records": 0,
+          "mean_overlap_ratio": 0.0,
+          "serial_barrier_violations": 0
+        },
+        "min_mem_available_gib": 13.0633,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1405.86,
+        "mean_tbt_ms": 86.835,
+        "decode_tps": 11.516,
+        "wall_s": 6.8785,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 10.45,
+        "ds_l1_ms_sum": 27.68,
+        "min_mem_available_gib": 13.098,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 4,
+      "period_idx": 2,
+      "domain": "Science Engineering and Mathematics",
+      "prompt_len": 2055,
+      "mode": "C",
+      "cold": {
+        "ttft_ms": 1755.76,
+        "mean_tbt_ms": 89.723,
+        "decode_tps": 11.145,
+        "wall_s": 7.4108,
+        "hy_read_bytes": 457789440,
+        "ds_read_bytes": 129490944,
+        "hy_l1_ms_sum": 306.29,
+        "ds_l1_ms_sum": 307.4,
+        "dual_l1_overlap": {
+          "records": 64,
+          "mean_overlap_ratio": 0.0815,
+          "max_overlap_ratio": 0.9395,
+          "non_serial_records": 64
+        },
+        "min_mem_available_gib": 12.4827,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1500.49,
+        "mean_tbt_ms": 89.244,
+        "decode_tps": 11.205,
+        "wall_s": 7.1253,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 33.57,
+        "ds_l1_ms_sum": 48.79,
+        "min_mem_available_gib": 12.9,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 4,
+      "period_idx": 3,
+      "domain": "Science Engineering and Mathematics",
+      "prompt_len": 2055,
+      "mode": "A0",
+      "cold": {
+        "ttft_ms": 1262.04,
+        "mean_tbt_ms": 84.308,
+        "decode_tps": 11.861,
+        "wall_s": 6.576,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 0.0,
+        "ds_l1_ms_sum": 0.0,
+        "dual_l1_overlap": {
+          "records": 0,
+          "mean_overlap_ratio": 0.0,
+          "serial_barrier_violations": 0
+        },
+        "min_mem_available_gib": 13.19,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1263.49,
+        "mean_tbt_ms": 84.285,
+        "decode_tps": 11.865,
+        "wall_s": 6.5757,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 0.0,
+        "ds_l1_ms_sum": 0.0,
+        "min_mem_available_gib": 13.3493,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 4,
+      "period_idx": 4,
+      "domain": "Science Engineering and Mathematics",
+      "prompt_len": 2055,
+      "mode": "B",
+      "cold": {
+        "ttft_ms": 1591.19,
+        "mean_tbt_ms": 86.871,
+        "decode_tps": 11.511,
+        "wall_s": 7.0662,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 129503232,
+        "hy_l1_ms_sum": 0.0,
+        "ds_l1_ms_sum": 173.58,
+        "dual_l1_overlap": {
+          "records": 0,
+          "mean_overlap_ratio": 0.0,
+          "serial_barrier_violations": 0
+        },
+        "min_mem_available_gib": 13.0719,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1474.3,
+        "mean_tbt_ms": 86.426,
+        "decode_tps": 11.571,
+        "wall_s": 6.9216,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 0.0,
+        "ds_l1_ms_sum": 34.78,
+        "min_mem_available_gib": 13.159,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 4,
+      "period_idx": 5,
+      "domain": "Science Engineering and Mathematics",
+      "prompt_len": 2055,
+      "mode": "A",
+      "cold": {
+        "ttft_ms": 1421.51,
+        "mean_tbt_ms": 86.552,
+        "decode_tps": 11.554,
+        "wall_s": 6.8766,
+        "hy_read_bytes": 459087872,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 142.76,
+        "ds_l1_ms_sum": 0.0,
+        "dual_l1_overlap": {
+          "records": 0,
+          "mean_overlap_ratio": 0.0,
+          "serial_barrier_violations": 0
+        },
+        "min_mem_available_gib": 13.167,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1311.92,
+        "mean_tbt_ms": 86.527,
+        "decode_tps": 11.557,
+        "wall_s": 6.7662,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 19.44,
+        "ds_l1_ms_sum": 0.0,
+        "min_mem_available_gib": 13.2096,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 5,
+      "period_idx": 0,
+      "domain": "Software Engineering",
+      "prompt_len": 2048,
+      "mode": "D-2",
+      "cold": {
+        "ttft_ms": 2466.55,
+        "mean_tbt_ms": 87.654,
+        "decode_tps": 11.408,
+        "wall_s": 7.9906,
+        "hy_read_bytes": 228220928,
+        "ds_read_bytes": 64884736,
+        "hy_l1_ms_sum": 111.69,
+        "ds_l1_ms_sum": 258.78,
+        "dual_l1_overlap": {
+          "records": 0,
+          "mean_overlap_ratio": 0.0,
+          "serial_barrier_violations": 0
+        },
+        "min_mem_available_gib": 12.3987,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1410.61,
+        "mean_tbt_ms": 86.952,
+        "decode_tps": 11.501,
+        "wall_s": 6.8915,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 9.76,
+        "ds_l1_ms_sum": 27.97,
+        "min_mem_available_gib": 12.5753,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 5,
+      "period_idx": 1,
+      "domain": "Software Engineering",
+      "prompt_len": 2048,
+      "mode": "A0",
+      "cold": {
+        "ttft_ms": 1262.19,
+        "mean_tbt_ms": 84.242,
+        "decode_tps": 11.871,
+        "wall_s": 6.572,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 0.0,
+        "ds_l1_ms_sum": 0.0,
+        "dual_l1_overlap": {
+          "records": 0,
+          "mean_overlap_ratio": 0.0,
+          "serial_barrier_violations": 0
+        },
+        "min_mem_available_gib": 12.9942,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1258.79,
+        "mean_tbt_ms": 84.328,
+        "decode_tps": 11.859,
+        "wall_s": 6.574,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 0.0,
+        "ds_l1_ms_sum": 0.0,
+        "min_mem_available_gib": 13.166,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 5,
+      "period_idx": 2,
+      "domain": "Software Engineering",
+      "prompt_len": 2048,
+      "mode": "D-1",
+      "cold": {
+        "ttft_ms": 1711.19,
+        "mean_tbt_ms": 88.495,
+        "decode_tps": 11.3,
+        "wall_s": 7.2885,
+        "hy_read_bytes": 432328704,
+        "ds_read_bytes": 118452224,
+        "hy_l1_ms_sum": 131.61,
+        "ds_l1_ms_sum": 141.69,
+        "dual_l1_overlap": {
+          "records": 64,
+          "mean_overlap_ratio": 0.0,
+          "max_overlap_ratio": 0.0,
+          "non_serial_records": 0
+        },
+        "min_mem_available_gib": 12.8628,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1495.78,
+        "mean_tbt_ms": 88.004,
+        "decode_tps": 11.363,
+        "wall_s": 7.0425,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 17.84,
+        "ds_l1_ms_sum": 30.95,
+        "min_mem_available_gib": 12.9057,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 5,
+      "period_idx": 3,
+      "domain": "Software Engineering",
+      "prompt_len": 2048,
+      "mode": "A",
+      "cold": {
+        "ttft_ms": 1446.21,
+        "mean_tbt_ms": 86.312,
+        "decode_tps": 11.586,
+        "wall_s": 6.887,
+        "hy_read_bytes": 441671680,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 174.37,
+        "ds_l1_ms_sum": 0.0,
+        "dual_l1_overlap": {
+          "records": 0,
+          "mean_overlap_ratio": 0.0,
+          "serial_barrier_violations": 0
+        },
+        "min_mem_available_gib": 13.1278,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1311.6,
+        "mean_tbt_ms": 86.04,
+        "decode_tps": 11.622,
+        "wall_s": 6.7343,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 18.2,
+        "ds_l1_ms_sum": 0.0,
+        "min_mem_available_gib": 13.1936,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 5,
+      "period_idx": 4,
+      "domain": "Software Engineering",
+      "prompt_len": 2048,
+      "mode": "C",
+      "cold": {
+        "ttft_ms": 1698.62,
+        "mean_tbt_ms": 89.592,
+        "decode_tps": 11.162,
+        "wall_s": 7.3452,
+        "hy_read_bytes": 432328704,
+        "ds_read_bytes": 118452224,
+        "hy_l1_ms_sum": 273.23,
+        "ds_l1_ms_sum": 246.56,
+        "dual_l1_overlap": {
+          "records": 64,
+          "mean_overlap_ratio": 0.0455,
+          "max_overlap_ratio": 0.9364,
+          "non_serial_records": 64
+        },
+        "min_mem_available_gib": 12.5248,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1500.51,
+        "mean_tbt_ms": 88.55,
+        "decode_tps": 11.293,
+        "wall_s": 7.0819,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 32.25,
+        "ds_l1_ms_sum": 44.93,
+        "min_mem_available_gib": 12.8391,
+        "max_swap_delta_mib": 0.0
+      }
+    },
+    {
+      "seq_idx": 5,
+      "period_idx": 5,
+      "domain": "Software Engineering",
+      "prompt_len": 2048,
+      "mode": "B",
+      "cold": {
+        "ttft_ms": 1562.13,
+        "mean_tbt_ms": 86.779,
+        "decode_tps": 11.524,
+        "wall_s": 7.0317,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 118038528,
+        "hy_l1_ms_sum": 0.0,
+        "ds_l1_ms_sum": 149.15,
+        "dual_l1_overlap": {
+          "records": 0,
+          "mean_overlap_ratio": 0.0,
+          "serial_barrier_violations": 0
+        },
+        "min_mem_available_gib": 12.8097,
+        "max_swap_delta_mib": 0.0
+      },
+      "warm": {
+        "ttft_ms": 1458.87,
+        "mean_tbt_ms": 86.201,
+        "decode_tps": 11.601,
+        "wall_s": 6.8925,
+        "hy_read_bytes": 0,
+        "ds_read_bytes": 0,
+        "hy_l1_ms_sum": 0.0,
+        "ds_l1_ms_sum": 30.83,
+        "min_mem_available_gib": 12.8959,
+        "max_swap_delta_mib": 0.0
+      }
+    }
+  ]
+}

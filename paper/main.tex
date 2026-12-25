@@ -1,0 +1,289 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\emergencystretch=2em
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=blue!60!black,
+    urlcolor=blue!60!black
+}
+
+\title{\textbf{GraftGram: SSD-Backed Native and Cross-Model Engram Mounting ---\\
+A Nine-Mode Ablation on \texttt{Hy4.1-Flash}}}
+
+\author{
+  \texttt{RNA4219} \\
+  Independent Researcher \\
+  \texttt{https://github.com/RNA4219/GraftGram}
+}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+GraftGram evaluates whether pretrained conditional memory (Engram) tables can be served from NVMe SSDs and reused across model families without joint retraining of donor and recipient. Prior exploratory NemoSand results reported $60/128$ to $71/128$ on \texttt{AAII-128} (nominal $p=0.0074$). We study nine modes on a 42-layer \texttt{Hy4.1-Flash} NVFP4 backbone, combining native four-layer BF16 Engrams with a \texttt{DeepSeek-V4.1-Flash-1214} \texttt{Q8\_0} donor through a fitted single-layer adapter. The combined weight and table footprint is $403.5$~GiB on an NVIDIA GB10 system with $121.69$~GiB of usable unified memory. In 72 width-one cold/warm I/O trials, warm decode throughput fell by $1.97\%\text{--}5.04\%$ relative to memory disabled, with $0.0$~MiB observed net swap growth. In the diagnostic \texttt{AA-Omniscience-300} experiment ($1{,}669$ target tokens), native memory reduced mean answer-sequence NLL by $1.0981$~nats (unadjusted paired sign-flip $p=0.00066$). Donor-only NLL was $17.4222$ versus $17.5600$ without memory and $17.6334$ with hash-remapped donor rows ($p=0.232$ and $p=0.088$). Across eight \texttt{AAII-128} modes ($1{,}024$ item-mode evaluations; $2{,}048+32$ token budget) under a fixed heuristic grader, native memory scored $73/128$ versus $66/128$ without memory; alternating native/donor memory scored $69/128$ versus $62/128$ with remapped donor rows. All 12 planned binary contrasts were inconclusive after Holm correction (adjusted $p \ge 0.75$), and strict-parser diagnostics shifted rankings ($40\text{--}51/128$). Authentic donor lookups achieved $18.1\text{--}21.2\times$ higher gate-pass rates than hash-remapped lookups, without isolating content from injection density. These results demonstrate SSD-backed Engram mounting feasibility and motivate testable portability hypotheses without establishing confirmatory binary accuracy transfer.
+\end{abstract}
+
+\section{Introduction}
+
+Conditional Memory (\textbf{Engram})~\cite{cheng2026engram} augments sparse Mixture-of-Experts (MoE) language models with $\mathcal{O}(1)$ $n$-gram hash-lookup tables, scaling embedding-like factual storage more economically than adding routed MLP experts alone~\cite{liu2026scaling}. Inspecting shard manifests across two prominent open-weight model families shows that while dense-routing flagship releases we audited (\texttt{tencent/Hy4}, 78 layers, $\sim 1.55$~TB; \texttt{deepseek-ai/\allowbreak DeepSeek-V4-Pro-0813}, 61 layers) contain no Engram tensors, compact sparse-active ($\sim 11\text{B--}12\text{B}$ active) \texttt{-Flash} releases incorporate hundred-gigabyte Engram tables: \textbf{Tencent \texttt{Hy4.1-Flash}} ($63.5$B nominal Engram specification; $660{,}006{,}416 \times 192$~B $\approx 118.02$~GiB BF16 table payload across Layers 1, 11, 21, and 31)~\cite{hy41flash2026,radixark2026hy41nvfp4} and \textbf{DeepSeek \texttt{V4.1-Flash-1214}} ($768{,}022{,}850 \times 272$~B $\approx 194.56$~GiB \texttt{Q8\_0} sidecar payload at Layer 1)~\cite{deepseekv41flash2026}.
+
+Deploying or repurposing such tables outside multi-node clusters encounters two engineering and scientific obstacles:
+\begin{enumerate}
+    \item \textbf{Tokenizer \& Backbone Coupling}: Because slot hashes operate over model-specific token IDs and co-adapt with internal residual streams during pretraining~\cite{cheng2026engram}, pretrained Engram tables are ordinarily treated as single-model weights.
+    \item \textbf{Single-Node Memory Capacity}: Even with a 4-bit quantized backbone (\texttt{Hy4.1-flash-NVFP4}, $90.97$~GiB~\cite{radixark2026hy41nvfp4}), keeping $118\text{--}313$~GiB of Engram tables fully resident in RAM/VRAM exceeds $128$~GB unified-memory workstations.
+\end{enumerate}
+
+In prior exploratory software experiments (\textbf{NemoSand} \texttt{v0.2.0}~\cite{nemosand2026}, building on consumer-hardware audits of \texttt{NemoChonk-Nano-95B}~\cite{nemochonk2026}), mounting the \texttt{DeepSeek-V4.1-Flash-1214} \texttt{Q8\_0} Engram onto an Engram-free $95$B hybrid backbone (\texttt{tekken} tokenizer) improved heuristic \texttt{AAII-128} accuracy from $60/128$ to $71/128$ ($b=13, c=2$, nominal two-sided McNemar $p=0.0074$; authentic vs.\ hash-remapped $71$ vs.\ $65/128$, nominal $p=0.0923$). Because the recipient lacked native Engrams, however, NemoSand could not measure (RQ1) how a post-hoc single-layer graft compares against native multi-layer Engrams on the \emph{same} backbone, nor (RQ2) how answer likelihood, selective abstention, and long-Chain-of-Thought (CoT) generation behave under native removal (\texttt{Plug-Out}), foreign replacement (\texttt{Cross-Graft}), concurrent execution (\texttt{Dual-Mount}), and token alternation against within-bucket hash-remapped controls. \textbf{GraftGram} addresses both questions through a nine-mode controlled study on \texttt{Hy4.1-Flash}.
+
+\section{SSD-Backed 403.5~GiB \texttt{mmap} Runtime and Adapter Architecture}
+
+Combining \texttt{RadixArk/Hy4.1-flash-NVFP4} ($90.97$~GiB)~\cite{radixark2026hy41nvfp4}, native 4-layer BF16 Engrams ($118.02$~GiB; deep Layers 11, 21, 31 $= 88.52$~GiB), and the \texttt{DeepSeek-V4.1-Flash-1214} \texttt{Q8\_0} donor sidecar ($194.56$~GiB) yields a \textbf{$403.5$~GiB} disk-backed footprint ($\approx 403.6$~GiB with metadata/adapter binaries) served on one NVIDIA GB10 unified-memory workstation ($121.69$~GiB usable LPDDR5x UMA, $4$~KiB page size, $3.6$~TB NVMe SSD). Rather than keeping full tables resident in RAM/VRAM---and distinct from strict zero-copy DMA, since selected rows are staged in host memory, dequantized, and copied to GPU tensors---GraftGram bounds memory residency through four components (Figure~\ref{fig:arch}):
+\begin{enumerate}
+    \item \textbf{Swap-Bounded Sequential Shard Loader}: Detaches \texttt{.clone()} device tensors from \texttt{safetensors} reference-counted \texttt{mmap} views and calls \texttt{torch.cuda.synchronize()} + advisory \texttt{posix\_fadvise(\allowbreak POSIX\_FADV\_DONTNEED)} after each shard, leaving $13\text{--}15$~GiB free UMA and $0.0$~MiB observed net swap growth after backbone startup.
+    \item \textbf{GIL-Free C++17 Dual-Thread Gather \& 3-Thread Deep Prefetcher}: At \texttt{Layer 1}, Python releases the GIL while a persistent C++ worker (\texttt{PersistentHyWorker}) gathers native BF16 rows ($192$~B/row) concurrently with the main C++ thread gathering and LUT-dequantizing donor \texttt{Q8\_0 $\to$ FP32} rows ($272$~B/row) after sorted \texttt{MADV\_WILLNEED} page coalescing. Deep lookups for \texttt{Layers 11, 21, 31} ($88.52$~GiB) are submitted asynchronously to three worker threads at step start behind \texttt{Layers 1--10} GPU execution, managed by an advisory ring-tracked \texttt{DONTNEED} page-cache quota ($8$~GiB default, configurable to $2$~GiB with $64$~MiB slack).
+    \item \textbf{RFC-3629 Causal UTF-8 Windowed Vocabulary Bridge}: Scans trailing continuation bytes ($\le 3$ bytes for the final code point) across a 24-token \texttt{Hy4.1} ByteLevel-BPE window~\cite{rfc3629} to extract contiguous valid UTF-8 suffixes before re-tokenizing into \texttt{DeepSeek-V4.1} ($129{,}280$ vocab). Positions ending mid-codepoint withhold donor injection to avoid \texttt{U+FFFD} (\texttt{ID 4341}) collisions, and structural tokens ($\texttt{ID} \ge 120000$, e.g., \texttt{<think:opensource>}) reset donor context boundaries.
+    \item \textbf{4-Stream Dynamic \texttt{iHC} \texttt{M4-Sparse} Adapter}: \texttt{Hy4.1-Flash} maintains four Hyper-Connection residual streams ($4 \times 3072$-d)~\cite{zhu2024hyperconnections}. Across $67{,}291$ exact-UTF8 shared vocabulary candidates, linear alignment attains $97.46\%$ input-embedding Top-1 and $99.71\%$ LM-head Top-1 retrieval on $2{,}048$ held-out lexical validation anchors. At runtime, the fitted \texttt{Layer 1} \texttt{M4-Sparse} adapter projects flattened $6144$-d donor states into $5 \times 3072$ outputs ($4$ stream keys $+$ $1$ shared value; $94{,}371{,}840$ FP32 parameters, $360$~MiB, adding $\sim 188.7$M dense projection FLOPs per eligible lookup prior to gating). Value weights are fitted via ridge regression on RMS-normalized pure \texttt{Layer 1} updates (uncentered $R^2 = 1 - \text{SSE}/\sum y^2 = 0.7113$; unseen fired value cosine $0.2424$ vs.\ $0.2378$ shifted control; \texttt{Mode C} vs.\ native dynamic cosine $-0.0044$). Applying post-sigmoid excess-RMS stream weights $[0.0914, 0.2562, 0.5138, 0.1386]$, unit-RMS value normalization, and hard threshold $\max(0, g - 0.05)$ ($\alpha = 0.0236$) yields $17.6\times\text{--}35.3\times$ global ($102\times\text{--}408\times$ trunk Stream 2) validation pass-rate selectivity over \texttt{SplitMix64} hash-remapped controls (seeds $42, 43, 44$; $3{,}175$ positions, $2{,}453$ unseen).
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\sffamily\scriptsize, >=stealth]
+  \draw[rounded corners=4pt, fill=gray!8, draw=gray!50] (0,0) rectangle (16.4,3.35);
+  \node[anchor=west, font=\sffamily\bfseries\footnotesize] at (0.3,3.02) {42-Layer \texttt{Hy4.1-Flash} NVFP4 Backbone ($90.97$~GiB Resident in $121.69$~GiB GB10 UMA)};
+
+  \draw[rounded corners=3pt, fill=blue!10, draw=blue!55, thick] (0.3,1.50) rectangle (3.7,2.68);
+  \node[align=center] at (2.0,2.09) {\textbf{Layer 1} ($4\times 3072$ \texttt{iHC})\\Native BF16 $\parallel$ Donor \texttt{M4}};
+
+  \draw[rounded corners=3pt, fill=gray!18, draw=gray!60] (4.15,1.50) rectangle (7.15,2.68);
+  \node[align=center] at (5.65,2.09) {\textbf{Layers 2--10}\\MoE + SWA/MLA\\(Hides SSD Prefetch)};
+
+  \draw[rounded corners=3pt, fill=teal!10, draw=teal!60, thick] (7.6,1.50) rectangle (12.4,2.68);
+  \node[align=center] at (10.0,2.09) {\textbf{Layers 11, 21, 31} (3-Thread Async)\\Native BF16 Engrams ($88.52$~GiB SSD)};
+
+  \draw[rounded corners=3pt, fill=gray!18, draw=gray!60] (12.85,1.50) rectangle (16.1,2.68);
+  \node[align=center] at (14.475,2.09) {\textbf{Layers 32--41 + Head}\\30 SWA / 12 Sparse MLA};
+
+  \draw[->, thick] (3.7,2.09) -- (4.15,2.09);
+  \draw[->, thick] (7.15,2.09) -- (7.6,2.09);
+  \draw[->, thick] (12.4,2.09) -- (12.85,2.09);
+
+  \draw[rounded corners=3pt, fill=orange!12, draw=orange!65, thick] (0.3,0.18) rectangle (8.1,1.12);
+  \node[align=center] at (4.2,0.65) {\textbf{NVMe SSD \texttt{mmap} Gather $\to$ Host Stage/LUT $\to$ GPU Copy}\\Native L1 ($29.50$~GiB BF16) + Donor \texttt{DS1214} ($194.56$~GiB \texttt{Q8\_0})};
+
+  \draw[rounded corners=3pt, fill=purple!8, draw=purple!55] (8.5,0.18) rectangle (16.1,1.12);
+  \node[align=center] at (12.3,0.65) {\textbf{9 Ablation Modes}: \texttt{A0} (Off) $\cdot$ \texttt{A} (Native 4L) $\cdot$ \texttt{B, B\_SHUF} (Donor)\\\texttt{C, C\_SHUF, D-1} (Dual Parallel / Serial) $\cdot$ \texttt{D-2, D-2\_SHUF} (UTF-8 Alt)};
+
+  \draw[->, thick, orange!75!black] (2.0,1.12) -- (2.0,1.50);
+  \draw[->, thick, teal!75!black] (10.0,1.12) -- (10.0,1.50);
+\end{tikzpicture}%
+}
+\caption{GraftGram runtime architecture on a single $121.69$~GiB UMA workstation. Only active rows gathered via \texttt{mmap} are staged, dequantized, and copied to GPU tensors ($0.0$~MiB net swap growth across $403.5$~GiB of weights and tables).}
+\label{fig:arch}
+\end{figure}
+
+\section{Experimental Design and Systems Performance}
+
+We evaluate nine modes on the identical 42-layer checkpoint: \textbf{\texttt{A0}} (all Engrams disabled), \textbf{\texttt{A}} (native 4-layer SSD), \textbf{\texttt{B}} / \textbf{\texttt{B\_SHUF}} (donor \texttt{DS1214} grafted into \texttt{A0} at \texttt{Layer 1} vs.\ control), \textbf{\texttt{C}} / \textbf{\texttt{C\_SHUF}} (parallel dual-mount of native 4-layer $+$ \texttt{DS1214} vs.\ control), \textbf{\texttt{D-1}} (serial dual execution reference), and \textbf{\texttt{D-2}} / \textbf{\texttt{D-2\_SHUF}} (UTF-8-complete saturation-credit token alternation routing eligible steps between native 4-layer and donor \texttt{Layer 1}, falling back to native on incomplete/control tokens). Here \texttt{*\_{}SHUF} denotes a \emph{fixed-seed within-bucket hash-remapping control} ($\texttt{offset} + \texttt{SplitMix64}(x) \bmod p$ with seed 42): because modular mixing is many-to-one rather than a bijection and changes both gate pass rates and value vectors, it tests combined gate-and-address specificity rather than dose-matched content alone.
+
+\paragraph{Statistical Governance.}
+A locally timestamped evaluation policy (locked prior to non-\texttt{A} \texttt{batch=16} \texttt{AAII-128} runs; independent external pre-registration prior to all data collection was not established) specified an $m=12$ binary hypothesis family (\texttt{H01..H12}) analyzed with two-sided exact binomial McNemar tests~\cite{mcnemar1947}, Global Holm-Bonferroni step-down FWER adjustment ($\alpha=0.05$, smallest-rank threshold $0.05/12 \approx 0.00417$)~\cite{holm1979}, and unadjusted descriptive Agresti-Min $95\%$ CIs~\cite{agrestimin2005}. Teacher-forced likelihoods on \texttt{AA-Omniscience-300}~\cite{aaomniscience2025} ($1{,}669$ scored answer tokens across $300$ items under the fixed recipient tokenizer, $1\text{--}45$ tokens/answer) were designated \texttt{diagnostic\_only} and evaluated with unadjusted $100{,}000$-iteration paired sign-flip permutation tests on per-item token-mean NLL (\texttt{mean\_nll}) and sequence-total NLL (\texttt{sum\_nll}, nats/answer).
+
+\begin{table}[t]
+\centering
+\caption{42-Layer Williams $6\times 6$ Latin Square Cold/Warm I/O Benchmark (36 cells $\times$ paired Cold$\to$Warm $= 72$ runs, $\sim 2{,}050$ prompt + 64 decode tokens, \texttt{width=1}, observed net \texttt{SwapDelta = 0.0 MiB}). Cold Read reports \texttt{/proc/thread-self/io} ($10^6$~B/MB).}
+\label{tab:williams}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Mode} & \textbf{Cold TTFT} & \textbf{Warm TTFT} & \textbf{Cold TBT} & \textbf{Warm TBT} & \textbf{Warm Decode} & \textbf{Cold Read} & \textbf{Warm TPS} \\
+ & (p50 ms) & (p50 ms) & (p50 ms/tok) & (p50 ms/tok) & (p50 tok/s) & (mean MB/run) & \textbf{vs.\ \texttt{A0}} \\
+\midrule
+\textbf{\texttt{A0}} (No SSD) & $1262.1$ & $1258.5$ & $84.115$ & $84.115$ & $\mathbf{11.889}$ & $0.00$ & $0.00\%$ \\
+\textbf{\texttt{A}} (Native 4L $118$~GiB) & $1417.2$ & $1307.4$ & $86.183$ & $85.799$ & $\mathbf{11.655}$ & $443.77$ & $\mathbf{-1.97\%}$ \\
+\textbf{\texttt{B}} (Donor L1 $195$~GiB) & $1574.8$ & $1460.7$ & $86.666$ & $86.050$ & $11.621$ & $124.42$ & $-2.25\%$ \\
+\textbf{\texttt{C}} (Dual Parallel $313$~GiB) & $1731.7$ & $1498.4$ & $89.212$ & $88.572$ & $\mathbf{11.290}$ & $566.09$ & $\mathbf{-5.04\%}$ \\
+\textbf{\texttt{D-1}} (Dual Serial $313$~GiB) & $1712.2$ & $1497.6$ & $88.548$ & $88.014$ & $11.362$ & $566.09$ & $-4.43\%$ \\
+\textbf{\texttt{D-2}} (Alt-Tokens) & $1693.7$ & $1405.4$ & $87.034$ & $86.879$ & $11.511$ & $302.10$ & $-3.18\%$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{I/O Overhead, Estimated Active-Byte Bandwidth, and Numerical Equivalence Scope.}
+Across the 36-cell Williams design~\cite{williams1949} (Table~\ref{tab:williams}), SSD-backed mounting reduces warm \texttt{width=1} decode throughput by $1.97\%\text{--}5.04\%$ ($+2.00\%\text{--}+5.30\%$ per-token latency), while increasing median TTFT by $+12.3\%\text{--}+37.2\%$ cold and $+3.9\%\text{--}+19.1\%$ warm; end-to-end 42-layer parallel \texttt{Mode C} ($11.290$~tok/s) and serial \texttt{Mode D-1} ($11.362$~tok/s) perform within $0.7\%$. Static shard-byte accounting indicates why \texttt{width=1} decode takes $84.115$~ms/tok even in \texttt{A0}: an estimated $13.083$~GB ($10^9$~B; $83.36\%$) of active weights per step remain BF16/FP32 ($42$ MLA/SWA layers $9.99$~GB, shared/LatentMoE projections $2.10$~GB, \texttt{lm\_head} $0.74$~GB, Layer-0 dense MLP and norms $0.253$~GB), whereas $16$ active NVFP4 experts across $41$ MoE layers contribute $2.612$~GB ($16.64\%$), corresponding to $15.695\text{ GB} / 0.084115\text{ s} \approx \mathbf{186.6\text{ GB/s}}$ estimated active-weight bandwidth ($68.4\%$ of $273$~GB/s theoretical GB10 LPDDR5x peak).
+
+Numerical equivalence holds within explicitly tested scopes rather than universally across kernels: \texttt{C($\alpha=0$) vs.\ A}, \texttt{C vs.\ D-1} (matching all $100$ \texttt{Omniscience-100} output hashes and 6-decimal \texttt{Omniscience-300} NLLs), and 6-mode cyclic restoration recorded $\texttt{max\_logprob\_diff} = 0.000000$ at fixed chunking, whereas varying FP8 MLA prefill chunking (\texttt{chunk=256 vs.\ 16}) shifts logprobs by $0.0627$ (\texttt{A}) and $0.0561$ (\texttt{D-2}) without changing greedy tokens. Running synchronous \texttt{InprocClient} (\texttt{VLLM\_ENABLE\_V1\_MULTIPROCESSING=0}) at \texttt{batch=16} achieves \textbf{$0/16$ within-batch repeat token-ID SHA-256 mismatches} and raises pure-step throughput across the eight \texttt{AAII-128} modes to \textbf{$71.30\text{--}80.36$~tok/s} ($6.62\times$ pure-step / $6.52\times$ wall-time throughput on the 16-item gate vs.\ \texttt{width=1}, with $14/16$ scored verdict agreement, $3/16$ correct in both, and $0/16$ exact trajectory SHA parity due to batch reduction order). Finally, a live $96{,}000$-token ($2 \times 48{,}000$ prompt $+$ $4$ decode tokens/seq) probe inside a fixed $2.50$~GiB ($1{,}065$-block) KV pool exceeded the $83{,}712$-token non-SWA capacity ceiling in $52.79$~s ($\min\text{MemAvailable}=5.38$~GiB, $0.0$~MiB net swap delta), verifying live 30-layer SWA (\texttt{window=512}) block reclamation; full $1$M-token execution remains untested (see Section~\ref{sec:limitations}).
+
+\section{Empirical Quality and Ablation Findings}
+
+\textbf{Upfront Statistical Scope.} Across all 12 planned binary contrasts (\texttt{H01..H12}; Appendix~\ref{app:holm}), Global Holm-Bonferroni adjusted $p$-values are $\ge 0.75$ (\texttt{INCONCLUSIVE}), and binary \texttt{AAII-128} rankings depend substantially on answer-parser strictness under the $2{,}048+32$ forced-close generation budget (Table~\ref{tab:aaii} and Figure~\ref{fig:results}). Accordingly, GraftGram establishes \emph{no confirmatory binary accuracy transfer} from the foreign \texttt{DS1214} donor onto \texttt{Hy4.1-Flash}; all sub-pillar differences and mechanistic interpretations below are exploratory or diagnostic.
+
+\begin{table}[t]
+\centering
+\caption{\texttt{AA-Omniscience-300} Diagnostic Teacher-Forced NLL ($1{,}669$ target tokens) and \texttt{AA-Omniscience-100} (\texttt{no\_think}, max 64 tokens, mean $4.11\text{--}5.29$ generated tokens) Across All 9 Modes. Historical NemoSand \texttt{m4\_old} is shown for reference only (different backbone/engine).}
+\label{tab:omni}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Mode} & \textbf{Token \texttt{mean\_nll} $\downarrow$} & \textbf{Answer \texttt{sum\_nll} $\downarrow$} & \textbf{$\Delta$\texttt{sum\_nll} vs.\ Ctrl} & \textbf{Corr / Wrong / Abst} & \textbf{Sel.\ Prec.\ $\uparrow$} & \textbf{Net $\uparrow$} & \textbf{DS Fires} \\
+\midrule
+\textbf{\texttt{C}} (Native 4L $\parallel$ DS) & $\mathbf{3.70045}$ & $\mathbf{16.3665}$ & $-0.0954$ vs.\ \texttt{A} ($p=.413$) & $7$ / $9$ / $84$ & $43.75\%$ & $-2.0\%$ & $1{,}060$ \\
+\textbf{\texttt{D-1}} (Native 4L $\to$ DS) & $3.70045$ & $16.3665$ & $0.0000$ vs.\ \texttt{C} (exact) & $7$ / $9$ / $84$ & $43.75\%$ & $-2.0\%$ & $1{,}060$ \\
+\textbf{\texttt{C\_SHUF}} & $3.73158$ & $16.3831$ & $+0.0166$ vs.\ \texttt{C} ($p=.874$) & $7$ / $10$ / $83$ & $41.18\%$ & $-3.0\%$ & $136$ \\
+\textbf{\texttt{A}} (Native 4L Only) & $\mathbf{3.73602}$ & $\mathbf{16.4620}$ & $\mathbf{-1.0981}$ vs.\ \texttt{A0} ($p=.00066$) & $7$ / $10$ / $83$ & $41.18\%$ & $-3.0\%$ & $0$ \\
+\textbf{\texttt{D-2\_SHUF}} & $3.83243$ & $16.8044$ & $-0.0840$ vs.\ \texttt{D-2} ($p=.476$) & $2$ / $4$ / $94$ & $33.33\%$ & $-2.0\%$ & $19$ \\
+\textbf{\texttt{D-2}} (Alt-Tokens) & $3.87431$ & $16.8884$ & $+0.0840$ vs.\ \texttt{D-2\_SHUF} & $2$ / $6$ / $92$ & $25.00\%$ & $-4.0\%$ & $758$ \\
+\textbf{\texttt{B}} (Donor L1 Graft) & $\mathbf{3.90952}$ & $\mathbf{17.4222}$ & $-0.2112$ vs.\ \texttt{B\_SHUF} ($p=.088$) & $3$ / $3$ / $94$ & $50.00\%$ & $0.0\%$ & $1{,}052$ \\
+\textbf{\texttt{A0}} (All Disabled) & $3.96218$ & $17.5600$ & $+0.1378$ vs.\ \texttt{B} ($p=.232$) & $2$ / $2$ / $96$ & $50.00\%$ & $0.0\%$ & $0$ \\
+\textbf{\texttt{B\_SHUF}} & $3.98792$ & $17.6334$ & $+0.0734$ vs.\ \texttt{A0} & $2$ / $2$ / $96$ & $50.00\%$ & $0.0\%$ & $134$ \\
+\midrule
+\emph{Ref.\ NemoSand \texttt{m4\_old}} & \emph{$4.16958$} & --- & --- & \emph{$16$ / $84$ / $0$} & \emph{$16.00\%$} & \emph{$-68.0\%$} & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{\texttt{AAII-128} 4-Pillar Evaluation (\texttt{reasoning\_effort="high"}, $2{,}048$ Stage-1 $+$ $32$ Stage-2 forced-close tokens, synchronous \texttt{batch=16}, $1{,}024$ item-mode evaluations; $32$ \texttt{AA-Omni} items overlap \texttt{Omniscience-100}). \textbf{Diag.\ Strict} reports the 5-tier constrained parser audit.}
+\label{tab:aaii}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+\textbf{Mode} & \textbf{AA-Omni} & \textbf{HLE-Gold} & \textbf{GPQA-Dia} & \textbf{MMLU-JA} & \textbf{Primary ($128$)} & \textbf{Diag.\ Strict} & \textbf{Pure TPS} & \textbf{Forced} & \textbf{DS Fires (Pass Rate)} \\
+\midrule
+\textbf{\texttt{A}} (Native 4L) & $6/32$ & $16/32$ & $27/32$ & $24/32$ & $\mathbf{73\ (57.0\%)}$ & $47\ (36.7\%)$ & $75.47$ & $94$ & $0$ \\
+\textbf{\texttt{C\_SHUF}} & $5/32$ & $17/32$ & $23/32$ & $25/32$ & $\mathbf{70\ (54.7\%)}$ & $48\ (37.5\%)$ & $71.30$ & $95$ & $2{,}902 / 479{,}368\ (0.61\%)$ \\
+\textbf{\texttt{D-2}} (Alt-Tok) & $6/32$ & $12/32$ & $28/32$ & $23/32$ & $\mathbf{69\ (53.9\%)}$ & $49\ (38.3\%)$ & $74.42$ & $101$ & $27{,}861 / 247{,}659\ (11.25\%)$ \\
+\textbf{\texttt{A0}} (Disabled) & $4/32$ & $12/32$ & $27/32$ & $23/32$ & $\mathbf{66\ (51.6\%)}$ & $\mathbf{51\ (39.8\%)}$ & $\mathbf{80.36}$ & $98$ & $0$ \\
+\textbf{\texttt{B\_SHUF}} & $6/32$ & $12/32$ & $28/32$ & $20/32$ & $\mathbf{66\ (51.6\%)}$ & $50\ (39.1\%)$ & $76.27$ & $97$ & $2{,}942 / 488{,}926\ (0.60\%)$ \\
+\textbf{\texttt{C}} (4L $\parallel$ DS) & $4/32$ & $14/32$ & $25/32$ & $22/32$ & $\mathbf{65\ (50.8\%)}$ & $47\ (36.7\%)$ & $72.18$ & $97$ & $53{,}137 / 484{,}167\ (10.97\%)$ \\
+\textbf{\texttt{B}} (Donor L1) & $3/32$ & $14/32$ & $24/32$ & $24/32$ & $\mathbf{65\ (50.8\%)}$ & $46\ (35.9\%)$ & $76.24$ & $96$ & $53{,}498 / 481{,}531\ (11.11\%)$ \\
+\textbf{\texttt{D-2\_SHUF}} & $3/32$ & $10/32$ & $26/32$ & $23/32$ & $\mathbf{62\ (48.4\%)}$ & $40\ (31.3\%)$ & $74.48$ & $102$ & $1{,}269 / 239{,}116\ (0.53\%)$ \\
+\midrule
+\emph{Ref.\ NemoSand \texttt{m4\_old}} & \emph{$5/32$} & \emph{$14/32$} & \emph{$26/32$} & \emph{$26/32$} & \emph{$71\ (55.5\%)$} & --- & --- & --- & \emph{($95$B + DS1214)} \\
+\emph{Ref.\ NemoSand \texttt{base}} & \emph{$6/32$} & \emph{$8/32$} & \emph{$24/32$} & \emph{$22/32$} & \emph{$60\ (46.9\%)$} & --- & --- & --- & \emph{($95$B Engram-Free)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\sffamily\scriptsize]
+  \node[anchor=west, font=\sffamily\bfseries\scriptsize] at (0,3.88) {(a) \texttt{AAII-128} Primary vs.\ Strict Counts ($N=128$, Holm $p \ge 0.75$)};
+  \foreach \m/\p/\s/\y in {
+    A/73/47/3.35,
+    C\_SHUF/70/48/2.90,
+    D-2/69/49/2.45,
+    A0/66/51/2.00,
+    B\_SHUF/66/50/1.55,
+    C/65/47/1.10,
+    B/65/46/0.65,
+    D-2\_SHUF/62/40/0.20
+  } {
+    \node[anchor=east] at (1.55,\y+0.12) {\texttt{\m}};
+    \fill[blue!60] (1.65,\y+0.14) rectangle ({1.65 + \p*0.068},\y+0.30);
+    \fill[orange!75] (1.65,\y-0.04) rectangle ({1.65 + \s*0.068},\y+0.12);
+    \node[anchor=west] at ({1.70 + \p*0.068},\y+0.21) {\p};
+    \node[anchor=west, text=orange!70!black] at ({1.70 + \s*0.068},\y+0.02) {\s};
+  }
+  \fill[blue!60] (1.65,-0.25) rectangle (1.95,-0.10); \node[anchor=west] at (2.0,-0.17) {Primary Heuristic};
+  \fill[orange!75] (4.35,-0.25) rectangle (4.65,-0.10); \node[anchor=west] at (4.7,-0.17) {5-Tier Strict Diagnostic};
+
+  \node[anchor=west, font=\sffamily\bfseries\scriptsize] at (9.1,3.88) {(b) Diagnostic \texttt{Omni-300} \texttt{sum\_nll} \& \texttt{AAII} Gate-Pass Rate};
+  \foreach \m/\nll/\rate/\y in {
+    C/16.37/10.97\%/3.35,
+    C\_SHUF/16.38/0.61\%/2.90,
+    A/16.46/0\%/2.45,
+    D-2\_SHUF/16.80/0.53\%/2.00,
+    D-2/16.89/11.25\%/1.55,
+    B/17.42/11.11\%/1.10,
+    A0/17.56/0\%/0.65,
+    B\_SHUF/17.63/0.60\%/0.20
+  } {
+    \node[anchor=east] at (10.65,\y+0.12) {\texttt{\m}};
+    \fill[teal!65] (10.75,\y+0.02) rectangle ({10.75 + (\nll-15.5)*1.95},\y+0.24);
+    \node[anchor=west] at ({10.80 + (\nll-15.5)*1.95},\y+0.13) {\nll~nats (\rate)};
+  }
+  \node[anchor=west, text=gray!70!black] at (9.1,-0.17) {\texttt{A - A0}: $-1.0981$~nats (unadj.\ $p=0.00066$); Gate rate ratio: $18.1\text{--}21.2\times$};
+\end{tikzpicture}%
+}
+\caption{Summary of (a) \texttt{AAII-128} primary heuristic vs.\ 5-tier strict diagnostic accuracy counts across all 8 modes, and (b) diagnostic \texttt{AA-Omniscience-300} mean sequence NLL (\texttt{sum\_nll}, lower is better) paired with \texttt{AAII-128} donor gate-pass rates.}
+\label{fig:results}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Native-Memory Removal: Diagnostic Likelihood and Descriptive Accuracy (\texttt{A} vs.\ \texttt{A0})}: Removing native 4-layer Engrams degrades diagnostic \texttt{Omniscience-300} \texttt{sum\_nll} by $+1.0981$~nats (unadjusted $p = 0.00066$; token \texttt{mean\_nll} $+0.2262$, $p = 0.0189$) and lowers primary \texttt{AAII-128} accuracy from $73/128$ ($57.0\%$) to $66/128$ ($51.6\%$; $b=12, c=5$, raw $p=0.1435$, Holm $p=1.00$; exploratory comparison of \texttt{A} against historical NemoSand \texttt{base} $60/128$ gives nominal $p=0.0192$, and $p=0.8555$ vs.\ \texttt{m4\_old} $71/128$). Within \texttt{AAII-128}~\cite{aaomniscience2025,hle2025,gpqa2023,mmluprox2025}, equal aggregate \texttt{GPQA-Diamond} scores were observed ($27/32$ vs.\ $27/32$, with $4$ discordant items: $25$ both-correct, $2$ \texttt{A}-only, $2$ \texttt{A0}-only; this does not establish item-level invariance, and Cheng et al.~\cite{cheng2026engram} report reasoning improvements under joint pretraining), while descriptive drops occurred on knowledge-intensive \texttt{HLE-Gold} ($16/32 \to 12/32$) and \texttt{AA-Omniscience} ($6/32 \to 4/32$).
+    \item \textbf{Diagnostic Donor Likelihood, Gate Selectivity, and Long-CoT Interference Hypothesis (\texttt{B, C} vs.\ \texttt{B\_SHUF, C\_SHUF})}: Across all six diagnostic \texttt{Omniscience-300} \texttt{sum\_nll} contrasts (Table~\ref{tab:omni}), only native \texttt{A vs.\ A0} reaches $p < 0.05$; donor-only \texttt{Mode B} ($17.4222$~nats) shows a small non-significant directional reduction relative to \texttt{A0} ($-0.1378$~nats, $p=0.2318$) and hash-remapped \texttt{B\_SHUF} ($-0.2112$~nats, $p=0.0882$), while \texttt{C vs.\ A} ($-0.0954$~nats, $p=0.4129$) and \texttt{C vs.\ C\_SHUF} ($-0.0166$~nats, $p=0.8741$) are indistinguishable from noise. On live \texttt{AAII-128} trajectories, authentic donor addressing passes the $\tau=0.05$ sparse gate at \textbf{$18.13\times\text{--}21.20\times$ higher rates} than hash-remapped controls (\texttt{B}: $11.110\%$ vs.\ \texttt{B\_SHUF}: $0.602\%$, $18.46\times$; \texttt{C}: $10.975\%$ vs.\ \texttt{C\_SHUF}: $0.605\%$, $18.13\times$; \texttt{D-2}: $11.250\%$ vs.\ \texttt{D-2\_SHUF}: $0.531\%$, $21.20\times$). Yet overall primary \texttt{AAII-128} accuracy for \texttt{B} and \texttt{C} is $65/128$ (vs.\ $66/128$ on \texttt{A0} and $70/128$ on \texttt{C\_SHUF}, where low gate pass rates nearly silence donor injection). Because $\sim 418$ processed donor gate events occur per item across Stage-1 thinking and Stage-2 re-prefill, we hypothesize---without claiming causal proof due to the dose-rate confound between authentic and remapped gates---that frequent single-layer donor perturbations during $\sim 1{,}880$-token reasoning traces may interfere with deeper coupled layers (\texttt{L11, 21, 31}).
+    \item \textbf{Token Alternation Across Short vs.\ Long Horizons (\texttt{D-2} vs.\ \texttt{D-2\_SHUF})}: On short direct answers (\texttt{Omniscience-100} \texttt{no\_think}), \texttt{D-2} scores $2/100$ (vs.\ $7/100$ in \texttt{A}), and its diagnostic \texttt{Omniscience-300} \texttt{sum\_nll} is slightly worse than \texttt{D-2\_SHUF} ($16.8884$ vs.\ $16.8044$~nats, $+0.0840$, $p=0.4762$). On long-CoT \texttt{AAII-128}, \texttt{D-2} scores $69/128$ vs.\ $62/128$ on \texttt{D-2\_SHUF} ($+5.47$~pt, $b=11, c=4$, raw $p=0.1185$, Holm $p=1.00$; $49$ vs.\ $40$ under the 5-tier strict diagnostic parser, still trailing native \texttt{A} at $73/128$ primary). Whether retaining native 4-layer updates on alternating UTF-8 steps within the 512-token SWA window stabilizes long-CoT trajectories while halving donor firing ($27{,}861$ events) remains an exploratory hypothesis requiring dose-matched ablation.
+\end{enumerate}
+
+\section{Engineering Conditions and Testable Hypotheses for Portability}
+
+Juxtaposing \textbf{NemoSand} (\texttt{DeepSeek-V4.1 $\to$ NemoChonk-Nano-95B})~\cite{nemosand2026} with \textbf{GraftGram} (\texttt{DeepSeek-V4.1 $\to$ Hy4.1-Flash}) motivates four engineering prerequisites and testable hypotheses for cross-model Engram research:
+(1) \emph{Shallow \texttt{Layer 1} Lexical Alignment} ($97.46\%\text{--}98.97\%$ Top-1 shared-UTF8 embedding retrieval on validation anchors, enabling fast ridge fitting without backbone retraining, though raw value cosine remains modest at $0.2424$);
+(2) \emph{Causal RFC-3629 UTF-8 Boundary Filtering} to suppress mid-codepoint \texttt{U+FFFD} hash collisions across heterogeneous BPE vocabularies;
+(3) \emph{Hyper-Connection Stream Masking \& Sparse Thresholding} ($\tau=0.05$, yielding $18.1\times\text{--}21.2\times$ live gate-rate suppression on hash-remapped inputs); and
+(4) \emph{Recipient Memory Vacancy \& CoT Injection-Density Control} (a testable hypothesis that Engram-free backbones tolerate single-layer post-hoc injection more readily than multi-layer Engram-native long-CoT models unless \texttt{<think>}-phase gating or multi-layer logit distillation is applied).
+
+\section{Limitations, Threats to Validity, and Artifact Scope}
+\label{sec:limitations}
+
+\begin{enumerate}
+    \item \textbf{Heuristic Grader \& Forced-Close Sensitivity}: Under the $2{,}048+32$ token budget, $94\text{--}102/128$ \texttt{AAII-128} items required Stage-2 forced \texttt{</think>} closing ($36\text{--}54/128$ without natural EOS). The primary NemoSand-parity heuristic grader uses normalized substring matching for free-text items (which can false-accept negated mentions such as \emph{``Not Paris''} for gold \emph{``Paris''}) and trailing-capital fallback for MCQs (which can extract \emph{``A''} from \emph{``No valid choice, DNA''}). Under the 5-tier constrained diagnostic parser (\textbf{Diag.\ Strict}, Table~\ref{tab:aaii}), scores drop across all modes ($40\text{--}51/128$) and \texttt{A0} ($51$) exceeds \texttt{A} ($47$), underscoring why binary \texttt{AAII-128} differences must not be over-interpreted without blind LLM/human re-grading at higher token budgets ($4{,}096\text{--}8{,}192$).
+    \item \textbf{Confounded Hash-Remapping Control \& Finite Sample Size}: \texttt{SplitMix64} modular remapping is many-to-one within each prime bucket and alters both gate pass rates ($11.0\%\text{--}11.3\% \to 0.53\%\text{--}0.61\%$) and value vectors using a single seed ($42$). Isolating pure memory content from injection frequency requires future dose-matched controls (fixing authentic gate activations while substituting norm-matched random vectors). Moreover, $N \in \{100, 128\}$ (with $32$ overlapping \texttt{AA-Omniscience} items) lacks statistical power for small binary effects under $m=12$ Holm control, and target-token alignment in \texttt{Omniscience-300} relies on suffix token slicing without independent token-span assertions.
+    \item \textbf{Single-Platform Asymmetry, Untested 1M Context, and Report Errata}: Experiments cover one hardware node (GB10 UMA), one recipient (\texttt{Hy4.1-flash-NVFP4}), and one donor (\texttt{DS1214 Q8\_0}, single layer vs.\ native 4-layer BF16). Full $1$M-token ($524{,}288 \times 2$) serving was \emph{not} executed: although an analytical field in \texttt{phase3\_williams\_io\_report.json} estimated $9.65$~GiB, \texttt{phase3\_1m\_swa\_reclamation\_probe.json} records $38.47$~GiB when accounting for 12 full-attention layers (with \texttt{null} introspected group specs); only the $96{,}000$-token SWA reclamation probe is empirically verified. Similarly, a negative \texttt{sample\_ttft\_s} entry in \texttt{stage4\_3layer\_verification.json} reflects a mixed clock-epoch diagnostic bug and is excluded from all timing claims. Upstream benchmark prompts and model weights remain subject to their respective licenses and are not redistributed in the code repository (see \texttt{ARTIFACT\_MANIFEST.md}).
+\end{enumerate}
+
+\section{Conclusion and Future Work}
+
+Feasible SSD-backed mounting of $118\text{--}313$~GiB native and cross-model Engram tables ($403.5$~GiB total footprint) was demonstrated on a single $121.69$~GiB unified-memory workstation with $1.97\%\text{--}5.04\%$ warm \texttt{width=1} throughput loss and $0.0$~MiB net swap growth. While native 4-layer Engrams substantially improve diagnostic answer-sequence likelihood ($-1.0981$~nats, $p=0.00066$) and authentic cross-model lookups trigger $18.1\text{--}21.2\times$ selective gate activation, confirmatory binary accuracy transfer from a foreign donor onto an Engram-native backbone remains unresolved ($p_{\text{holm}} \ge 0.75$). Priority next steps include (1) dose-matched content controls and $8{,}192$-token blind-graded evaluations, (2) \texttt{<think>}-gated or multi-layer KL-distilled adapters (\texttt{M5}), and (3) hash-verified cross-generational 4-layer cartridge swapping between \texttt{tencent/Hy4-flash} (v4.0) and \texttt{Hy4.1-Flash} (v4.1).
+
+\appendix
+\section{Planned $m=12$ Global Holm-Bonferroni Binary Audit Table}
+\label{app:holm}
+
+\begin{table}[h]
+\centering
+\resizebox{0.94\textwidth}{!}{%
+\begin{tabular}{lllrrcrrr}
+\toprule
+\textbf{ID} & \textbf{Suite} & \textbf{Contrast} & \textbf{Primary Scores} & \textbf{$(b, c)$} & \textbf{Nominal 95\% CI} & \textbf{Raw $p$} & \textbf{Holm $p$} & \textbf{Verdict} \\
+\midrule
+\texttt{H01} & AAII-128 & \texttt{A} vs.\ \texttt{A0} & $73$ vs.\ $66$ & $(12, 5)$ & $[-0.9\%, +11.7\%]$ & $0.1435$ & $1.000$ & Inconclusive \\
+\texttt{H02} & AAII-128 & \texttt{C} vs.\ \texttt{A} & $65$ vs.\ $73$ & $(5, 13)$ & $[-12.6\%, +0.3\%]$ & $0.0963$ & $1.000$ & Inconclusive \\
+\texttt{H03} & AAII-128 & \texttt{C} vs.\ \texttt{C\_SHUF} & $65$ vs.\ $70$ & $(8, 13)$ & $[-10.9\%, +3.2\%]$ & $0.3833$ & $1.000$ & Inconclusive \\
+\texttt{H04} & AAII-128 & \texttt{B} vs.\ \texttt{B\_SHUF} & $65$ vs.\ $66$ & $(12, 13)$ & $[-8.5\%, +6.9\%]$ & $1.0000$ & $1.000$ & Inconclusive \\
+\texttt{H05} & AAII-128 & \texttt{B} vs.\ \texttt{A0} & $65$ vs.\ $66$ & $(8, 9)$ & $[-7.2\%, +5.6\%]$ & $1.0000$ & $1.000$ & Inconclusive \\
+\texttt{H06} & AAII-128 & \texttt{D-2} vs.\ \texttt{D-2\_SHUF} & $69$ vs.\ $62$ & $(11, 4)$ & $[-0.6\%, +11.3\%]$ & $0.1185$ & $1.000$ & Inconclusive \\
+\texttt{H07} & Omni-100 & \texttt{A} vs.\ \texttt{A0} & $7$ vs.\ $2$ & $(5, 0)$ & $[+0.3\%, +9.5\%]$ & $0.0625$ & $0.750$ & Inconclusive \\
+\texttt{H08} & Omni-100 & \texttt{C} vs.\ \texttt{A} & $7$ vs.\ $7$ & $(1, 1)$ & $[-3.3\%, +3.3\%]$ & $1.0000$ & $1.000$ & Inconclusive \\
+\texttt{H09} & Omni-100 & \texttt{C} vs.\ \texttt{C\_SHUF} & $7$ vs.\ $7$ & $(0, 0)$ & $[-1.9\%, +1.9\%]$ & $1.0000$ & $1.000$ & Inconclusive \\
+\texttt{H10} & Omni-100 & \texttt{B} vs.\ \texttt{B\_SHUF} & $3$ vs.\ $2$ & $(1, 0)$ & $[-1.7\%, +3.7\%]$ & $1.0000$ & $1.000$ & Inconclusive \\
+\texttt{H11} & Omni-100 & \texttt{B} vs.\ \texttt{A0} & $3$ vs.\ $2$ & $(1, 0)$ & $[-1.7\%, +3.7\%]$ & $1.0000$ & $1.000$ & Inconclusive \\
+\texttt{H12} & Omni-100 & \texttt{D-2} vs.\ \texttt{D-2\_SHUF} & $2$ vs.\ $2$ & $(1, 1)$ & $[-3.3\%, +3.3\%]$ & $1.0000$ & $1.000$ & Inconclusive \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

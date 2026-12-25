@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "project_name": "graftgram",
+  "trusted": true,
+  "budgets": {
+    "max_parallel_jobs": 0,
+    "max_ram_mb": 4096,
+    "min_free_disk_mb": 512,
+    "max_cache_mb": 64,
+    "max_journal_mb": 16,
+    "default_timeout_ms": 120000
+  },
+  "global_invalidate_paths": ["lci.json"],
+  "modules": [
+    {
+      "id": "root",
+      "path": ".",
+      "language": "python",
+      "deps": [],
+      "dep_confidence": "estimated",
+      "has_dynamic_reflection_or_unknown_deps": false,
+      "lockfiles": [],
+      "build_files": ["pyproject.toml"]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "root:unit",
+      "module": "root",
+      "category": "unit",
+      "command": "python -m pytest",
+      "workdir": ".",
+      "deps": [],
+      "mandatory": true,
+      "tier": 1,
+      "cache_policy": "hermetic_deterministic",
+      "est_ms": 500,
+      "est_ram_mb": 128
+    }
+  ]
+}

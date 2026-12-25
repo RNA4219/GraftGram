@@ -1,0 +1,29 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+build/
+dist/
+*.so
+*.pyd
+
+# Large model weights, raw captures & temporary runtime artifacts
+*.safetensors
+*.gguf
+*.gguf_file
+*.bin
+*.f16
+*.npz
+*.pt
+*.pth
+/tmp_*/
+/work_*/
+/.ga/
+/reference/
+/.lci/
+*.tsuzuri/
+/graftgram
+/graftgram.exe
