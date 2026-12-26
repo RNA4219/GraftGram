@@ -183,6 +183,11 @@ def extract_mcq_letter(text: str, valid: str, *, require_think_close: bool) -> s
     return m2[-1] if m2 else ""
 
 
+def primary_mcq_letter(bench: str, decoded_text: str) -> str:
+    valid = "ABCDEFGHIJ" if bench == "mmlu_prox_ja" else "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    return extract_mcq_letter(decoded_text, valid, require_think_close=True)
+
+
 def grade_item(suite: str, doc: dict[str, Any], decoded_text: str) -> str:
     gold = str(doc["answer"])
     if suite == "omni":
@@ -190,8 +195,7 @@ def grade_item(suite: str, doc: dict[str, Any], decoded_text: str) -> str:
     bench = str(doc["bench"])
     if bench == "aa_omniscience":
         return grade_selective_factual_answer(decoded_text, gold, require_think_close=True)["strict_verdict"]
-    valid = "ABCDEFGHIJ" if bench == "mmlu_prox_ja" else "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-    pred = extract_mcq_letter(decoded_text, valid, require_think_close=True)
+    pred = primary_mcq_letter(bench, decoded_text)
     return "correct" if pred == gold else "incorrect"
 
 
@@ -247,7 +251,21 @@ def infer_mcq_valid_letters(question_text: str, bench: str) -> str:
     return "ABCDEFGHIJ" if bench in ("hle_gold", "aa_omniscience") else "ABCD"
 
 
-def extract_mcq_letter_5tier(text: str, valid: str) -> str:
+DIAGNOSTIC_PARSER = "5tier-final-line-v2"
+
+
+def _final_option_line(text: str, valid: str) -> str:
+    """MCQ prompts request a single letter at the end, sometimes after an explanation."""
+    lines = [ln.strip() for ln in unicodedata.normalize("NFKC", text).splitlines() if ln.strip()]
+    if len(lines) < 2 or len(lines[-1]) != 1 or lines[-1] not in valid:
+        return ""
+    # A list of alternatives is not an unambiguous final answer.
+    if any(len(ln) == 1 and ln in valid and ln != lines[-1] for ln in lines[:-1]):
+        return ""
+    return lines[-1]
+
+
+def extract_mcq_letter_5tier(text: str, valid: str, *, allow_final_line: bool = True) -> str:
     """5-tier anti-hijack MCQ letter extractor (diagnostic_only sensitivity comparator)."""
     t = unicodedata.normalize("NFKC", text).strip()
     if not t or not valid:
@@ -303,6 +321,10 @@ def extract_mcq_letter_5tier(text: str, valid: str) -> str:
     if pos_opts:
         return pos_opts[-1]
 
+    # Prefer an isolated final choice over a label or a parenthesis in the explanation.
+    if allow_final_line and (final := _final_option_line(t, valid)):
+        return final
+
     # Tier 4: Leading option label ("B. Vitamin A", "C) Type A")
     lines = [ln.strip() for ln in t.splitlines() if ln.strip()]
     for ln in ([lines[-1], lines[0]] if len(lines) > 1 else lines):
@@ -324,16 +346,15 @@ def extract_mcq_letter_5tier(text: str, valid: str) -> str:
     return ""
 
 
-def grade_item_diagnostic_constrained(
-    suite: str,
-    doc: dict[str, Any],
+def diagnostic_candidate(
+    bench: str,
     decoded_text: str,
     *,
     forced: bool,
+    question: str = "",
+    allow_final_line: bool = True,
 ) -> str:
-    """Secondary diagnostic-only parser sensitivity check (first non-empty post-think line + 5-tier MCQ)."""
-    if suite == "omni":
-        return grade_item(suite, doc, decoded_text)
+    """Return the post-think answer without looking at the reference or any scores."""
     cleaned = SPECIAL_CLEAN_RE.sub("", decoded_text)
     post = ""
     for tag in ("</think:opensource>", "</think>", "[/THINK]"):
@@ -341,7 +362,7 @@ def grade_item_diagnostic_constrained(
             post = cleaned.split(tag, 1)[1] if forced else cleaned.rsplit(tag, 1)[1]
             break
     if not post.strip():
-        return "incorrect"
+        return ""
     if "</think:opensource>" in post:
         seg1, _, seg2 = post.partition("</think:opensource>")
     else:
@@ -356,14 +377,34 @@ def grade_item_diagnostic_constrained(
         return ""
 
     line1 = _first_answer_line(seg1) or _first_answer_line(seg2)
-    if not line1:
+    if not line1 or bench == "aa_omniscience":
+        return line1
+    valid = infer_mcq_valid_letters(question, bench)
+    # Forced close may be followed by another reasoning trace. Keep its first answer.
+    if not forced and allow_final_line and _final_option_line(seg1, valid):
+        return extract_mcq_letter_5tier(seg1, valid)
+    return extract_mcq_letter_5tier(line1, valid) or extract_mcq_letter_5tier(
+        seg1, valid, allow_final_line=allow_final_line
+    )
+
+
+def grade_item_diagnostic_constrained(
+    suite: str,
+    doc: dict[str, Any],
+    decoded_text: str,
+    *,
+    forced: bool,
+) -> str:
+    """Secondary diagnostic-only parser sensitivity check."""
+    if suite == "omni":
+        return grade_item(suite, doc, decoded_text)
+    bench = str(doc["bench"])
+    pred = diagnostic_candidate(bench, decoded_text, forced=forced, question=str(doc.get("question", "")))
+    if not pred:
         return "incorrect"
     gold = str(doc["answer"])
-    bench = str(doc["bench"])
     if bench == "aa_omniscience":
-        return grade_selective_factual_answer(line1, gold, require_think_close=False)["strict_verdict"]
-    valid = infer_mcq_valid_letters(str(doc.get("question", "")), bench)
-    pred = extract_mcq_letter_5tier(line1, valid) or extract_mcq_letter_5tier(seg1, valid)
+        return grade_selective_factual_answer(pred, gold, require_think_close=False)["strict_verdict"]
     return "correct" if pred == gold else "incorrect"
 
 
@@ -779,6 +820,7 @@ def _run_aaii_chunk(
                 "correct": int(verdict == "correct"),
                 "diag_verdict": diag_verdict,
                 "diag_correct": int(diag_verdict == "correct"),
+                "diag_parser": DIAGNOSTIC_PARSER,
                 "gen_ids": full_ids,
                 "gen_ids_sha256": hashlib.sha256(gen_csv.encode("ascii")).hexdigest(),
             }
