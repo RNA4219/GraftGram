@@ -1,0 +1,119 @@
+{
+  "schema": "graftgram-phase4-environment-manifest/v1",
+  "captured_at": "2026-12-26T04:10:00+09:00",
+  "git_base_commit": "ecffc75565e1d0760606a7f49a54a8d9e78d8e53",
+  "hardware": {
+    "soc_gpu": "NVIDIA GB10 (SM121 Blackwell Grace-Blackwell Unified Memory Architecture)",
+    "arch": "aarch64",
+    "kernel": "Linux 6.17.0-1029-nvidia #29-Ubuntu SMP PREEMPT_DYNAMIC",
+    "nvidia_driver": "580.173.02",
+    "unified_memory_gib": 119.7
+  },
+  "container_runtime": {
+    "docker_image": "vllm/vllm-openai:nightly",
+    "image_id": "sha256:f04742d36f6725a0cfb1785fbad13e49cd8d53f4a68381dc31640112a12a180a",
+    "repo_digest": "vllm/vllm-openai@sha256:b1c67f3e2b6921e829381cb6ba65cb1e3a781eed5f4cd73d71af134b4a64e52e",
+    "torch_version": "2.14.0+cu132",
+    "vllm_version": "0.36.0rc1.dev762+g82b5942db",
+    "deterministic_flags": {
+      "HY4_DETERMINISTIC_MOE": "1",
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+      "VLLM_ENABLE_V1_MULTIPROCESSING": "0",
+      "VLLM_USE_BREAKABLE_CUDAGRAPH": "1",
+      "cudagraph_mode": "PIECEWISE",
+      "kv_cache_dtype": "fp8_ds_mla",
+      "kv_cache_memory_bytes": 2684354560
+    }
+  },
+  "models_and_sidecars": {
+    "recipient_backbone": {
+      "path": "Hy4.1-flash-NVFP4",
+      "num_hidden_layers": 42,
+      "hidden_size": 3072,
+      "hc_mult": 4,
+      "native_engram_layers_0based": [
+        1,
+        11,
+        21,
+        31
+      ],
+      "native_engram_shards": [
+        {
+          "layer_0based": 1,
+          "file": "model-00009-of-00028.safetensors",
+          "rows": 164994380,
+          "row_dim_bf16": 96,
+          "data_offset": 152
+        },
+        {
+          "layer_0based": 11,
+          "file": "model-00007-of-00028.safetensors",
+          "rows": 164999008,
+          "row_dim_bf16": 96,
+          "data_offset": 152
+        },
+        {
+          "layer_0based": 21,
+          "file": "model-00004-of-00028.safetensors",
+          "rows": 165004086,
+          "row_dim_bf16": 96,
+          "data_offset": 152
+        },
+        {
+          "layer_0based": 31,
+          "file": "model-00001-of-00028.safetensors",
+          "rows": 165008942,
+          "row_dim_bf16": 96,
+          "data_offset": 152
+        }
+      ]
+    },
+    "donor_engram_sidecar": {
+      "path": "DeepSeek-V4.1-Flash-1214-engram-Q8_0.gguf_file",
+      "file_size_bytes": 208902215392,
+      "data_offset": 192,
+      "ggml_type": "Q8_0",
+      "row_dim": 256,
+      "row_bytes": 272,
+      "total_rows": 768022850,
+      "ple_layers_0based": [
+        1,
+        14
+      ],
+      "slot_0_blk1_rows": 384006168,
+      "slot_1_blk14_rows": 384016682,
+      "official_teacher_lookup_parity_verified": {
+        "slot_0_blk1_dot_corr": 0.99755882,
+        "slot_0_blk1_mean_gate_abs_diff": 0.002522,
+        "slot_1_blk14_dot_corr": 0.97069035,
+        "slot_1_blk14_mean_gate_abs_diff": 0.001125,
+        "teacher_train_tokens_verified_finite": 18504,
+        "teacher_val_tokens_verified_finite": 3218
+      }
+    }
+  },
+  "datasets": {
+    "calibration_train": {
+      "path": "engram_train_corpus.json",
+      "segments": 94,
+      "benchmark_overlap": 0
+    },
+    "calibration_val": {
+      "path": "engram_val_corpus.json",
+      "segments": 15,
+      "benchmark_overlap": 0
+    },
+    "tf300": {
+      "path": "aa_omniscience_all.jsonl",
+      "items": 300
+    },
+    "aaii128": {
+      "path": "aaii_128.jsonl",
+      "items": 128
+    },
+    "omni100": {
+      "path": "aa_omniscience_100.jsonl",
+      "items": 100
+    }
+  }
+}

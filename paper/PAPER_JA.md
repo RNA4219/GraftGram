@@ -1,3 +1,5 @@
+> 本文は Phase 3 の記録です。v1.1.0 の結果は[新版の論文](main.pdf)と[Phase 4 確定版](../reports/phase4/tier1/final_report.md)に掲載しています。
+
 # GraftGram：単一統合メモリ機上の全テーブル常駐不要 400 GiB 級 NVMe SSD mmap 参照基盤による条件付き外部記憶（Engram）の着脱・異種移植・二重同時呼び出し
 
 ## 概要

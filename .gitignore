@@ -27,3 +27,9 @@ dist/
 *.tsuzuri/
 /graftgram
 /graftgram.exe
+
+# Local Phase 4 runs may contain generated tokens, machine paths and service logs.
+# The frozen public scores are kept separately from the live experiment outputs.
+/reports/phase4/*
+!/reports/phase4/preregistration.json
+!/reports/phase4/tier1/

@@ -114,6 +114,17 @@ class NativeEngramSSDReader:
         ]
         lib.ds_open_q8_table.restype = ctypes.c_int
 
+        lib.ds_open_q8_table_v2.argtypes = [
+            ctypes.c_char_p,
+            ctypes.c_int64,
+            ctypes.c_size_t,
+            ctypes.c_void_p,
+            ctypes.c_void_p,
+            ctypes.c_int,
+            ctypes.c_size_t,
+        ]
+        lib.ds_open_q8_table_v2.restype = ctypes.c_int
+
         lib.ds_close_q8_table.argtypes = [ctypes.c_int]
         lib.ds_close_q8_table.restype = ctypes.c_int
 
@@ -129,6 +140,17 @@ class NativeEngramSSDReader:
             ctypes.POINTER(_CFetchMetrics),
         ]
         lib.ds_fetch_q8_dequant.restype = ctypes.c_int
+
+        lib.ds_fetch_q8_slot_dequant.argtypes = [
+            ctypes.c_int,
+            ctypes.c_void_p,
+            ctypes.c_int64,
+            ctypes.c_int,
+            ctypes.c_uint64,
+            ctypes.c_void_p,
+            ctypes.POINTER(_CFetchMetrics),
+        ]
+        lib.ds_fetch_q8_slot_dequant.restype = ctypes.c_int
 
         lib.fetch_layer1_dual.argtypes = [
             ctypes.c_int,
@@ -183,22 +205,25 @@ class NativeEngramSSDReader:
         head_primes: list[int] | None = None,
         hot_cache_slots: int = 0,
     ) -> None:
-        off_t = (
-            torch.tensor(head_offsets, dtype=torch.int64).contiguous()
-            if head_offsets is not None and len(head_offsets) == 24
-            else None
-        )
-        prm_t = (
-            torch.tensor(head_primes, dtype=torch.int64).contiguous()
-            if head_primes is not None and len(head_primes) == 24
-            else None
-        )
-        rc = self._lib.ds_open_q8_table(
+        ncols = 0
+        off_t = None
+        prm_t = None
+        if head_offsets is not None and head_primes is not None:
+            if len(head_offsets) not in (24, 48) or len(head_primes) != len(head_offsets):
+                raise ValueError(
+                    f"DS1214 head_offsets/head_primes must both have length 24 or 48, got "
+                    f"{len(head_offsets)} and {len(head_primes)}"
+                )
+            ncols = len(head_offsets)
+            off_t = torch.tensor(head_offsets, dtype=torch.int64).contiguous()
+            prm_t = torch.tensor(head_primes, dtype=torch.int64).contiguous()
+        rc = self._lib.ds_open_q8_table_v2(
             str(gguf_path).encode("utf-8"),
             int(expected_rows),
             int(data_offset),
             off_t.data_ptr() if off_t is not None else None,
             prm_t.data_ptr() if prm_t is not None else None,
+            int(ncols),
             int(hot_cache_slots),
         )
         if rc != 0:
@@ -247,15 +272,18 @@ class NativeEngramSSDReader:
             raise RuntimeError(f"hy4_fetch_bf16_dedup failed on slot={slot_idx}: rc={u}")
         return unique_buf[:u], local_ids, m.to_dict()
 
-    def fetch_ds_dequant(
+    def fetch_ds_slot_dequant(
         self,
+        ds_slot: int,
         row_ids_cpu_i64: torch.Tensor,
         *,
         shuffled: bool = False,
         shuffle_seed: int = 1337,
         pin_memory: bool = False,
     ) -> tuple[torch.Tensor, FetchMetricsDict]:
-        """Fetch & Q8_0-dequantize DS1214 rows `[T_sel, 6144]` (`float32`)."""
+        """Fetch & Q8_0-dequantize DS1214 slot (`0=Layer 1`, `1=Layer 14`) rows `[T_sel, 6144]` (`float32`)."""
+        if ds_slot not in (0, 1):
+            raise ValueError(f"Expected ds_slot in {{0, 1}}, got {ds_slot}")
         if row_ids_cpu_i64.device.type != "cpu" or row_ids_cpu_i64.dtype != torch.int64:
             row_ids_cpu_i64 = row_ids_cpu_i64.to(device="cpu", dtype=torch.int64)
         rids_c = row_ids_cpu_i64.contiguous()
@@ -264,7 +292,8 @@ class NativeEngramSSDReader:
             raise ValueError(f"Expected 24 DS columns, got {n_cols}")
         out_f32 = torch.empty((t_sel, 6144), dtype=torch.float32, pin_memory=pin_memory)
         m = _CFetchMetrics()
-        rc = self._lib.ds_fetch_q8_dequant(
+        rc = self._lib.ds_fetch_q8_slot_dequant(
+            int(ds_slot),
             rids_c.data_ptr(),
             int(t_sel),
             1 if shuffled else 0,
@@ -273,8 +302,25 @@ class NativeEngramSSDReader:
             ctypes.byref(m),
         )
         if rc < 0:
-            raise RuntimeError(f"ds_fetch_q8_dequant failed: rc={rc}")
+            raise RuntimeError(f"ds_fetch_q8_slot_dequant(slot={ds_slot}) failed: rc={rc}")
         return out_f32, m.to_dict()
+
+    def fetch_ds_dequant(
+        self,
+        row_ids_cpu_i64: torch.Tensor,
+        *,
+        shuffled: bool = False,
+        shuffle_seed: int = 1337,
+        pin_memory: bool = False,
+    ) -> tuple[torch.Tensor, FetchMetricsDict]:
+        """Fetch & Q8_0-dequantize DS1214 slot-0 (`Layer 1`) rows `[T_sel, 6144]` (`float32`)."""
+        return self.fetch_ds_slot_dequant(
+            0,
+            row_ids_cpu_i64,
+            shuffled=shuffled,
+            shuffle_seed=shuffle_seed,
+            pin_memory=pin_memory,
+        )
 
     def fetch_layer1_dual(
         self,

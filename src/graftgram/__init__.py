@@ -15,7 +15,7 @@ from hy4_engram_ssd import (
 if TYPE_CHECKING:
     from hy4_engram_ssd import FetchMetricsDict, NativeEngramSSDReader
 
-__version__ = "0.1.0"
+__version__ = "1.1.0"
 
 
 def __getattr__(name: str) -> Any:

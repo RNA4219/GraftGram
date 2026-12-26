@@ -402,8 +402,9 @@ struct DsQ8Table {
     size_t data_offset = 192;
     int64_t num_rows = 0;
 
-    uint64_t head_offsets[24]{};
-    uint64_t head_primes[24]{};
+    uint64_t head_offsets[48]{};
+    uint64_t head_primes[48]{};
+    int num_bucket_cols = 0;
     bool has_bucket_meta = false;
 
     size_t cache_slots = 0;
@@ -661,17 +662,19 @@ int hy4_fetch_bf16_dedup(
     return static_cast<int>(U);
 }
 
-int ds_open_q8_table(
+int ds_open_q8_table_v2(
     const char* path,
     int64_t expected_rows,
     size_t data_offset,
-    const int64_t* head_offsets24,
-    const int64_t* head_primes24,
+    const int64_t* head_offsets,
+    const int64_t* head_primes,
+    int num_bucket_cols,
     size_t hot_cache_slots
 ) {
     std::call_once(g_init_once, init_globals);
     if (!path) return -1;
     if (hot_cache_slots != 0 && (hot_cache_slots & (hot_cache_slots - 1)) != 0) return -22;
+    if (num_bucket_cols != 0 && num_bucket_cols != 24 && num_bucket_cols != 48) return -23;
 #if defined(_WIN32)
     return -99;
 #else
@@ -714,13 +717,17 @@ int ds_open_q8_table(
     g_ds_table.file_size = fsize;
     g_ds_table.data_offset = data_offset;
     g_ds_table.num_rows = expected_rows;
-    if (head_offsets24 && head_primes24) {
-        for (int c = 0; c < 24; ++c) {
-            g_ds_table.head_offsets[c] = static_cast<uint64_t>(head_offsets24[c]);
-            g_ds_table.head_primes[c] = static_cast<uint64_t>(head_primes24[c]);
+    std::memset(g_ds_table.head_offsets, 0, sizeof(g_ds_table.head_offsets));
+    std::memset(g_ds_table.head_primes, 0, sizeof(g_ds_table.head_primes));
+    if (head_offsets && head_primes && num_bucket_cols > 0) {
+        for (int c = 0; c < num_bucket_cols; ++c) {
+            g_ds_table.head_offsets[c] = static_cast<uint64_t>(head_offsets[c]);
+            g_ds_table.head_primes[c] = static_cast<uint64_t>(head_primes[c]);
         }
+        g_ds_table.num_bucket_cols = num_bucket_cols;
         g_ds_table.has_bucket_meta = true;
     } else {
+        g_ds_table.num_bucket_cols = 0;
         g_ds_table.has_bucket_meta = false;
     }
     g_ds_table.cache_slots = hot_cache_slots;
@@ -735,6 +742,18 @@ int ds_open_q8_table(
     quota_mgr().bind_table(4, fd, static_cast<uint8_t*>(ptr), fsize);
     return 0;
 #endif
+}
+
+int ds_open_q8_table(
+    const char* path,
+    int64_t expected_rows,
+    size_t data_offset,
+    const int64_t* head_offsets24,
+    const int64_t* head_primes24,
+    size_t hot_cache_slots
+) {
+    int ncols = (head_offsets24 && head_primes24) ? 24 : 0;
+    return ds_open_q8_table_v2(path, expected_rows, data_offset, head_offsets24, head_primes24, ncols, hot_cache_slots);
 }
 
 int ds_close_q8_table(int drop_cache) {
@@ -779,7 +798,8 @@ int64_t ds_drop_cache_q8() {
 #endif
 }
 
-int ds_fetch_q8_dequant(
+int ds_fetch_q8_slot_dequant(
+    int ds_slot,
     const int64_t* row_ids_in,
     int64_t num_tokens,
     int shuffled_mode,
@@ -787,8 +807,16 @@ int ds_fetch_q8_dequant(
     float* out_f32,
     FetchMetrics* metrics_out
 ) {
+    if (ds_slot < 0 || ds_slot > 1) return -25;
     std::shared_lock<std::shared_mutex> rlk(g_ds_table.rw_mu);
     if (!g_ds_table.map_base || g_ds_table.fd < 0) return -2;
+    const int base_col = ds_slot * 24;
+    if (g_ds_table.has_bucket_meta && (base_col + 24 > g_ds_table.num_bucket_cols)) {
+        return -24;
+    }
+    if (shuffled_mode && !g_ds_table.has_bucket_meta) {
+        return -26;
+    }
     ThreadIoSnap io0 = take_thread_io_snap();
     uint64_t t0 = monotonic_ns();
     if (num_tokens <= 0) {
@@ -806,15 +834,24 @@ int ds_fetch_q8_dequant(
             int64_t rid = row_ids_in[t * 24 + c];
             if (rid < -1 || rid >= g_ds_table.num_rows) return -10;
             if (rid >= 0) {
-                if (shuffled_mode && g_ds_table.has_bucket_meta) {
-                    rid = static_cast<int64_t>(shuffle_in_bucket(
-                        static_cast<uint64_t>(rid),
-                        g_ds_table.head_offsets[c],
-                        g_ds_table.head_primes[c],
-                        shuffle_seed,
-                        0,
-                        c
-                    ));
+                if (g_ds_table.has_bucket_meta) {
+                    const uint64_t off_c = g_ds_table.head_offsets[base_col + c];
+                    const uint64_t prm_c = g_ds_table.head_primes[base_col + c];
+                    const uint64_t urid = static_cast<uint64_t>(rid);
+                    if (urid < off_c || urid >= off_c + prm_c) {
+                        // Fail-closed physical table-region & prime-bucket boundary guard!
+                        return -11;
+                    }
+                    if (shuffled_mode) {
+                        rid = static_cast<int64_t>(shuffle_in_bucket(
+                            urid,
+                            off_c,
+                            prm_c,
+                            shuffle_seed,
+                            static_cast<uint64_t>(ds_slot),
+                            static_cast<uint64_t>(c)
+                        ));
+                    }
                 }
                 eff_ids[t * 24 + c] = rid;
                 valid_ids.push_back(rid);
@@ -923,6 +960,17 @@ int ds_fetch_q8_dequant(
         *metrics_out = FetchMetrics{t0, t1, num_tokens, total_lookups, U, cache_hits, madv_pages, rb_delta};
     }
     return static_cast<int>(U);
+}
+
+int ds_fetch_q8_dequant(
+    const int64_t* row_ids_in,
+    int64_t num_tokens,
+    int shuffled_mode,
+    uint64_t shuffle_seed,
+    float* out_f32,
+    FetchMetrics* metrics_out
+) {
+    return ds_fetch_q8_slot_dequant(0, row_ids_in, num_tokens, shuffled_mode, shuffle_seed, out_f32, metrics_out);
 }
 
 int fetch_layer1_dual(

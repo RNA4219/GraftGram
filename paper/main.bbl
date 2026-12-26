@@ -1,0 +1,106 @@
+\begin{thebibliography}{10}
+
+\bibitem{agrestimin2005}
+Alan Agresti and Yongyi Min.
+\newblock Simple improved confidence intervals for comparing matched
+  proportions.
+\newblock {\em Statistics in Medicine}, 24(5):729--740, 2005.
+
+\bibitem{aaomniscience2025}
+{Artificial Analysis}.
+\newblock {AA-Omniscience}: Evaluating long-tail knowledge and epistemic
+  calibration in frontier language models.
+\newblock \url{https://arxiv.org/abs/2511.13029}, 2025.
+
+\bibitem{cheng2026engram}
+Xin Cheng, Wangding Zeng, Damai Liu, Qiaozhe Chen, Bingxuan Wang, Xiao Bi, Hong
+  Liu, Zhenda Pan, Fuli Zhang, et~al.
+\newblock Conditional memory via scalable lookup: A new axis of sparsity for
+  large language models.
+\newblock \url{https://arxiv.org/abs/2601.07372}, 2026.
+
+\bibitem{deepseekv41flash2026}
+{DeepSeek-AI}.
+\newblock {DeepSeek-V4.1-Flash}: Pushing the limits of {KV} cache compression.
+\newblock \url{https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214},
+  2026.
+
+\bibitem{holm1979}
+Sture Holm.
+\newblock A simple sequentially rejective multiple test procedure.
+\newblock {\em Scandinavian Journal of Statistics}, 6(2):65--70, 1979.
+
+\bibitem{liu2026scaling}
+Hong Liu et~al.
+\newblock Scaling embeddings outperforms scaling experts in language models.
+\newblock \url{https://arxiv.org/abs/2601.21204}, 2026.
+
+\bibitem{mcnemar1947}
+Quinn McNemar.
+\newblock Note on the sampling error of the difference between correlated
+  proportions or percentages.
+\newblock {\em Psychometrika}, 12(2):153--157, 1947.
+
+\bibitem{nemochonk2026}
+Ryosuke Nakajima.
+\newblock Do routing maps transfer across 2-bit mixed-precision quantization? a
+  causal audit of {NemoChonk-Nano-95B-A7B} {GSQ-RCO} on consumer hardware.
+\newblock \url{https://doi.org/10.5281/zenodo.25451290}, 2026.
+
+\bibitem{nemosand2026}
+Ryosuke Nakajima.
+\newblock {NemoSand} v0.2.0: 128k hot-row cache and selective risk-coverage for
+  cross-tokenizer {Engram} grafting.
+\newblock \url{https://github.com/RNA4219/NemoSand/releases/tag/v0.2.0}, 2026.
+\newblock GitHub release \texttt{v0.2.0} (commit \texttt{8daeed4}).
+
+\bibitem{hle2025}
+Long Phan, Alice Gatti, Ziwen Han, Nathaniel Li, Josephina Hu, Hugh Zhang,
+  et~al.
+\newblock Humanity's last exam.
+\newblock \url{https://arxiv.org/abs/2501.14249}, 2025.
+
+\bibitem{radixark2026hy41nvfp4}
+{RadixArk}.
+\newblock {Hy4.1-flash-NVFP4}.
+\newblock \url{https://huggingface.co/RadixArk/Hy4.1-flash-NVFP4}, 2026.
+
+\bibitem{gpqa2023}
+David Rein, Betty~Li Hou, Asa~Cooper Stickland, Jackson Petty, Richard~Yuanzhe
+  Pang, Julien Dirani, Julian Michael, and Samuel~R. Bowman.
+\newblock {GPQA}: A graduate-level {Google}-proof {Q\&A} benchmark.
+\newblock \url{https://arxiv.org/abs/2311.12022}, 2023.
+
+\bibitem{hy41flash2026}
+{Tencent Hy Team}.
+\newblock {Hy4.1-flash}.
+\newblock \url{https://huggingface.co/tencent/Hy4.1-flash}, 2026.
+
+\bibitem{williams1949}
+Evan~J. Williams.
+\newblock Experimental designs balanced for the estimation of residual effects
+  of treatments.
+\newblock {\em Australian Journal of Scientific Research, Series A: Physical
+  Sciences}, 2(2):149--168, 1949.
+
+\bibitem{mmluprox2025}
+Weihao Xuan et~al.
+\newblock {MMLU-ProX}: A multilingual benchmark for advanced large language
+  model evaluation, 2025.
+\newblock arXiv:2503.10497, \url{https://arxiv.org/abs/2503.10497}.
+
+\bibitem{rfc3629}
+Francois Yergeau.
+\newblock {UTF-8}, a transformation format of {ISO 10646}.
+\newblock \url{https://www.rfc-editor.org/rfc/rfc3629}, 2003.
+\newblock IETF RFC 3629.
+
+\bibitem{zhu2024hyperconnections}
+Defa Zhu, Hongzhi Huang, Zihao Huang, Yutao Zeng, Yunyao Mao, Banggu Wu, Qiyang
+  Min, and Xun Zhou.
+\newblock Hyper-connections.
+\newblock In {\em International Conference on Learning Representations (ICLR)},
+  2025.
+\newblock arXiv:2409.19606, \url{https://arxiv.org/abs/2409.19606}.
+
+\end{thebibliography}

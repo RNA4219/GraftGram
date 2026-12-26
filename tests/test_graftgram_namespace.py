@@ -8,7 +8,7 @@ from graftgram.cli import main as cli_main
 
 
 def test_graftgram_public_exports(capsys) -> None:
-    assert graftgram.__version__ == "0.1.0"
+    assert graftgram.__version__ == "1.1.0"
     assert graftgram.is_complete_utf8_end(b"GraftGram")
     assert not graftgram.is_complete_utf8_end("接ぎ木".encode("utf-8")[:-1])
     shuffled_a = graftgram.shuffle_in_bucket(1_000_123, 1_000_000, 1_000_003, seed=42)

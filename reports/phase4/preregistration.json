@@ -1,0 +1,168 @@
+{
+  "schema": "graftgram-phase4-preregistration/v1",
+  "title": "GraftGram Phase 4: Depth-Matched and Injection-Timing-Matched Cross-Model Engram Replacement",
+  "frozen_at": "2026-12-26T04:10:00+09:00",
+  "base_git_commit": "ecffc75565e1d0760606a7f49a54a8d9e78d8e53",
+  "phase3_preservation_contract": {
+    "overwrite_phase3_outputs": false,
+    "push_to_github": false,
+    "publish_to_zenodo": false,
+    "update_doi": false,
+    "reuse_phase3_baseline_rule": "Only A0, A4 (==A), B1 (==B), and B1_SHUF (==B_SHUF) may reuse verified Phase 3 item checkpoints, strictly contingent on bit-for-bit fixed-chunk SHA-256 and teacher-forced NLL equivalence verification in equivalence_checks.json."
+  },
+  "forward_graph_injection_contract": {
+    "recipient_model": "RadixArk/Hy4.1-flash-NVFP4",
+    "recipient_num_layers": 42,
+    "recipient_native_engram_layers_1based_hf_config": [2, 12, 22, 32],
+    "recipient_native_engram_layers_0based_runtime": [1, 11, 21, 31],
+    "donor_model": "DeepSeek-V4.1-Flash-1214",
+    "donor_num_layers": 40,
+    "donor_native_engram_layers_0based": [1, 14],
+    "donor_tables": {
+      "D1": {
+        "ds_slot": 0,
+        "donor_layer_0based": 1,
+        "num_rows": 384006168,
+        "physical_row_range_inclusive": [0, 384006167],
+        "head_columns": [0, 23],
+        "multipliers_u64": [76632096046245, 4839876093313, 35959672319349, 73987337458391],
+        "donor_kv_asset": "ds41_blk1_engram_kv_f16.npy",
+        "donor_gate_asset": "ds41_blk1_engram_gate_f32.npy"
+      },
+      "D14": {
+        "ds_slot": 1,
+        "donor_layer_0based": 14,
+        "num_rows": 384016682,
+        "physical_row_range_inclusive": [384006168, 768022849],
+        "head_columns": [24, 47],
+        "multipliers_u64": [67716810739261, 51510806800915, 30921347202721, 82619226485591],
+        "donor_kv_asset": "ds41_blk14_engram_kv_f16.npy",
+        "donor_gate_asset": "ds41_blk14_engram_gate_f32.npy"
+      }
+    },
+    "donor_blk1_vs_blk14_kv_cosine": -0.000017,
+    "exact_graph_position": "Immediately after previous decoder layer hc_mlp_layer.post(*carry) (carry flushed to None) and layer.hc_attn_layer.prepare_input(hidden) -> h_pre [T, 4, 3072], and strictly before layer.ihc_attn_boundary (hc_pre + input_layernorm + MLA/SWA self_attn + ihc_mlp_boundary + MoE). Identical across prefill and decode.",
+    "providers": ["disabled", "native", "ds_layer_1", "ds_layer_14", "ds_layer_1_shuf", "ds_layer_14_shuf"]
+  },
+  "adapter_and_alpha_contract": {
+    "families": {
+      "SHARED": "Uses Layer-1 cross-model subspace map (Q_eff_H1, S_K_H1, W_align_H1, w_g_H1, stream_mask_H1) without recipient-deep-layer refitting (folded with each donor table's own DS1214 engram_kv matrix; for D1 this is literally the unmodified Phase 2/3 adapter_hy4_slot0 binary).",
+      "FITTED": "Independently fitted M4-Sparse adapter for each (Donor Table x Recipient Layer) pair strictly on 94-segment engram_train_corpus.json (18,504 DS tokens) and validated on 15-segment engram_val_corpus.json (3,218 DS tokens), under pure Mode A0 backbone trajectory (backbone frozen, donor Engram frozen, native Engram frozen, zero native-Engram output teacher, zero benchmark exposure).",
+      "DISTILLED_SEPARATE": "Isolated diagnostic control (F1_DISTILLED) where value ridge alignment incorporates Native Mode A Engram delta on the 94-segment train corpus; reported separately as knowledge distillation and excluded from pure cross-model replacement claims."
+    },
+    "primary_alpha_policy": {
+      "name": "FIXED_00236",
+      "per_layer_alpha": 0.0236,
+      "tau": 0.05,
+      "unit_rms_val": true,
+      "v_scale": 1.0
+    },
+    "sensitivity_alpha_policies": {
+      "NATIVE_RMS_MATCHED": "Per-layer alpha calibrated strictly on 94-segment train corpus so active DS injection delta RMS matches measured Native Mode A injection delta RMS at each layer l in {1, 11, 21, 31} (subject to train-only p99 <= 0.25 stability cap).",
+      "RMS_NORMALIZED_4L": 0.0118,
+      "LINEAR_NORMALIZED_4L": 0.0059
+    }
+  },
+  "experimental_modes": {
+    "A0": {"slots_1_11_21_31": ["OFF", "OFF", "OFF", "OFF"], "extra_layers": {}, "adapter_family": "NONE", "role": "baseline_zero_engram"},
+    "A1": {"slots_1_11_21_31": ["H1", "OFF", "OFF", "OFF"], "extra_layers": {}, "adapter_family": "NONE", "role": "baseline_native_1layer"},
+    "A4": {"slots_1_11_21_31": ["H1", "H11", "H21", "H31"], "extra_layers": {}, "adapter_family": "NONE", "role": "baseline_native_4layer"},
+    "B1": {"slots_1_11_21_31": ["D1", "OFF", "OFF", "OFF"], "extra_layers": {}, "adapter_family": "FITTED_L1", "role": "baseline_ds_1layer"},
+    "B1_SHUF": {"slots_1_11_21_31": ["D1_SHUF", "OFF", "OFF", "OFF"], "extra_layers": {}, "adapter_family": "FITTED_L1", "role": "shuffle_control"},
+    "L1": {"slots_1_11_21_31": ["OFF", "H11", "H21", "H31"], "extra_layers": {}, "adapter_family": "NONE", "role": "leave_one_out"},
+    "L11": {"slots_1_11_21_31": ["H1", "OFF", "H21", "H31"], "extra_layers": {}, "adapter_family": "NONE", "role": "leave_one_out"},
+    "L21": {"slots_1_11_21_31": ["H1", "H11", "OFF", "H31"], "extra_layers": {}, "adapter_family": "NONE", "role": "leave_one_out"},
+    "L31": {"slots_1_11_21_31": ["H1", "H11", "H21", "OFF"], "extra_layers": {}, "adapter_family": "NONE", "role": "leave_one_out"},
+    "R1": {"slots_1_11_21_31": ["D1", "H11", "H21", "H31"], "extra_layers": {}, "adapter_family": "FITTED", "role": "single_layer_replacement"},
+    "R1_SHUF": {"slots_1_11_21_31": ["D1_SHUF", "H11", "H21", "H31"], "extra_layers": {}, "adapter_family": "FITTED", "role": "shuffle_control"},
+    "R11": {"slots_1_11_21_31": ["H1", "D14", "H21", "H31"], "extra_layers": {}, "adapter_family": "FITTED", "role": "single_layer_replacement"},
+    "R11_SHUF": {"slots_1_11_21_31": ["H1", "D14_SHUF", "H21", "H31"], "extra_layers": {}, "adapter_family": "FITTED", "role": "shuffle_control"},
+    "R11_SHARED": {"slots_1_11_21_31": ["H1", "D14", "H21", "H31"], "extra_layers": {}, "adapter_family": "SHARED", "role": "shared_adapter_ablation"},
+    "R21": {"slots_1_11_21_31": ["H1", "H11", "D14", "H31"], "extra_layers": {}, "adapter_family": "FITTED", "role": "single_layer_replacement"},
+    "R21_SHUF": {"slots_1_11_21_31": ["H1", "H11", "D14_SHUF", "H31"], "extra_layers": {}, "adapter_family": "FITTED", "role": "shuffle_control"},
+    "R21_SHARED": {"slots_1_11_21_31": ["H1", "H11", "D14", "H31"], "extra_layers": {}, "adapter_family": "SHARED", "role": "shared_adapter_ablation"},
+    "R31": {"slots_1_11_21_31": ["H1", "H11", "H21", "D14"], "extra_layers": {}, "adapter_family": "FITTED", "role": "single_layer_replacement"},
+    "R31_SHUF": {"slots_1_11_21_31": ["H1", "H11", "H21", "D14_SHUF"], "extra_layers": {}, "adapter_family": "FITTED", "role": "shuffle_control"},
+    "R31_SHARED": {"slots_1_11_21_31": ["H1", "H11", "H21", "D14"], "extra_layers": {}, "adapter_family": "SHARED", "role": "shared_adapter_ablation"},
+    "F1": {"slots_1_11_21_31": ["D1", "D14", "D14", "D14"], "extra_layers": {}, "adapter_family": "FITTED", "role": "primary_full_replacement"},
+    "F1_SHUF": {"slots_1_11_21_31": ["D1_SHUF", "D14_SHUF", "D14_SHUF", "D14_SHUF"], "extra_layers": {}, "adapter_family": "FITTED", "role": "shuffle_control"},
+    "F1_SHARED": {"slots_1_11_21_31": ["D1", "D14", "D14", "D14"], "extra_layers": {}, "adapter_family": "SHARED", "role": "shared_adapter_ablation"},
+    "F2": {"slots_1_11_21_31": ["D1", "D1", "D14", "D14"], "extra_layers": {}, "adapter_family": "FITTED", "role": "exploratory_full_replacement"},
+    "F2_SHUF": {"slots_1_11_21_31": ["D1_SHUF", "D1_SHUF", "D14_SHUF", "D14_SHUF"], "extra_layers": {}, "adapter_family": "FITTED", "role": "shuffle_control"},
+    "F3": {"slots_1_11_21_31": ["D1", "D14", "D1", "D14"], "extra_layers": {}, "adapter_family": "FITTED", "role": "exploratory_full_replacement"},
+    "F3_SHUF": {"slots_1_11_21_31": ["D1_SHUF", "D14_SHUF", "D1_SHUF", "D14_SHUF"], "extra_layers": {}, "adapter_family": "FITTED", "role": "shuffle_control"},
+    "F4": {"slots_1_11_21_31": ["D1", "D1", "D1", "D1"], "extra_layers": {}, "adapter_family": "FITTED", "role": "exploratory_full_replacement"},
+    "F4_SHARED": {"slots_1_11_21_31": ["D1", "D1", "D1", "D1"], "extra_layers": {}, "adapter_family": "SHARED", "role": "shared_adapter_ablation_b4_shared"},
+    "F4_SHARED_SHUF": {"slots_1_11_21_31": ["D1_SHUF", "D1_SHUF", "D1_SHUF", "D1_SHUF"], "extra_layers": {}, "adapter_family": "SHARED", "role": "shuffle_control"},
+    "F5": {"slots_1_11_21_31": ["D14", "D14", "D14", "D14"], "extra_layers": {}, "adapter_family": "FITTED", "role": "exploratory_full_replacement"},
+    "B2_NATIVE": {"slots_1_11_21_31": ["D1", "OFF", "OFF", "OFF"], "extra_layers": {"14": "D14"}, "adapter_family": "FITTED", "role": "donor_original_placement_non_native_l14"},
+    "B2_NATIVE_SHUF": {"slots_1_11_21_31": ["D1_SHUF", "OFF", "OFF", "OFF"], "extra_layers": {"14": "D14_SHUF"}, "adapter_family": "FITTED", "role": "shuffle_control"},
+    "B2_ALIGNED": {"slots_1_11_21_31": ["D1", "D14", "OFF", "OFF"], "extra_layers": {}, "adapter_family": "FITTED", "role": "donor_2layer_aligned_to_hy_l1_l11"},
+    "B2_ALIGNED_SHUF": {"slots_1_11_21_31": ["D1_SHUF", "D14_SHUF", "OFF", "OFF"], "extra_layers": {}, "adapter_family": "FITTED", "role": "shuffle_control"},
+    "C4": {"slots_1_11_21_31": ["H1+D1", "H11+D14", "H21+D14", "H31+D14"], "extra_layers": {}, "adapter_family": "FITTED", "role": "parallel_dual_4layer_exploratory"},
+    "C4_SHUF": {"slots_1_11_21_31": ["H1+D1_SHUF", "H11+D14_SHUF", "H21+D14_SHUF", "H31+D14_SHUF"], "extra_layers": {}, "adapter_family": "FITTED", "role": "shuffle_control"}
+  },
+  "benchmarks": {
+    "tf300": {"dataset": "aa_omniscience_all.jsonl", "n_items": 300, "metric": "teacher_forced_gold_answer_nll", "reasoning_effort": "no_think", "batch_size": 1},
+    "aaii": {"dataset": "aaii_128.jsonl", "n_items": 128, "domains": {"aa_omniscience": 32, "hle_gold": 32, "gpqa_diamond": 32, "mmlu_prox_ja": 32}, "reasoning_effort": "high", "stage1_max_tokens": 2048, "stage2_forced_max_tokens": 32, "forced_suffix_ids": [120030, 198, 16435, 6144, 25], "batch_size": 16, "enable_prefix_caching": false},
+    "omni": {"dataset": "aa_omniscience_100.jsonl", "n_items": 100, "reasoning_effort": "no_think", "max_tokens": 64, "batch_size": 1}
+  },
+  "statistics": {
+    "alpha": 0.05,
+    "shuffle_seed": 1337,
+    "permutation_seed": 20261226,
+    "n_permutations": 100000,
+    "n_bootstrap": 10000,
+    "recovery_ratio_stability_rule": "Compute Recovery = Donor_contribution / Native_contribution only when Native_contribution > 0 ( >= +2 items on Binary or >= +0.010 nats on NLL ); otherwise omit ratio interpretation and report raw paired deltas + 95% CIs.",
+    "non_equivalence_policy": "p >= 0.05 is strictly labeled INCONCLUSIVE and never interpreted as equivalence.",
+    "confirmatory_family_m16": [
+      {"id": "C01_A4_vs_A0", "treatment": "A4", "control": "A0", "question": "Q2_native_4layer_total_effect"},
+      {"id": "C02_A1_vs_A0", "treatment": "A1", "control": "A0", "question": "Q2_native_layer1_only_effect"},
+      {"id": "C03_A4_vs_A1", "treatment": "A4", "control": "A1", "question": "Q2_native_deep_layers_11_21_31_effect"},
+      {"id": "C04_A1_vs_B1", "treatment": "A1", "control": "B1", "question": "Q3_1layer_matched_native_vs_ds"},
+      {"id": "C05_R1_vs_L1", "treatment": "R1", "control": "L1", "question": "Q3_Q4_layer1_replacement_recovery"},
+      {"id": "C06_R11_vs_L11", "treatment": "R11", "control": "L11", "question": "Q3_Q4_layer11_replacement_recovery"},
+      {"id": "C07_R21_vs_L21", "treatment": "R21", "control": "L21", "question": "Q3_Q4_layer21_replacement_recovery"},
+      {"id": "C08_R31_vs_L31", "treatment": "R31", "control": "L31", "question": "Q3_Q4_layer31_replacement_recovery"},
+      {"id": "C09_R1_vs_R1SHUF", "treatment": "R1", "control": "R1_SHUF", "question": "Q9_layer1_shuffle_specificity"},
+      {"id": "C10_R11_vs_R11SHUF", "treatment": "R11", "control": "R11_SHUF", "question": "Q9_layer11_shuffle_specificity"},
+      {"id": "C11_R21_vs_R21SHUF", "treatment": "R21", "control": "R21_SHUF", "question": "Q9_layer21_shuffle_specificity"},
+      {"id": "C12_R31_vs_R31SHUF", "treatment": "R31", "control": "R31_SHUF", "question": "Q9_layer31_shuffle_specificity"},
+      {"id": "C13_F1_vs_A0", "treatment": "F1", "control": "A0", "question": "Q6_full_4layer_replacement_vs_off"},
+      {"id": "C14_F1_vs_F1SHUF", "treatment": "F1", "control": "F1_SHUF", "question": "Q9_full_4layer_shuffle_specificity"},
+      {"id": "C15_F1_vs_B1", "treatment": "F1", "control": "B1", "question": "Q6_full_4layer_vs_1layer_ds"},
+      {"id": "C16_A4_vs_F1", "treatment": "A4", "control": "F1", "question": "Q6_native_4layer_vs_full_replacement"}
+    ],
+    "secondary_structural_contrasts": [
+      {"id": "S01_A4_vs_L1", "treatment": "A4", "control": "L1"},
+      {"id": "S02_A4_vs_L11", "treatment": "A4", "control": "L11"},
+      {"id": "S03_A4_vs_L21", "treatment": "A4", "control": "L21"},
+      {"id": "S04_A4_vs_L31", "treatment": "A4", "control": "L31"},
+      {"id": "S05_B2NATIVE_vs_A0", "treatment": "B2_NATIVE", "control": "A0"},
+      {"id": "S06_B2NATIVE_vs_B1", "treatment": "B2_NATIVE", "control": "B1"},
+      {"id": "S07_B2NATIVE_vs_SHUF", "treatment": "B2_NATIVE", "control": "B2_NATIVE_SHUF"},
+      {"id": "S08_B2ALIGNED_vs_B1", "treatment": "B2_ALIGNED", "control": "B1"},
+      {"id": "S09_B2ALIGNED_vs_SHUF", "treatment": "B2_ALIGNED", "control": "B2_ALIGNED_SHUF"},
+      {"id": "S10_F1_vs_B2NATIVE", "treatment": "F1", "control": "B2_NATIVE"},
+      {"id": "S11_F1_vs_B2ALIGNED", "treatment": "F1", "control": "B2_ALIGNED"},
+      {"id": "S12_F1_vs_F1SHARED", "treatment": "F1", "control": "F1_SHARED"},
+      {"id": "S13_F4_vs_F4SHARED", "treatment": "F4", "control": "F4_SHARED"},
+      {"id": "S14_F4SHARED_vs_SHUF", "treatment": "F4_SHARED", "control": "F4_SHARED_SHUF"},
+      {"id": "S15_R11_vs_R11SHARED", "treatment": "R11", "control": "R11_SHARED"},
+      {"id": "S16_R21_vs_R21SHARED", "treatment": "R21", "control": "R21_SHARED"},
+      {"id": "S17_R31_vs_R31SHARED", "treatment": "R31", "control": "R31_SHARED"},
+      {"id": "S18_F1_vs_F2", "treatment": "F1", "control": "F2"},
+      {"id": "S19_F1_vs_F3", "treatment": "F1", "control": "F3"},
+      {"id": "S20_F1_vs_F4", "treatment": "F1", "control": "F4"},
+      {"id": "S21_F1_vs_F5", "treatment": "F1", "control": "F5"},
+      {"id": "S22_F2_vs_F2SHUF", "treatment": "F2", "control": "F2_SHUF"},
+      {"id": "S23_F3_vs_F3SHUF", "treatment": "F3", "control": "F3_SHUF"},
+      {"id": "S24_C4_vs_A4", "treatment": "C4", "control": "A4"},
+      {"id": "S25_C4_vs_C4SHUF", "treatment": "C4", "control": "C4_SHUF"}
+    ],
+    "paired_interaction_contrasts": [
+      {"id": "I01_MULTILAYER_FITTED_VS_NATIVE", "formula": "(F1 - B1) - (A4 - A1)"},
+      {"id": "I02_MULTILAYER_SHARED_VS_NATIVE", "formula": "(F4_SHARED - B1) - (A4 - A1)"}
+    ]
+  }
+}

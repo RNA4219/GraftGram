@@ -1,3 +1,5 @@
+> This document covers Phase 3. See the [revised paper](main.pdf) and [Phase 4 results](../reports/phase4/tier1/benchmark_summary.csv) for v1.1.0.
+
 # GraftGram: SSD-Backed Native and Cross-Model Engram Mounting — A Nine-Mode Ablation on `Hy4.1-Flash`
 
 **Author**: `RNA4219`, Independent Researcher  
