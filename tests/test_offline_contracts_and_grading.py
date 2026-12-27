@@ -163,6 +163,26 @@ def test_d2_saturation_credit_alternation_and_swa_rollback() -> None:
     assert ff_4 == out_full[4]
 
 
+def test_final_option_line_after_explanation() -> None:
+    extract = eval_mod.extract_mcq_letter_5tier
+    assert extract("説明文です。\nB", "ABCD") == "B"
+    assert extract("候補（C）を除外。\r\n\r\n Ｂ \r\n", "ABCD") == "B"
+    assert extract("The calculation gives 0.85.\n\nD", "ABCD") == "D"
+    assert extract("Reasoning.\nE", "ABCD") == ""
+    assert extract("Reasoning.\nB\nStill unsure.", "ABCD") == ""
+    assert extract("Reasoning.\nA\nB", "ABCD") == ""
+    assert extract("Reasoning.\nB or C", "ABCD") == ""
+    assert extract(r"\boxed{A}" + "\nB", "ABCD") == "A"
+
+    doc = {"bench": "mmlu_prox_ja", "answer": "B"}
+    grade = eval_mod.grade_item_diagnostic_constrained
+    reply = "</think:opensource>説明中の（C）を除外。\n\nB<｜hy_end:opensource｜>"
+    assert grade("aaii", doc, reply, forced=False) == "correct"
+    assert grade("aaii", doc, "説明文です。\nB", forced=False) == "incorrect"
+    assert grade("aaii", doc, "</think>Final Answer: B\nChecking again.\nC", forced=True) == "correct"
+    assert grade("aaii", doc, "</think>説明文です。\nJ", forced=False) == "incorrect"
+
+
 def test_fail_closed_cot_grading_and_locked_m12_contract() -> None:
     # Unclosed CoT MUST score incorrect under require_think_close=True even if option letter appears in CoT
     unclosed = "<think:opensource>Maybe the answer is C, let me double check..."

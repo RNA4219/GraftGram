@@ -40,6 +40,7 @@ if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
 from phase3_audited_eval import (
+    DIAGNOSTIC_PARSER,
     EOS_ID,
     EOT_ID,
     FORCED_SUFFIX_IDS,
@@ -833,6 +834,19 @@ def run_aaii128_phase4_mode(
         if p3_ckpt.is_file():
             p3_rows = [json.loads(l) for l in p3_ckpt.read_text(encoding="utf-8").splitlines() if l.strip()]
             if len(p3_rows) == len(docs):
+                # The generation is reusable even when the diagnostic parser has changed.
+                by_id = {d["task_id"]: d for d in docs}
+                for row in p3_rows:
+                    verdict = grade_item_diagnostic_constrained(
+                        "aaii", by_id[row["task_id"]],
+                        tok.decode(row["gen_ids"], skip_special_tokens=False),
+                        forced=bool(row["forced"]),
+                    )
+                    row.update(
+                        diag_verdict=verdict,
+                        diag_correct=int(verdict == "correct"),
+                        diag_parser=DIAGNOSTIC_PARSER,
+                    )
                 # Rewrite mode label cleanly into Phase 4 checkpoint dir (never touching Phase 3 files!)
                 with ckpt_path.open("w", encoding="utf-8") as f:
                     for r in p3_rows:
