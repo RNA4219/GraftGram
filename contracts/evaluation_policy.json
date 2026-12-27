@@ -1,0 +1,68 @@
+{
+  "schema": "evaluation-policy/v1",
+  "policy_id": "hy4-engram-ssd-3phase-v3-m12-b16-locked",
+  "frozen_at": "2026-12-25T10:50:00+09:00",
+  "noise_calibration": {
+    "kind": "ledger",
+    "ref": "contracts/calibration_baseline.json",
+    "sha256": "a8c7972d5b21d0745d302b6f572a6f2a3f02231d51e60dfde34395ede4bcea0c"
+  },
+  "statistics": {
+    "method": "Confirmatory Primary: Exact paired two-sided McNemar (Clopper-Pearson central exact, no mid-p) + Global Holm-Bonferroni adjustment across m=12 atomic contrasts (6 contrasts x 2 suites, sign-constrained p_holm < 0.05 and b > c; terminal verdicts emitted only when all 12/12 contrasts are complete). Mechanistic Secondary (diagnostic_only=true): paired per-item teacher-forced mean NLL delta with 100k sign-flip permutation test (seed=20261225), AA-Omniscience selective risk-coverage net score, and offline post-think first-line option-constrained parser sensitivity audit on saved gen_ids.",
+    "params": {
+      "alpha": 0.05,
+      "family_size_m": 12,
+      "shuffle_seed": 1337,
+      "forced_suffix_text": "</think:opensource>\nFinal Answer:",
+      "forced_suffix_ids": [120030, 198, 16435, 6144, 25],
+      "stop_token_ids": [120025, 120008],
+      "omni_batch_size": 1,
+      "aaii_batch_size": 16,
+      "aaii_enable_prefix_caching": false,
+      "aaii_cudagraph_capture_sizes": [1, 2, 4, 8, 16],
+      "aaii_width1_anchor_archive": "results/raw/A.aaii.width1_prefix16.jsonl",
+      "atomic_hypothesis_family_m12": [
+        {"id": "H01_P1_A_vs_A0_AAII", "suite": "aaii", "treatment": "A", "control": "A0"},
+        {"id": "H02_P3_C_vs_A_AAII", "suite": "aaii", "treatment": "C", "control": "A"},
+        {"id": "H03_P3_C_vs_CSHUF_AAII", "suite": "aaii", "treatment": "C", "control": "C_SHUF"},
+        {"id": "H04_P3_B_vs_BSHUF_AAII", "suite": "aaii", "treatment": "B", "control": "B_SHUF"},
+        {"id": "H05_P3_B_vs_A0_AAII", "suite": "aaii", "treatment": "B", "control": "A0"},
+        {"id": "H06_P3_D2_vs_D2SHUF_AAII", "suite": "aaii", "treatment": "D-2", "control": "D-2_SHUF"},
+        {"id": "H07_P1_A_vs_A0_OMNI", "suite": "omni", "treatment": "A", "control": "A0"},
+        {"id": "H08_P3_C_vs_A_OMNI", "suite": "omni", "treatment": "C", "control": "A"},
+        {"id": "H09_P3_C_vs_CSHUF_OMNI", "suite": "omni", "treatment": "C", "control": "C_SHUF"},
+        {"id": "H10_P3_B_vs_BSHUF_OMNI", "suite": "omni", "treatment": "B", "control": "B_SHUF"},
+        {"id": "H11_P3_B_vs_A0_OMNI", "suite": "omni", "treatment": "B", "control": "A0"},
+        {"id": "H12_P3_D2_vs_D2SHUF_OMNI", "suite": "omni", "treatment": "D-2", "control": "D-2_SHUF"}
+      ],
+      "weekend_switchover_reference": {
+        "nemosand_audited_items_csv": "reference/nemosand_audited_items.csv",
+        "join_primary_key": ["suite", "task_id"],
+        "nemosand_v01_aaii128_audited": 71,
+        "nemosand_base_aaii128_audited": 60,
+        "nemosand_v01_omni100_audited": 16,
+        "nemosand_base_omni100_audited": 13,
+        "nemosand_v01_decode_tps": 20.629,
+        "domain_collapse_veto_delta": -5
+      }
+    }
+  },
+  "judgement_unit": "同一(suite, task_id)複合主キーで対応させたAAII-128（4分野各32問）およびAA-Omniscience-100直答。32問重複のため両スイート合算禁止。未閉鎖thinkタグや欠損は0点固定。",
+  "sufficiency": {
+    "rule": "Phase 1でAがA0を有意に上回りメモリ中止条件に抵触しないこと。DS併用/代替モードはC(alpha_DS=0)==Aを満たし、同一重みSHUFFLED_HASHをm=12 Global Holm補正後p<0.05かつb>cで上回らない限りDS知識転移とは認定せず保留とする（Mode B検収はH04/H05の連言）。AAII-128は非Aモード観測前に事前登録した固定16問チャンクbatch=16（enable_prefix_caching=false、repeat一致Gate通過必須）で全8対象モード（A,A0,C,C_SHUF,B,B_SHUF,D-2,D-2_SHUF）を同一スケジュール評価し、width=1速度基準は保存済みA先頭16問およびWilliams 6x6実測値を用いる。週末切替推奨は(suite, task_id)対応比較で主採点正答数・Agresti-Min 95%CI・分野崩壊拒否権・生成効率・524,288x2物理KV収支を総合検証した上で判定する。"
+  },
+  "iteration": {
+    "max_retries": 0,
+    "stop_rule": "Omniscience-100はwidth=1、AAII-128は固定16問チャンクbatch=16（enable_prefix_caching=false、各モード開始時drop_engram_caches()）の貪欲生成1回で確定（width=1項目とbatch=16項目の同一ファイル混在禁止）。Swap増分>512MiBまたはMemAvailable<4.0GiB連続10秒で即時中止しnemosand.serviceを自動復帰する。"
+  },
+  "thresholds": {
+    "min_improvement": 1,
+    "max_regression": 0
+  },
+  "holdout": {
+    "identity_sha256": "de2e11f9cd6c38e5dbffef1642567fbd14a508e68d605196637f63663201671e",
+    "reuse_limit": 1,
+    "exposure_limit": 0,
+    "stop_condition": "アダプター学習・ゲート閾値選択にAAII-128およびOmniscience-100を一切使用しない。"
+  }
+}

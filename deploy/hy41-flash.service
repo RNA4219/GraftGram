@@ -1,0 +1,64 @@
+[Unit]
+Description=Hy4.1-flash-NVFP4 42-Layer + 118GiB Native Engram SSD Offload (524,288x2 Resident on :18085)
+Conflicts=nemosand.service
+After=network-online.target nemosand.service
+StartLimitIntervalSec=600
+StartLimitBurst=2
+
+[Service]
+Type=simple
+KillMode=control-group
+OOMPolicy=kill
+TimeoutStartSec=900
+TimeoutStopSec=60
+Restart=on-failure
+RestartSec=10
+# GB10 UMA cgroup v2 page-cache cap: cudaMalloc (~101 GiB) is uncharged to memory.current,
+# so MemoryHigh=5G / MemoryMax=7G caps Engram mmap file cache at ~2 GiB with zero swap!
+MemorySwapMax=0
+MemoryHigh=5368709120
+MemoryMax=7516192768
+LimitMEMLOCK=infinity
+LimitNOFILE=1048576
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUTF8=1
+ExecStartPre=/usr/bin/bash -ceu '! ss -tln | grep -q ":18085 " || exit 1'
+ExecStart=/usr/bin/docker run --rm --name hy41-resident-18085 \
+  --gpus all --ipc=host --memory-swappiness=0 --init --stop-timeout 15 \
+  -p 127.0.0.1:18085:18085 \
+  -u 1000:1000 \
+  -e HOME=/work/.home_cache \
+  -e PYTHONPATH=/work/src \
+  -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:False,max_split_size_mb:512 \
+  -e HY4_SSD_ENABLE=1 \
+  -e HY4_ENGRAM_MODE=A \
+  -e HY4_DETERMINISTIC_MOE=0 \
+  -e HY4_HOT_CACHE_SLOTS=524288 \
+  -e HY4_PAGE_CACHE_QUOTA_MIB=1792 \
+  -e VLLM_USE_BREAKABLE_CUDAGRAPH=1 \
+  -e HY4_REAL_MODEL_DIR=/hy4 \
+  -e HY4_SSD_BUILD_DIR=/work/build \
+  -v /home/rna4219/llm/hy4-engram-ssd:/work \
+  -v /home/rna4219/models/RadixArk/Hy4.1-flash-NVFP4:/hy4:ro \
+  vllm/vllm-openai:nightly \
+  /hy4 \
+  --served-model-name hy4.1-flash-nvfp4 \
+  --host 0.0.0.0 --port 18085 \
+  --trust-remote-code \
+  --language-model-only \
+  --kv-cache-dtype fp8_ds_mla \
+  --kv-cache-memory-bytes 10737418240 \
+  --no-enable-extensible-kv-cache \
+  --no-disable-hybrid-kv-cache-manager \
+  --block-size 256 \
+  --max-model-len 524288 \
+  --max-num-seqs 2 \
+  --max-num-batched-tokens 2048 \
+  --gpu-memory-utilization 0.88 \
+  --enable-prefix-caching \
+  --compilation-config '{"cudagraph_mode":"PIECEWISE","use_breakable_cudagraph":true,"cudagraph_capture_sizes":[1,2,4,8]}'
+ExecStop=/usr/bin/docker stop -t 10 hy41-resident-18085
+
+[Install]
+WantedBy=default.target

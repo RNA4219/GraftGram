@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  test-matrix:
+    name: Pytest (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-15-intel, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package and test dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -e ".[dev]"
+      - name: Run offline unit, bridge, and statistical contract suite
+        run: python -m pytest
+
+  build-native-linux:
+    name: Native C++17 Zero-Copy mmap Reader & Audit CLI (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile standalone libhy4_ssd_reader.so (POSIX mmap + MADV_WILLNEED + DONTNEED)
+        run: |
+          mkdir -p build
+          g++ -O3 -std=c++17 -shared -fPIC -pthread -Wall -Wextra -Werror csrc/hy4_ssd_reader.cpp -o build/libhy4_ssd_reader.so
+          ls -lh build/libhy4_ssd_reader.so
+      - name: Install GraftGram CLI and verify bundled 9-mode / m=12 audit bundle
+        run: |
+          python -m pip install --upgrade pip && python -m pip install -e .
+          graftgram utf8-bridge --pretty
+          graftgram audit-results --pretty

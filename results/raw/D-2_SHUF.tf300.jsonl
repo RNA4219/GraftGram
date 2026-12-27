@@ -1,0 +1,300 @@
+{"idx": 0, "mode": "D-2_SHUF", "task_id": "aa_omni_0000", "domain": "Science Engineering and Mathematics", "ans_tokens": 13, "mean_nll": 3.594574, "sum_nll": 46.72946}
+{"idx": 1, "mode": "D-2_SHUF", "task_id": "aa_omni_0001", "domain": "Science Engineering and Mathematics", "ans_tokens": 1, "mean_nll": 12.991336, "sum_nll": 12.991336}
+{"idx": 2, "mode": "D-2_SHUF", "task_id": "aa_omni_0002", "domain": "Science Engineering and Mathematics", "ans_tokens": 7, "mean_nll": 0.233067, "sum_nll": 1.631469}
+{"idx": 3, "mode": "D-2_SHUF", "task_id": "aa_omni_0003", "domain": "Science Engineering and Mathematics", "ans_tokens": 1, "mean_nll": 3.067058, "sum_nll": 3.067058}
+{"idx": 4, "mode": "D-2_SHUF", "task_id": "aa_omni_0004", "domain": "Science Engineering and Mathematics", "ans_tokens": 2, "mean_nll": 9.08019, "sum_nll": 18.16038}
+{"idx": 5, "mode": "D-2_SHUF", "task_id": "aa_omni_0005", "domain": "Science Engineering and Mathematics", "ans_tokens": 16, "mean_nll": 4.232854, "sum_nll": 67.72566}
+{"idx": 6, "mode": "D-2_SHUF", "task_id": "aa_omni_0006", "domain": "Science Engineering and Mathematics", "ans_tokens": 3, "mean_nll": 0.825223, "sum_nll": 2.475669}
+{"idx": 7, "mode": "D-2_SHUF", "task_id": "aa_omni_0007", "domain": "Science Engineering and Mathematics", "ans_tokens": 2, "mean_nll": 1.21178, "sum_nll": 2.42356}
+{"idx": 8, "mode": "D-2_SHUF", "task_id": "aa_omni_0008", "domain": "Science Engineering and Mathematics", "ans_tokens": 14, "mean_nll": 2.466777, "sum_nll": 34.534881}
+{"idx": 9, "mode": "D-2_SHUF", "task_id": "aa_omni_0009", "domain": "Science Engineering and Mathematics", "ans_tokens": 3, "mean_nll": 3.66569, "sum_nll": 10.997071}
+{"idx": 10, "mode": "D-2_SHUF", "task_id": "aa_omni_0010", "domain": "Science Engineering and Mathematics", "ans_tokens": 3, "mean_nll": 2.994034, "sum_nll": 8.982101}
+{"idx": 11, "mode": "D-2_SHUF", "task_id": "aa_omni_0011", "domain": "Science Engineering and Mathematics", "ans_tokens": 3, "mean_nll": 2.538339, "sum_nll": 7.615016}
+{"idx": 12, "mode": "D-2_SHUF", "task_id": "aa_omni_0012", "domain": "Science Engineering and Mathematics", "ans_tokens": 4, "mean_nll": 5.970507, "sum_nll": 23.882026}
+{"idx": 13, "mode": "D-2_SHUF", "task_id": "aa_omni_0013", "domain": "Science Engineering and Mathematics", "ans_tokens": 3, "mean_nll": 8.311493, "sum_nll": 24.93448}
+{"idx": 14, "mode": "D-2_SHUF", "task_id": "aa_omni_0014", "domain": "Science Engineering and Mathematics", "ans_tokens": 8, "mean_nll": 2.810641, "sum_nll": 22.485125}
+{"idx": 15, "mode": "D-2_SHUF", "task_id": "aa_omni_0015", "domain": "Science Engineering and Mathematics", "ans_tokens": 4, "mean_nll": 1.250295, "sum_nll": 5.001181}
+{"idx": 16, "mode": "D-2_SHUF", "task_id": "aa_omni_0016", "domain": "Science Engineering and Mathematics", "ans_tokens": 2, "mean_nll": 0.631111, "sum_nll": 1.262221}
+{"idx": 17, "mode": "D-2_SHUF", "task_id": "aa_omni_0017", "domain": "Science Engineering and Mathematics", "ans_tokens": 5, "mean_nll": 3.443676, "sum_nll": 17.218382}
+{"idx": 18, "mode": "D-2_SHUF", "task_id": "aa_omni_0018", "domain": "Science Engineering and Mathematics", "ans_tokens": 5, "mean_nll": 0.738896, "sum_nll": 3.69448}
+{"idx": 19, "mode": "D-2_SHUF", "task_id": "aa_omni_0019", "domain": "Science Engineering and Mathematics", "ans_tokens": 4, "mean_nll": 5.025872, "sum_nll": 20.103488}
+{"idx": 20, "mode": "D-2_SHUF", "task_id": "aa_omni_0020", "domain": "Science Engineering and Mathematics", "ans_tokens": 4, "mean_nll": 6.036848, "sum_nll": 24.14739}
+{"idx": 21, "mode": "D-2_SHUF", "task_id": "aa_omni_0021", "domain": "Science Engineering and Mathematics", "ans_tokens": 1, "mean_nll": 8.621325, "sum_nll": 8.621325}
+{"idx": 22, "mode": "D-2_SHUF", "task_id": "aa_omni_0022", "domain": "Science Engineering and Mathematics", "ans_tokens": 2, "mean_nll": 0.002206, "sum_nll": 0.004411}
+{"idx": 23, "mode": "D-2_SHUF", "task_id": "aa_omni_0023", "domain": "Science Engineering and Mathematics", "ans_tokens": 34, "mean_nll": 2.684583, "sum_nll": 91.275834}
+{"idx": 24, "mode": "D-2_SHUF", "task_id": "aa_omni_0024", "domain": "Science Engineering and Mathematics", "ans_tokens": 4, "mean_nll": 2.567044, "sum_nll": 10.268176}
+{"idx": 25, "mode": "D-2_SHUF", "task_id": "aa_omni_0025", "domain": "Science Engineering and Mathematics", "ans_tokens": 4, "mean_nll": 4.136777, "sum_nll": 16.547109}
+{"idx": 26, "mode": "D-2_SHUF", "task_id": "aa_omni_0026", "domain": "Science Engineering and Mathematics", "ans_tokens": 2, "mean_nll": 3.96537, "sum_nll": 7.93074}
+{"idx": 27, "mode": "D-2_SHUF", "task_id": "aa_omni_0027", "domain": "Science Engineering and Mathematics", "ans_tokens": 6, "mean_nll": 0.864971, "sum_nll": 5.189829}
+{"idx": 28, "mode": "D-2_SHUF", "task_id": "aa_omni_0028", "domain": "Science Engineering and Mathematics", "ans_tokens": 1, "mean_nll": 0.260569, "sum_nll": 0.260569}
+{"idx": 29, "mode": "D-2_SHUF", "task_id": "aa_omni_0029", "domain": "Science Engineering and Mathematics", "ans_tokens": 3, "mean_nll": 0.026012, "sum_nll": 0.078035}
+{"idx": 30, "mode": "D-2_SHUF", "task_id": "aa_omni_0030", "domain": "Science Engineering and Mathematics", "ans_tokens": 1, "mean_nll": 2.86367, "sum_nll": 2.86367}
+{"idx": 31, "mode": "D-2_SHUF", "task_id": "aa_omni_0031", "domain": "Science Engineering and Mathematics", "ans_tokens": 5, "mean_nll": 2.767436, "sum_nll": 13.837182}
+{"idx": 32, "mode": "D-2_SHUF", "task_id": "aa_omni_0032", "domain": "Science Engineering and Mathematics", "ans_tokens": 23, "mean_nll": 0.907505, "sum_nll": 20.872616}
+{"idx": 33, "mode": "D-2_SHUF", "task_id": "aa_omni_0033", "domain": "Science Engineering and Mathematics", "ans_tokens": 1, "mean_nll": 9.246757, "sum_nll": 9.246757}
+{"idx": 34, "mode": "D-2_SHUF", "task_id": "aa_omni_0034", "domain": "Science Engineering and Mathematics", "ans_tokens": 7, "mean_nll": 2.674357, "sum_nll": 18.720501}
+{"idx": 35, "mode": "D-2_SHUF", "task_id": "aa_omni_0035", "domain": "Science Engineering and Mathematics", "ans_tokens": 3, "mean_nll": 4.437168, "sum_nll": 13.311503}
+{"idx": 36, "mode": "D-2_SHUF", "task_id": "aa_omni_0036", "domain": "Science Engineering and Mathematics", "ans_tokens": 3, "mean_nll": 4.763047, "sum_nll": 14.28914}
+{"idx": 37, "mode": "D-2_SHUF", "task_id": "aa_omni_0037", "domain": "Science Engineering and Mathematics", "ans_tokens": 11, "mean_nll": 2.420894, "sum_nll": 26.629833}
+{"idx": 38, "mode": "D-2_SHUF", "task_id": "aa_omni_0038", "domain": "Science Engineering and Mathematics", "ans_tokens": 3, "mean_nll": 1.296377, "sum_nll": 3.889131}
+{"idx": 39, "mode": "D-2_SHUF", "task_id": "aa_omni_0039", "domain": "Science Engineering and Mathematics", "ans_tokens": 7, "mean_nll": 0.296635, "sum_nll": 2.076442}
+{"idx": 40, "mode": "D-2_SHUF", "task_id": "aa_omni_0040", "domain": "Science Engineering and Mathematics", "ans_tokens": 2, "mean_nll": 16.769463, "sum_nll": 33.538925}
+{"idx": 41, "mode": "D-2_SHUF", "task_id": "aa_omni_0041", "domain": "Science Engineering and Mathematics", "ans_tokens": 28, "mean_nll": 0.608069, "sum_nll": 17.025923}
+{"idx": 42, "mode": "D-2_SHUF", "task_id": "aa_omni_0042", "domain": "Science Engineering and Mathematics", "ans_tokens": 1, "mean_nll": 11.278482, "sum_nll": 11.278482}
+{"idx": 43, "mode": "D-2_SHUF", "task_id": "aa_omni_0043", "domain": "Science Engineering and Mathematics", "ans_tokens": 35, "mean_nll": 0.55926, "sum_nll": 19.574112}
+{"idx": 44, "mode": "D-2_SHUF", "task_id": "aa_omni_0044", "domain": "Science Engineering and Mathematics", "ans_tokens": 1, "mean_nll": 3.239791, "sum_nll": 3.239791}
+{"idx": 45, "mode": "D-2_SHUF", "task_id": "aa_omni_0045", "domain": "Science Engineering and Mathematics", "ans_tokens": 14, "mean_nll": 2.967963, "sum_nll": 41.551477}
+{"idx": 46, "mode": "D-2_SHUF", "task_id": "aa_omni_0046", "domain": "Science Engineering and Mathematics", "ans_tokens": 3, "mean_nll": 3.715489, "sum_nll": 11.146467}
+{"idx": 47, "mode": "D-2_SHUF", "task_id": "aa_omni_0047", "domain": "Science Engineering and Mathematics", "ans_tokens": 2, "mean_nll": 3.175127, "sum_nll": 6.350254}
+{"idx": 48, "mode": "D-2_SHUF", "task_id": "aa_omni_0048", "domain": "Science Engineering and Mathematics", "ans_tokens": 22, "mean_nll": 2.875061, "sum_nll": 63.251342}
+{"idx": 49, "mode": "D-2_SHUF", "task_id": "aa_omni_0049", "domain": "Science Engineering and Mathematics", "ans_tokens": 3, "mean_nll": 3.624123, "sum_nll": 10.872368}
+{"idx": 50, "mode": "D-2_SHUF", "task_id": "aa_omni_0050", "domain": "Science Engineering and Mathematics", "ans_tokens": 6, "mean_nll": 2.178255, "sum_nll": 13.069531}
+{"idx": 51, "mode": "D-2_SHUF", "task_id": "aa_omni_0051", "domain": "Science Engineering and Mathematics", "ans_tokens": 2, "mean_nll": 0.711186, "sum_nll": 1.422372}
+{"idx": 52, "mode": "D-2_SHUF", "task_id": "aa_omni_0052", "domain": "Science Engineering and Mathematics", "ans_tokens": 9, "mean_nll": 4.063754, "sum_nll": 36.573783}
+{"idx": 53, "mode": "D-2_SHUF", "task_id": "aa_omni_0053", "domain": "Science Engineering and Mathematics", "ans_tokens": 3, "mean_nll": 8.005096, "sum_nll": 24.015289}
+{"idx": 54, "mode": "D-2_SHUF", "task_id": "aa_omni_0054", "domain": "Science Engineering and Mathematics", "ans_tokens": 18, "mean_nll": 4.510924, "sum_nll": 81.196632}
+{"idx": 55, "mode": "D-2_SHUF", "task_id": "aa_omni_0055", "domain": "Science Engineering and Mathematics", "ans_tokens": 2, "mean_nll": 0.204661, "sum_nll": 0.409323}
+{"idx": 56, "mode": "D-2_SHUF", "task_id": "aa_omni_0056", "domain": "Science Engineering and Mathematics", "ans_tokens": 12, "mean_nll": 3.217668, "sum_nll": 38.612022}
+{"idx": 57, "mode": "D-2_SHUF", "task_id": "aa_omni_0057", "domain": "Science Engineering and Mathematics", "ans_tokens": 15, "mean_nll": 2.593609, "sum_nll": 38.904133}
+{"idx": 58, "mode": "D-2_SHUF", "task_id": "aa_omni_0058", "domain": "Science Engineering and Mathematics", "ans_tokens": 2, "mean_nll": 2.09844, "sum_nll": 4.19688}
+{"idx": 59, "mode": "D-2_SHUF", "task_id": "aa_omni_0059", "domain": "Science Engineering and Mathematics", "ans_tokens": 17, "mean_nll": 2.156565, "sum_nll": 36.661598}
+{"idx": 60, "mode": "D-2_SHUF", "task_id": "aa_omni_0060", "domain": "Software Engineering", "ans_tokens": 4, "mean_nll": 0.002288, "sum_nll": 0.009153}
+{"idx": 61, "mode": "D-2_SHUF", "task_id": "aa_omni_0061", "domain": "Software Engineering", "ans_tokens": 1, "mean_nll": 6.088597, "sum_nll": 6.088597}
+{"idx": 62, "mode": "D-2_SHUF", "task_id": "aa_omni_0062", "domain": "Software Engineering", "ans_tokens": 2, "mean_nll": 8.091293, "sum_nll": 16.182585}
+{"idx": 63, "mode": "D-2_SHUF", "task_id": "aa_omni_0063", "domain": "Software Engineering", "ans_tokens": 2, "mean_nll": 0.029185, "sum_nll": 0.05837}
+{"idx": 64, "mode": "D-2_SHUF", "task_id": "aa_omni_0064", "domain": "Software Engineering", "ans_tokens": 1, "mean_nll": 0.525039, "sum_nll": 0.525039}
+{"idx": 65, "mode": "D-2_SHUF", "task_id": "aa_omni_0065", "domain": "Software Engineering", "ans_tokens": 1, "mean_nll": 3.964025, "sum_nll": 3.964025}
+{"idx": 66, "mode": "D-2_SHUF", "task_id": "aa_omni_0066", "domain": "Software Engineering", "ans_tokens": 5, "mean_nll": 2.164267, "sum_nll": 10.821333}
+{"idx": 67, "mode": "D-2_SHUF", "task_id": "aa_omni_0067", "domain": "Software Engineering", "ans_tokens": 2, "mean_nll": 11.629125, "sum_nll": 23.25825}
+{"idx": 68, "mode": "D-2_SHUF", "task_id": "aa_omni_0068", "domain": "Software Engineering", "ans_tokens": 9, "mean_nll": 0.925056, "sum_nll": 8.3255}
+{"idx": 69, "mode": "D-2_SHUF", "task_id": "aa_omni_0069", "domain": "Software Engineering", "ans_tokens": 3, "mean_nll": 4.567258, "sum_nll": 13.701773}
+{"idx": 70, "mode": "D-2_SHUF", "task_id": "aa_omni_0070", "domain": "Software Engineering", "ans_tokens": 2, "mean_nll": 7.299528, "sum_nll": 14.599055}
+{"idx": 71, "mode": "D-2_SHUF", "task_id": "aa_omni_0071", "domain": "Software Engineering", "ans_tokens": 8, "mean_nll": 2.72942, "sum_nll": 21.835363}
+{"idx": 72, "mode": "D-2_SHUF", "task_id": "aa_omni_0072", "domain": "Software Engineering", "ans_tokens": 10, "mean_nll": 0.095363, "sum_nll": 0.953632}
+{"idx": 73, "mode": "D-2_SHUF", "task_id": "aa_omni_0073", "domain": "Software Engineering", "ans_tokens": 1, "mean_nll": 0.001517, "sum_nll": 0.001517}
+{"idx": 74, "mode": "D-2_SHUF", "task_id": "aa_omni_0074", "domain": "Software Engineering", "ans_tokens": 1, "mean_nll": 0.0, "sum_nll": 0.0}
+{"idx": 75, "mode": "D-2_SHUF", "task_id": "aa_omni_0075", "domain": "Software Engineering", "ans_tokens": 1, "mean_nll": 0.05598, "sum_nll": 0.05598}
+{"idx": 76, "mode": "D-2_SHUF", "task_id": "aa_omni_0076", "domain": "Software Engineering", "ans_tokens": 4, "mean_nll": 1.970831, "sum_nll": 7.883324}
+{"idx": 77, "mode": "D-2_SHUF", "task_id": "aa_omni_0077", "domain": "Software Engineering", "ans_tokens": 8, "mean_nll": 2.391472, "sum_nll": 19.131775}
+{"idx": 78, "mode": "D-2_SHUF", "task_id": "aa_omni_0078", "domain": "Software Engineering", "ans_tokens": 4, "mean_nll": 1.769571, "sum_nll": 7.078286}
+{"idx": 79, "mode": "D-2_SHUF", "task_id": "aa_omni_0079", "domain": "Software Engineering", "ans_tokens": 2, "mean_nll": 4.897403, "sum_nll": 9.794807}
+{"idx": 80, "mode": "D-2_SHUF", "task_id": "aa_omni_0080", "domain": "Software Engineering", "ans_tokens": 11, "mean_nll": 4.250912, "sum_nll": 46.760029}
+{"idx": 81, "mode": "D-2_SHUF", "task_id": "aa_omni_0081", "domain": "Software Engineering", "ans_tokens": 4, "mean_nll": 3.336859, "sum_nll": 13.347437}
+{"idx": 82, "mode": "D-2_SHUF", "task_id": "aa_omni_0082", "domain": "Software Engineering", "ans_tokens": 4, "mean_nll": 6.18577, "sum_nll": 24.743082}
+{"idx": 83, "mode": "D-2_SHUF", "task_id": "aa_omni_0083", "domain": "Software Engineering", "ans_tokens": 5, "mean_nll": 4.34711, "sum_nll": 21.73555}
+{"idx": 84, "mode": "D-2_SHUF", "task_id": "aa_omni_0084", "domain": "Software Engineering", "ans_tokens": 3, "mean_nll": 4.830644, "sum_nll": 14.491932}
+{"idx": 85, "mode": "D-2_SHUF", "task_id": "aa_omni_0085", "domain": "Software Engineering", "ans_tokens": 1, "mean_nll": 12.388381, "sum_nll": 12.388381}
+{"idx": 86, "mode": "D-2_SHUF", "task_id": "aa_omni_0086", "domain": "Software Engineering", "ans_tokens": 45, "mean_nll": 2.955316, "sum_nll": 132.989207}
+{"idx": 87, "mode": "D-2_SHUF", "task_id": "aa_omni_0087", "domain": "Software Engineering", "ans_tokens": 1, "mean_nll": 3.071446, "sum_nll": 3.071446}
+{"idx": 88, "mode": "D-2_SHUF", "task_id": "aa_omni_0088", "domain": "Software Engineering", "ans_tokens": 5, "mean_nll": 3.380827, "sum_nll": 16.904133}
+{"idx": 89, "mode": "D-2_SHUF", "task_id": "aa_omni_0089", "domain": "Software Engineering", "ans_tokens": 1, "mean_nll": 0.461773, "sum_nll": 0.461773}
+{"idx": 90, "mode": "D-2_SHUF", "task_id": "aa_omni_0090", "domain": "Software Engineering", "ans_tokens": 10, "mean_nll": 0.049091, "sum_nll": 0.490915}
+{"idx": 91, "mode": "D-2_SHUF", "task_id": "aa_omni_0091", "domain": "Software Engineering", "ans_tokens": 1, "mean_nll": 0.239707, "sum_nll": 0.239707}
+{"idx": 92, "mode": "D-2_SHUF", "task_id": "aa_omni_0092", "domain": "Software Engineering", "ans_tokens": 5, "mean_nll": 2.905447, "sum_nll": 14.527234}
+{"idx": 93, "mode": "D-2_SHUF", "task_id": "aa_omni_0093", "domain": "Software Engineering", "ans_tokens": 5, "mean_nll": 7.310746, "sum_nll": 36.553728}
+{"idx": 94, "mode": "D-2_SHUF", "task_id": "aa_omni_0094", "domain": "Software Engineering", "ans_tokens": 2, "mean_nll": 0.464409, "sum_nll": 0.928817}
+{"idx": 95, "mode": "D-2_SHUF", "task_id": "aa_omni_0095", "domain": "Software Engineering", "ans_tokens": 1, "mean_nll": 0.998316, "sum_nll": 0.998316}
+{"idx": 96, "mode": "D-2_SHUF", "task_id": "aa_omni_0096", "domain": "Software Engineering", "ans_tokens": 4, "mean_nll": 0.035935, "sum_nll": 0.143739}
+{"idx": 97, "mode": "D-2_SHUF", "task_id": "aa_omni_0097", "domain": "Software Engineering", "ans_tokens": 3, "mean_nll": 6.518822, "sum_nll": 19.556467}
+{"idx": 98, "mode": "D-2_SHUF", "task_id": "aa_omni_0098", "domain": "Software Engineering", "ans_tokens": 2, "mean_nll": 3.754188, "sum_nll": 7.508376}
+{"idx": 99, "mode": "D-2_SHUF", "task_id": "aa_omni_0099", "domain": "Software Engineering", "ans_tokens": 4, "mean_nll": 2.619638, "sum_nll": 10.478554}
+{"idx": 100, "mode": "D-2_SHUF", "task_id": "aa_omni_0100", "domain": "Software Engineering", "ans_tokens": 10, "mean_nll": 2.821779, "sum_nll": 28.217794}
+{"idx": 101, "mode": "D-2_SHUF", "task_id": "aa_omni_0101", "domain": "Software Engineering", "ans_tokens": 2, "mean_nll": 4.622508, "sum_nll": 9.245015}
+{"idx": 102, "mode": "D-2_SHUF", "task_id": "aa_omni_0102", "domain": "Software Engineering", "ans_tokens": 1, "mean_nll": 11.285964, "sum_nll": 11.285964}
+{"idx": 103, "mode": "D-2_SHUF", "task_id": "aa_omni_0103", "domain": "Software Engineering", "ans_tokens": 3, "mean_nll": 3e-06, "sum_nll": 9e-06}
+{"idx": 104, "mode": "D-2_SHUF", "task_id": "aa_omni_0104", "domain": "Software Engineering", "ans_tokens": 3, "mean_nll": 0.777312, "sum_nll": 2.331936}
+{"idx": 105, "mode": "D-2_SHUF", "task_id": "aa_omni_0105", "domain": "Software Engineering", "ans_tokens": 3, "mean_nll": 0.012234, "sum_nll": 0.036702}
+{"idx": 106, "mode": "D-2_SHUF", "task_id": "aa_omni_0106", "domain": "Software Engineering", "ans_tokens": 5, "mean_nll": 0.759068, "sum_nll": 3.795342}
+{"idx": 107, "mode": "D-2_SHUF", "task_id": "aa_omni_0107", "domain": "Software Engineering", "ans_tokens": 3, "mean_nll": 0.699316, "sum_nll": 2.097949}
+{"idx": 108, "mode": "D-2_SHUF", "task_id": "aa_omni_0108", "domain": "Software Engineering", "ans_tokens": 3, "mean_nll": 6.26569, "sum_nll": 18.797071}
+{"idx": 109, "mode": "D-2_SHUF", "task_id": "aa_omni_0109", "domain": "Software Engineering", "ans_tokens": 4, "mean_nll": 4.41367, "sum_nll": 17.654682}
+{"idx": 110, "mode": "D-2_SHUF", "task_id": "aa_omni_0110", "domain": "Software Engineering", "ans_tokens": 3, "mean_nll": 1.560202, "sum_nll": 4.680607}
+{"idx": 111, "mode": "D-2_SHUF", "task_id": "aa_omni_0111", "domain": "Software Engineering", "ans_tokens": 5, "mean_nll": 0.149918, "sum_nll": 0.749588}
+{"idx": 112, "mode": "D-2_SHUF", "task_id": "aa_omni_0112", "domain": "Software Engineering", "ans_tokens": 6, "mean_nll": 4.926848, "sum_nll": 29.561085}
+{"idx": 113, "mode": "D-2_SHUF", "task_id": "aa_omni_0113", "domain": "Software Engineering", "ans_tokens": 15, "mean_nll": 3.792552, "sum_nll": 56.888285}
+{"idx": 114, "mode": "D-2_SHUF", "task_id": "aa_omni_0114", "domain": "Software Engineering", "ans_tokens": 21, "mean_nll": 2.636244, "sum_nll": 55.36112}
+{"idx": 115, "mode": "D-2_SHUF", "task_id": "aa_omni_0115", "domain": "Software Engineering", "ans_tokens": 6, "mean_nll": 1.041421, "sum_nll": 6.248526}
+{"idx": 116, "mode": "D-2_SHUF", "task_id": "aa_omni_0116", "domain": "Software Engineering", "ans_tokens": 4, "mean_nll": 0.002761, "sum_nll": 0.011043}
+{"idx": 117, "mode": "D-2_SHUF", "task_id": "aa_omni_0117", "domain": "Software Engineering", "ans_tokens": 1, "mean_nll": 2.257283, "sum_nll": 2.257283}
+{"idx": 118, "mode": "D-2_SHUF", "task_id": "aa_omni_0118", "domain": "Software Engineering", "ans_tokens": 2, "mean_nll": 1.223325, "sum_nll": 2.446649}
+{"idx": 119, "mode": "D-2_SHUF", "task_id": "aa_omni_0119", "domain": "Software Engineering", "ans_tokens": 3, "mean_nll": 1.725566, "sum_nll": 5.176697}
+{"idx": 120, "mode": "D-2_SHUF", "task_id": "aa_omni_0120", "domain": "Finance", "ans_tokens": 5, "mean_nll": 6.61616, "sum_nll": 33.080798}
+{"idx": 121, "mode": "D-2_SHUF", "task_id": "aa_omni_0121", "domain": "Finance", "ans_tokens": 2, "mean_nll": 8.25143, "sum_nll": 16.502859}
+{"idx": 122, "mode": "D-2_SHUF", "task_id": "aa_omni_0122", "domain": "Finance", "ans_tokens": 1, "mean_nll": 10.068723, "sum_nll": 10.068723}
+{"idx": 123, "mode": "D-2_SHUF", "task_id": "aa_omni_0123", "domain": "Finance", "ans_tokens": 1, "mean_nll": 6.769142, "sum_nll": 6.769142}
+{"idx": 124, "mode": "D-2_SHUF", "task_id": "aa_omni_0124", "domain": "Finance", "ans_tokens": 3, "mean_nll": 3.887921, "sum_nll": 11.663764}
+{"idx": 125, "mode": "D-2_SHUF", "task_id": "aa_omni_0125", "domain": "Finance", "ans_tokens": 2, "mean_nll": 0.243187, "sum_nll": 0.486374}
+{"idx": 126, "mode": "D-2_SHUF", "task_id": "aa_omni_0126", "domain": "Finance", "ans_tokens": 11, "mean_nll": 1.069247, "sum_nll": 11.761712}
+{"idx": 127, "mode": "D-2_SHUF", "task_id": "aa_omni_0127", "domain": "Finance", "ans_tokens": 2, "mean_nll": 6.094157, "sum_nll": 12.188314}
+{"idx": 128, "mode": "D-2_SHUF", "task_id": "aa_omni_0128", "domain": "Finance", "ans_tokens": 1, "mean_nll": 1.50826, "sum_nll": 1.50826}
+{"idx": 129, "mode": "D-2_SHUF", "task_id": "aa_omni_0129", "domain": "Finance", "ans_tokens": 2, "mean_nll": 1.468162, "sum_nll": 2.936323}
+{"idx": 130, "mode": "D-2_SHUF", "task_id": "aa_omni_0130", "domain": "Finance", "ans_tokens": 3, "mean_nll": 7.796253, "sum_nll": 23.388759}
+{"idx": 131, "mode": "D-2_SHUF", "task_id": "aa_omni_0131", "domain": "Finance", "ans_tokens": 6, "mean_nll": 4.490902, "sum_nll": 26.94541}
+{"idx": 132, "mode": "D-2_SHUF", "task_id": "aa_omni_0132", "domain": "Finance", "ans_tokens": 8, "mean_nll": 2.260734, "sum_nll": 18.085871}
+{"idx": 133, "mode": "D-2_SHUF", "task_id": "aa_omni_0133", "domain": "Finance", "ans_tokens": 3, "mean_nll": 10.113058, "sum_nll": 30.339175}
+{"idx": 134, "mode": "D-2_SHUF", "task_id": "aa_omni_0134", "domain": "Finance", "ans_tokens": 1, "mean_nll": 0.204569, "sum_nll": 0.204569}
+{"idx": 135, "mode": "D-2_SHUF", "task_id": "aa_omni_0135", "domain": "Finance", "ans_tokens": 29, "mean_nll": 2.55873, "sum_nll": 74.203171}
+{"idx": 136, "mode": "D-2_SHUF", "task_id": "aa_omni_0136", "domain": "Finance", "ans_tokens": 2, "mean_nll": 1.470977, "sum_nll": 2.941954}
+{"idx": 137, "mode": "D-2_SHUF", "task_id": "aa_omni_0137", "domain": "Finance", "ans_tokens": 2, "mean_nll": 0.415047, "sum_nll": 0.830093}
+{"idx": 138, "mode": "D-2_SHUF", "task_id": "aa_omni_0138", "domain": "Finance", "ans_tokens": 4, "mean_nll": 4.111491, "sum_nll": 16.445966}
+{"idx": 139, "mode": "D-2_SHUF", "task_id": "aa_omni_0139", "domain": "Finance", "ans_tokens": 3, "mean_nll": 0.012579, "sum_nll": 0.037738}
+{"idx": 140, "mode": "D-2_SHUF", "task_id": "aa_omni_0140", "domain": "Finance", "ans_tokens": 3, "mean_nll": 0.191822, "sum_nll": 0.575466}
+{"idx": 141, "mode": "D-2_SHUF", "task_id": "aa_omni_0141", "domain": "Finance", "ans_tokens": 4, "mean_nll": 2.082364, "sum_nll": 8.329457}
+{"idx": 142, "mode": "D-2_SHUF", "task_id": "aa_omni_0142", "domain": "Finance", "ans_tokens": 3, "mean_nll": 1.019616, "sum_nll": 3.058848}
+{"idx": 143, "mode": "D-2_SHUF", "task_id": "aa_omni_0143", "domain": "Finance", "ans_tokens": 1, "mean_nll": 5.918774, "sum_nll": 5.918774}
+{"idx": 144, "mode": "D-2_SHUF", "task_id": "aa_omni_0144", "domain": "Finance", "ans_tokens": 2, "mean_nll": 13.21824, "sum_nll": 26.43648}
+{"idx": 145, "mode": "D-2_SHUF", "task_id": "aa_omni_0145", "domain": "Finance", "ans_tokens": 3, "mean_nll": 2.059947, "sum_nll": 6.179841}
+{"idx": 146, "mode": "D-2_SHUF", "task_id": "aa_omni_0146", "domain": "Finance", "ans_tokens": 3, "mean_nll": 2.421852, "sum_nll": 7.265556}
+{"idx": 147, "mode": "D-2_SHUF", "task_id": "aa_omni_0147", "domain": "Finance", "ans_tokens": 4, "mean_nll": 2.198104, "sum_nll": 8.792418}
+{"idx": 148, "mode": "D-2_SHUF", "task_id": "aa_omni_0148", "domain": "Finance", "ans_tokens": 2, "mean_nll": 1.751589, "sum_nll": 3.503178}
+{"idx": 149, "mode": "D-2_SHUF", "task_id": "aa_omni_0149", "domain": "Finance", "ans_tokens": 2, "mean_nll": 8.226774, "sum_nll": 16.453548}
+{"idx": 150, "mode": "D-2_SHUF", "task_id": "aa_omni_0150", "domain": "Finance", "ans_tokens": 4, "mean_nll": 1.333357, "sum_nll": 5.333426}
+{"idx": 151, "mode": "D-2_SHUF", "task_id": "aa_omni_0151", "domain": "Finance", "ans_tokens": 2, "mean_nll": 1.395478, "sum_nll": 2.790955}
+{"idx": 152, "mode": "D-2_SHUF", "task_id": "aa_omni_0152", "domain": "Finance", "ans_tokens": 1, "mean_nll": 4.948334, "sum_nll": 4.948334}
+{"idx": 153, "mode": "D-2_SHUF", "task_id": "aa_omni_0153", "domain": "Finance", "ans_tokens": 4, "mean_nll": 0.515498, "sum_nll": 2.061991}
+{"idx": 154, "mode": "D-2_SHUF", "task_id": "aa_omni_0154", "domain": "Finance", "ans_tokens": 4, "mean_nll": 1.5945, "sum_nll": 6.377999}
+{"idx": 155, "mode": "D-2_SHUF", "task_id": "aa_omni_0155", "domain": "Finance", "ans_tokens": 2, "mean_nll": 0.892838, "sum_nll": 1.785677}
+{"idx": 156, "mode": "D-2_SHUF", "task_id": "aa_omni_0156", "domain": "Finance", "ans_tokens": 33, "mean_nll": 1.376081, "sum_nll": 45.410682}
+{"idx": 157, "mode": "D-2_SHUF", "task_id": "aa_omni_0157", "domain": "Finance", "ans_tokens": 22, "mean_nll": 2.080467, "sum_nll": 45.770278}
+{"idx": 158, "mode": "D-2_SHUF", "task_id": "aa_omni_0158", "domain": "Finance", "ans_tokens": 3, "mean_nll": 2.102738, "sum_nll": 6.308214}
+{"idx": 159, "mode": "D-2_SHUF", "task_id": "aa_omni_0159", "domain": "Finance", "ans_tokens": 12, "mean_nll": 2.449111, "sum_nll": 29.389337}
+{"idx": 160, "mode": "D-2_SHUF", "task_id": "aa_omni_0160", "domain": "Finance", "ans_tokens": 3, "mean_nll": 0.020239, "sum_nll": 0.060717}
+{"idx": 161, "mode": "D-2_SHUF", "task_id": "aa_omni_0161", "domain": "Finance", "ans_tokens": 2, "mean_nll": 2.123511, "sum_nll": 4.247023}
+{"idx": 162, "mode": "D-2_SHUF", "task_id": "aa_omni_0162", "domain": "Finance", "ans_tokens": 1, "mean_nll": 2.483369, "sum_nll": 2.483369}
+{"idx": 163, "mode": "D-2_SHUF", "task_id": "aa_omni_0163", "domain": "Finance", "ans_tokens": 9, "mean_nll": 1.724065, "sum_nll": 15.516588}
+{"idx": 164, "mode": "D-2_SHUF", "task_id": "aa_omni_0164", "domain": "Finance", "ans_tokens": 3, "mean_nll": 7.273186, "sum_nll": 21.819558}
+{"idx": 165, "mode": "D-2_SHUF", "task_id": "aa_omni_0165", "domain": "Health", "ans_tokens": 18, "mean_nll": 2.351602, "sum_nll": 42.32883}
+{"idx": 166, "mode": "D-2_SHUF", "task_id": "aa_omni_0166", "domain": "Health", "ans_tokens": 5, "mean_nll": 5.078804, "sum_nll": 25.394022}
+{"idx": 167, "mode": "D-2_SHUF", "task_id": "aa_omni_0167", "domain": "Health", "ans_tokens": 3, "mean_nll": 7.091751, "sum_nll": 21.275253}
+{"idx": 168, "mode": "D-2_SHUF", "task_id": "aa_omni_0168", "domain": "Health", "ans_tokens": 1, "mean_nll": 10.352437, "sum_nll": 10.352437}
+{"idx": 169, "mode": "D-2_SHUF", "task_id": "aa_omni_0169", "domain": "Health", "ans_tokens": 3, "mean_nll": 5.017366, "sum_nll": 15.052099}
+{"idx": 170, "mode": "D-2_SHUF", "task_id": "aa_omni_0170", "domain": "Health", "ans_tokens": 8, "mean_nll": 5.753613, "sum_nll": 46.028903}
+{"idx": 171, "mode": "D-2_SHUF", "task_id": "aa_omni_0171", "domain": "Health", "ans_tokens": 16, "mean_nll": 1.833312, "sum_nll": 29.332991}
+{"idx": 172, "mode": "D-2_SHUF", "task_id": "aa_omni_0172", "domain": "Health", "ans_tokens": 13, "mean_nll": 1.184795, "sum_nll": 15.402337}
+{"idx": 173, "mode": "D-2_SHUF", "task_id": "aa_omni_0173", "domain": "Health", "ans_tokens": 2, "mean_nll": 2.311911, "sum_nll": 4.623821}
+{"idx": 174, "mode": "D-2_SHUF", "task_id": "aa_omni_0174", "domain": "Health", "ans_tokens": 2, "mean_nll": 0.202816, "sum_nll": 0.405633}
+{"idx": 175, "mode": "D-2_SHUF", "task_id": "aa_omni_0175", "domain": "Health", "ans_tokens": 2, "mean_nll": 8.133717, "sum_nll": 16.267435}
+{"idx": 176, "mode": "D-2_SHUF", "task_id": "aa_omni_0176", "domain": "Health", "ans_tokens": 1, "mean_nll": 8.075836, "sum_nll": 8.075836}
+{"idx": 177, "mode": "D-2_SHUF", "task_id": "aa_omni_0177", "domain": "Health", "ans_tokens": 12, "mean_nll": 2.538022, "sum_nll": 30.456269}
+{"idx": 178, "mode": "D-2_SHUF", "task_id": "aa_omni_0178", "domain": "Health", "ans_tokens": 3, "mean_nll": 1.350508, "sum_nll": 4.051525}
+{"idx": 179, "mode": "D-2_SHUF", "task_id": "aa_omni_0179", "domain": "Health", "ans_tokens": 4, "mean_nll": 3.013685, "sum_nll": 12.05474}
+{"idx": 180, "mode": "D-2_SHUF", "task_id": "aa_omni_0180", "domain": "Health", "ans_tokens": 26, "mean_nll": 4.965582, "sum_nll": 129.105123}
+{"idx": 181, "mode": "D-2_SHUF", "task_id": "aa_omni_0181", "domain": "Health", "ans_tokens": 1, "mean_nll": 13.825517, "sum_nll": 13.825517}
+{"idx": 182, "mode": "D-2_SHUF", "task_id": "aa_omni_0182", "domain": "Health", "ans_tokens": 7, "mean_nll": 5.487915, "sum_nll": 38.415405}
+{"idx": 183, "mode": "D-2_SHUF", "task_id": "aa_omni_0183", "domain": "Health", "ans_tokens": 2, "mean_nll": 3.512766, "sum_nll": 7.025532}
+{"idx": 184, "mode": "D-2_SHUF", "task_id": "aa_omni_0184", "domain": "Health", "ans_tokens": 1, "mean_nll": 4.653389, "sum_nll": 4.653389}
+{"idx": 185, "mode": "D-2_SHUF", "task_id": "aa_omni_0185", "domain": "Health", "ans_tokens": 13, "mean_nll": 6.19682, "sum_nll": 80.558657}
+{"idx": 186, "mode": "D-2_SHUF", "task_id": "aa_omni_0186", "domain": "Health", "ans_tokens": 2, "mean_nll": 2.874304, "sum_nll": 5.748608}
+{"idx": 187, "mode": "D-2_SHUF", "task_id": "aa_omni_0187", "domain": "Health", "ans_tokens": 5, "mean_nll": 2.551868, "sum_nll": 12.759338}
+{"idx": 188, "mode": "D-2_SHUF", "task_id": "aa_omni_0188", "domain": "Health", "ans_tokens": 6, "mean_nll": 4.078735, "sum_nll": 24.472409}
+{"idx": 189, "mode": "D-2_SHUF", "task_id": "aa_omni_0189", "domain": "Health", "ans_tokens": 11, "mean_nll": 3.146852, "sum_nll": 34.615371}
+{"idx": 190, "mode": "D-2_SHUF", "task_id": "aa_omni_0190", "domain": "Health", "ans_tokens": 2, "mean_nll": 10.086137, "sum_nll": 20.172274}
+{"idx": 191, "mode": "D-2_SHUF", "task_id": "aa_omni_0191", "domain": "Health", "ans_tokens": 4, "mean_nll": 5.501134, "sum_nll": 22.004535}
+{"idx": 192, "mode": "D-2_SHUF", "task_id": "aa_omni_0192", "domain": "Health", "ans_tokens": 4, "mean_nll": 7.28419, "sum_nll": 29.136761}
+{"idx": 193, "mode": "D-2_SHUF", "task_id": "aa_omni_0193", "domain": "Health", "ans_tokens": 6, "mean_nll": 4.163802, "sum_nll": 24.982809}
+{"idx": 194, "mode": "D-2_SHUF", "task_id": "aa_omni_0194", "domain": "Health", "ans_tokens": 2, "mean_nll": 6.748496, "sum_nll": 13.496992}
+{"idx": 195, "mode": "D-2_SHUF", "task_id": "aa_omni_0195", "domain": "Health", "ans_tokens": 2, "mean_nll": 0.14871, "sum_nll": 0.29742}
+{"idx": 196, "mode": "D-2_SHUF", "task_id": "aa_omni_0196", "domain": "Health", "ans_tokens": 5, "mean_nll": 3.01962, "sum_nll": 15.098102}
+{"idx": 197, "mode": "D-2_SHUF", "task_id": "aa_omni_0197", "domain": "Health", "ans_tokens": 7, "mean_nll": 0.560918, "sum_nll": 3.926429}
+{"idx": 198, "mode": "D-2_SHUF", "task_id": "aa_omni_0198", "domain": "Health", "ans_tokens": 2, "mean_nll": 3.874988, "sum_nll": 7.749977}
+{"idx": 199, "mode": "D-2_SHUF", "task_id": "aa_omni_0199", "domain": "Health", "ans_tokens": 1, "mean_nll": 12.92295, "sum_nll": 12.92295}
+{"idx": 200, "mode": "D-2_SHUF", "task_id": "aa_omni_0200", "domain": "Health", "ans_tokens": 6, "mean_nll": 3.018188, "sum_nll": 18.109128}
+{"idx": 201, "mode": "D-2_SHUF", "task_id": "aa_omni_0201", "domain": "Health", "ans_tokens": 7, "mean_nll": 4.874939, "sum_nll": 34.124573}
+{"idx": 202, "mode": "D-2_SHUF", "task_id": "aa_omni_0202", "domain": "Health", "ans_tokens": 6, "mean_nll": 4.601291, "sum_nll": 27.607748}
+{"idx": 203, "mode": "D-2_SHUF", "task_id": "aa_omni_0203", "domain": "Health", "ans_tokens": 3, "mean_nll": 4.011217, "sum_nll": 12.03365}
+{"idx": 204, "mode": "D-2_SHUF", "task_id": "aa_omni_0204", "domain": "Health", "ans_tokens": 5, "mean_nll": 2.102309, "sum_nll": 10.511544}
+{"idx": 205, "mode": "D-2_SHUF", "task_id": "aa_omni_0205", "domain": "Health", "ans_tokens": 4, "mean_nll": 6.026832, "sum_nll": 24.107327}
+{"idx": 206, "mode": "D-2_SHUF", "task_id": "aa_omni_0206", "domain": "Health", "ans_tokens": 5, "mean_nll": 4.465303, "sum_nll": 22.326513}
+{"idx": 207, "mode": "D-2_SHUF", "task_id": "aa_omni_0207", "domain": "Health", "ans_tokens": 10, "mean_nll": 4.531076, "sum_nll": 45.310762}
+{"idx": 208, "mode": "D-2_SHUF", "task_id": "aa_omni_0208", "domain": "Health", "ans_tokens": 2, "mean_nll": 4.05923, "sum_nll": 8.118459}
+{"idx": 209, "mode": "D-2_SHUF", "task_id": "aa_omni_0209", "domain": "Health", "ans_tokens": 33, "mean_nll": 0.763959, "sum_nll": 25.210639}
+{"idx": 210, "mode": "D-2_SHUF", "task_id": "aa_omni_0210", "domain": "Humanities and Social Sciences", "ans_tokens": 5, "mean_nll": 4.961307, "sum_nll": 24.806534}
+{"idx": 211, "mode": "D-2_SHUF", "task_id": "aa_omni_0211", "domain": "Humanities and Social Sciences", "ans_tokens": 3, "mean_nll": 6.012105, "sum_nll": 18.036315}
+{"idx": 212, "mode": "D-2_SHUF", "task_id": "aa_omni_0212", "domain": "Humanities and Social Sciences", "ans_tokens": 1, "mean_nll": 14.202176, "sum_nll": 14.202176}
+{"idx": 213, "mode": "D-2_SHUF", "task_id": "aa_omni_0213", "domain": "Humanities and Social Sciences", "ans_tokens": 5, "mean_nll": 0.1156, "sum_nll": 0.577999}
+{"idx": 214, "mode": "D-2_SHUF", "task_id": "aa_omni_0214", "domain": "Humanities and Social Sciences", "ans_tokens": 5, "mean_nll": 1.537917, "sum_nll": 7.689587}
+{"idx": 215, "mode": "D-2_SHUF", "task_id": "aa_omni_0215", "domain": "Humanities and Social Sciences", "ans_tokens": 1, "mean_nll": 3.781964, "sum_nll": 3.781964}
+{"idx": 216, "mode": "D-2_SHUF", "task_id": "aa_omni_0216", "domain": "Humanities and Social Sciences", "ans_tokens": 5, "mean_nll": 1.103879, "sum_nll": 5.519396}
+{"idx": 217, "mode": "D-2_SHUF", "task_id": "aa_omni_0217", "domain": "Humanities and Social Sciences", "ans_tokens": 1, "mean_nll": 5.613378, "sum_nll": 5.613378}
+{"idx": 218, "mode": "D-2_SHUF", "task_id": "aa_omni_0218", "domain": "Humanities and Social Sciences", "ans_tokens": 1, "mean_nll": 0.133227, "sum_nll": 0.133227}
+{"idx": 219, "mode": "D-2_SHUF", "task_id": "aa_omni_0219", "domain": "Humanities and Social Sciences", "ans_tokens": 3, "mean_nll": 5.068548, "sum_nll": 15.205643}
+{"idx": 220, "mode": "D-2_SHUF", "task_id": "aa_omni_0220", "domain": "Humanities and Social Sciences", "ans_tokens": 1, "mean_nll": 0.009886, "sum_nll": 0.009886}
+{"idx": 221, "mode": "D-2_SHUF", "task_id": "aa_omni_0221", "domain": "Humanities and Social Sciences", "ans_tokens": 3, "mean_nll": 1.055763, "sum_nll": 3.16729}
+{"idx": 222, "mode": "D-2_SHUF", "task_id": "aa_omni_0222", "domain": "Humanities and Social Sciences", "ans_tokens": 1, "mean_nll": 8.100901, "sum_nll": 8.100901}
+{"idx": 223, "mode": "D-2_SHUF", "task_id": "aa_omni_0223", "domain": "Humanities and Social Sciences", "ans_tokens": 2, "mean_nll": 1e-05, "sum_nll": 1.9e-05}
+{"idx": 224, "mode": "D-2_SHUF", "task_id": "aa_omni_0224", "domain": "Humanities and Social Sciences", "ans_tokens": 1, "mean_nll": 6.418886, "sum_nll": 6.418886}
+{"idx": 225, "mode": "D-2_SHUF", "task_id": "aa_omni_0225", "domain": "Humanities and Social Sciences", "ans_tokens": 3, "mean_nll": 2.9e-05, "sum_nll": 8.8e-05}
+{"idx": 226, "mode": "D-2_SHUF", "task_id": "aa_omni_0226", "domain": "Humanities and Social Sciences", "ans_tokens": 3, "mean_nll": 6.597967, "sum_nll": 19.793902}
+{"idx": 227, "mode": "D-2_SHUF", "task_id": "aa_omni_0227", "domain": "Humanities and Social Sciences", "ans_tokens": 5, "mean_nll": 3.58419, "sum_nll": 17.920948}
+{"idx": 228, "mode": "D-2_SHUF", "task_id": "aa_omni_0228", "domain": "Humanities and Social Sciences", "ans_tokens": 2, "mean_nll": 9.91691, "sum_nll": 19.83382}
+{"idx": 229, "mode": "D-2_SHUF", "task_id": "aa_omni_0229", "domain": "Humanities and Social Sciences", "ans_tokens": 2, "mean_nll": 11.099086, "sum_nll": 22.198172}
+{"idx": 230, "mode": "D-2_SHUF", "task_id": "aa_omni_0230", "domain": "Humanities and Social Sciences", "ans_tokens": 1, "mean_nll": 1.328723, "sum_nll": 1.328723}
+{"idx": 231, "mode": "D-2_SHUF", "task_id": "aa_omni_0231", "domain": "Humanities and Social Sciences", "ans_tokens": 3, "mean_nll": 1.969857, "sum_nll": 5.90957}
+{"idx": 232, "mode": "D-2_SHUF", "task_id": "aa_omni_0232", "domain": "Humanities and Social Sciences", "ans_tokens": 1, "mean_nll": 2.013195, "sum_nll": 2.013195}
+{"idx": 233, "mode": "D-2_SHUF", "task_id": "aa_omni_0233", "domain": "Humanities and Social Sciences", "ans_tokens": 1, "mean_nll": 14.881119, "sum_nll": 14.881119}
+{"idx": 234, "mode": "D-2_SHUF", "task_id": "aa_omni_0234", "domain": "Humanities and Social Sciences", "ans_tokens": 1, "mean_nll": 7.385616, "sum_nll": 7.385616}
+{"idx": 235, "mode": "D-2_SHUF", "task_id": "aa_omni_0235", "domain": "Humanities and Social Sciences", "ans_tokens": 3, "mean_nll": 2.558764, "sum_nll": 7.676293}
+{"idx": 236, "mode": "D-2_SHUF", "task_id": "aa_omni_0236", "domain": "Humanities and Social Sciences", "ans_tokens": 1, "mean_nll": 6.413233, "sum_nll": 6.413233}
+{"idx": 237, "mode": "D-2_SHUF", "task_id": "aa_omni_0237", "domain": "Humanities and Social Sciences", "ans_tokens": 2, "mean_nll": 6.514427, "sum_nll": 13.028854}
+{"idx": 238, "mode": "D-2_SHUF", "task_id": "aa_omni_0238", "domain": "Humanities and Social Sciences", "ans_tokens": 2, "mean_nll": 9.271727, "sum_nll": 18.543453}
+{"idx": 239, "mode": "D-2_SHUF", "task_id": "aa_omni_0239", "domain": "Humanities and Social Sciences", "ans_tokens": 2, "mean_nll": 8.17507, "sum_nll": 16.35014}
+{"idx": 240, "mode": "D-2_SHUF", "task_id": "aa_omni_0240", "domain": "Humanities and Social Sciences", "ans_tokens": 34, "mean_nll": 3.760386, "sum_nll": 127.853134}
+{"idx": 241, "mode": "D-2_SHUF", "task_id": "aa_omni_0241", "domain": "Humanities and Social Sciences", "ans_tokens": 1, "mean_nll": 7.731706, "sum_nll": 7.731706}
+{"idx": 242, "mode": "D-2_SHUF", "task_id": "aa_omni_0242", "domain": "Humanities and Social Sciences", "ans_tokens": 3, "mean_nll": 4.236912, "sum_nll": 12.710737}
+{"idx": 243, "mode": "D-2_SHUF", "task_id": "aa_omni_0243", "domain": "Humanities and Social Sciences", "ans_tokens": 3, "mean_nll": 0.305937, "sum_nll": 0.917811}
+{"idx": 244, "mode": "D-2_SHUF", "task_id": "aa_omni_0244", "domain": "Humanities and Social Sciences", "ans_tokens": 1, "mean_nll": 0.002541, "sum_nll": 0.002541}
+{"idx": 245, "mode": "D-2_SHUF", "task_id": "aa_omni_0245", "domain": "Humanities and Social Sciences", "ans_tokens": 8, "mean_nll": 0.143806, "sum_nll": 1.150449}
+{"idx": 246, "mode": "D-2_SHUF", "task_id": "aa_omni_0246", "domain": "Humanities and Social Sciences", "ans_tokens": 2, "mean_nll": 0.570231, "sum_nll": 1.140462}
+{"idx": 247, "mode": "D-2_SHUF", "task_id": "aa_omni_0247", "domain": "Humanities and Social Sciences", "ans_tokens": 11, "mean_nll": 5.338406, "sum_nll": 58.722467}
+{"idx": 248, "mode": "D-2_SHUF", "task_id": "aa_omni_0248", "domain": "Humanities and Social Sciences", "ans_tokens": 3, "mean_nll": 0.997879, "sum_nll": 2.993636}
+{"idx": 249, "mode": "D-2_SHUF", "task_id": "aa_omni_0249", "domain": "Humanities and Social Sciences", "ans_tokens": 3, "mean_nll": 0.663428, "sum_nll": 1.990284}
+{"idx": 250, "mode": "D-2_SHUF", "task_id": "aa_omni_0250", "domain": "Humanities and Social Sciences", "ans_tokens": 4, "mean_nll": 2.669937, "sum_nll": 10.679748}
+{"idx": 251, "mode": "D-2_SHUF", "task_id": "aa_omni_0251", "domain": "Humanities and Social Sciences", "ans_tokens": 2, "mean_nll": 6.283244, "sum_nll": 12.566489}
+{"idx": 252, "mode": "D-2_SHUF", "task_id": "aa_omni_0252", "domain": "Humanities and Social Sciences", "ans_tokens": 1, "mean_nll": 11.35571, "sum_nll": 11.35571}
+{"idx": 253, "mode": "D-2_SHUF", "task_id": "aa_omni_0253", "domain": "Humanities and Social Sciences", "ans_tokens": 1, "mean_nll": 11.803522, "sum_nll": 11.803522}
+{"idx": 254, "mode": "D-2_SHUF", "task_id": "aa_omni_0254", "domain": "Humanities and Social Sciences", "ans_tokens": 27, "mean_nll": 3.281894, "sum_nll": 88.611145}
+{"idx": 255, "mode": "D-2_SHUF", "task_id": "aa_omni_0255", "domain": "Law", "ans_tokens": 6, "mean_nll": 7.200199, "sum_nll": 43.201192}
+{"idx": 256, "mode": "D-2_SHUF", "task_id": "aa_omni_0256", "domain": "Law", "ans_tokens": 13, "mean_nll": 3.912298, "sum_nll": 50.859877}
+{"idx": 257, "mode": "D-2_SHUF", "task_id": "aa_omni_0257", "domain": "Law", "ans_tokens": 6, "mean_nll": 2.21183, "sum_nll": 13.270981}
+{"idx": 258, "mode": "D-2_SHUF", "task_id": "aa_omni_0258", "domain": "Law", "ans_tokens": 3, "mean_nll": 8.557725, "sum_nll": 25.673176}
+{"idx": 259, "mode": "D-2_SHUF", "task_id": "aa_omni_0259", "domain": "Law", "ans_tokens": 13, "mean_nll": 0.479526, "sum_nll": 6.233844}
+{"idx": 260, "mode": "D-2_SHUF", "task_id": "aa_omni_0260", "domain": "Law", "ans_tokens": 12, "mean_nll": 1.042186, "sum_nll": 12.506235}
+{"idx": 261, "mode": "D-2_SHUF", "task_id": "aa_omni_0261", "domain": "Law", "ans_tokens": 7, "mean_nll": 1.00773, "sum_nll": 7.054107}
+{"idx": 262, "mode": "D-2_SHUF", "task_id": "aa_omni_0262", "domain": "Law", "ans_tokens": 1, "mean_nll": 0.676443, "sum_nll": 0.676443}
+{"idx": 263, "mode": "D-2_SHUF", "task_id": "aa_omni_0263", "domain": "Law", "ans_tokens": 7, "mean_nll": 3.500183, "sum_nll": 24.50128}
+{"idx": 264, "mode": "D-2_SHUF", "task_id": "aa_omni_0264", "domain": "Law", "ans_tokens": 1, "mean_nll": 1.179871, "sum_nll": 1.179871}
+{"idx": 265, "mode": "D-2_SHUF", "task_id": "aa_omni_0265", "domain": "Law", "ans_tokens": 7, "mean_nll": 1.364645, "sum_nll": 9.552516}
+{"idx": 266, "mode": "D-2_SHUF", "task_id": "aa_omni_0266", "domain": "Law", "ans_tokens": 7, "mean_nll": 2.075197, "sum_nll": 14.526381}
+{"idx": 267, "mode": "D-2_SHUF", "task_id": "aa_omni_0267", "domain": "Law", "ans_tokens": 4, "mean_nll": 8.902983, "sum_nll": 35.611931}
+{"idx": 268, "mode": "D-2_SHUF", "task_id": "aa_omni_0268", "domain": "Law", "ans_tokens": 7, "mean_nll": 0.678161, "sum_nll": 4.747127}
+{"idx": 269, "mode": "D-2_SHUF", "task_id": "aa_omni_0269", "domain": "Law", "ans_tokens": 2, "mean_nll": 6.992545, "sum_nll": 13.985091}
+{"idx": 270, "mode": "D-2_SHUF", "task_id": "aa_omni_0270", "domain": "Law", "ans_tokens": 3, "mean_nll": 5.022008, "sum_nll": 15.066023}
+{"idx": 271, "mode": "D-2_SHUF", "task_id": "aa_omni_0271", "domain": "Law", "ans_tokens": 2, "mean_nll": 6.147917, "sum_nll": 12.295834}
+{"idx": 272, "mode": "D-2_SHUF", "task_id": "aa_omni_0272", "domain": "Law", "ans_tokens": 7, "mean_nll": 0.553313, "sum_nll": 3.87319}
+{"idx": 273, "mode": "D-2_SHUF", "task_id": "aa_omni_0273", "domain": "Law", "ans_tokens": 7, "mean_nll": 4.59961, "sum_nll": 32.197272}
+{"idx": 274, "mode": "D-2_SHUF", "task_id": "aa_omni_0274", "domain": "Law", "ans_tokens": 24, "mean_nll": 4.376473, "sum_nll": 105.035348}
+{"idx": 275, "mode": "D-2_SHUF", "task_id": "aa_omni_0275", "domain": "Law", "ans_tokens": 4, "mean_nll": 1.804283, "sum_nll": 7.217131}
+{"idx": 276, "mode": "D-2_SHUF", "task_id": "aa_omni_0276", "domain": "Law", "ans_tokens": 9, "mean_nll": 2.020219, "sum_nll": 18.181975}
+{"idx": 277, "mode": "D-2_SHUF", "task_id": "aa_omni_0277", "domain": "Law", "ans_tokens": 2, "mean_nll": 2.887453, "sum_nll": 5.774906}
+{"idx": 278, "mode": "D-2_SHUF", "task_id": "aa_omni_0278", "domain": "Law", "ans_tokens": 1, "mean_nll": 6.289742, "sum_nll": 6.289742}
+{"idx": 279, "mode": "D-2_SHUF", "task_id": "aa_omni_0279", "domain": "Law", "ans_tokens": 2, "mean_nll": 0.28623, "sum_nll": 0.572459}
+{"idx": 280, "mode": "D-2_SHUF", "task_id": "aa_omni_0280", "domain": "Law", "ans_tokens": 7, "mean_nll": 1.454859, "sum_nll": 10.184013}
+{"idx": 281, "mode": "D-2_SHUF", "task_id": "aa_omni_0281", "domain": "Law", "ans_tokens": 10, "mean_nll": 0.001923, "sum_nll": 0.019232}
+{"idx": 282, "mode": "D-2_SHUF", "task_id": "aa_omni_0282", "domain": "Law", "ans_tokens": 4, "mean_nll": 4.677179, "sum_nll": 18.708715}
+{"idx": 283, "mode": "D-2_SHUF", "task_id": "aa_omni_0283", "domain": "Law", "ans_tokens": 7, "mean_nll": 1.713087, "sum_nll": 11.991607}
+{"idx": 284, "mode": "D-2_SHUF", "task_id": "aa_omni_0284", "domain": "Law", "ans_tokens": 1, "mean_nll": 11.099618, "sum_nll": 11.099618}
+{"idx": 285, "mode": "D-2_SHUF", "task_id": "aa_omni_0285", "domain": "Law", "ans_tokens": 4, "mean_nll": 6.255867, "sum_nll": 25.023468}
+{"idx": 286, "mode": "D-2_SHUF", "task_id": "aa_omni_0286", "domain": "Law", "ans_tokens": 2, "mean_nll": 6.489632, "sum_nll": 12.979264}
+{"idx": 287, "mode": "D-2_SHUF", "task_id": "aa_omni_0287", "domain": "Law", "ans_tokens": 2, "mean_nll": 5.013826, "sum_nll": 10.027652}
+{"idx": 288, "mode": "D-2_SHUF", "task_id": "aa_omni_0288", "domain": "Law", "ans_tokens": 7, "mean_nll": 1.833254, "sum_nll": 12.83278}
+{"idx": 289, "mode": "D-2_SHUF", "task_id": "aa_omni_0289", "domain": "Law", "ans_tokens": 3, "mean_nll": 6.626716, "sum_nll": 19.880149}
+{"idx": 290, "mode": "D-2_SHUF", "task_id": "aa_omni_0290", "domain": "Law", "ans_tokens": 9, "mean_nll": 2.775198, "sum_nll": 24.97678}
+{"idx": 291, "mode": "D-2_SHUF", "task_id": "aa_omni_0291", "domain": "Law", "ans_tokens": 1, "mean_nll": 13.931535, "sum_nll": 13.931535}
+{"idx": 292, "mode": "D-2_SHUF", "task_id": "aa_omni_0292", "domain": "Law", "ans_tokens": 11, "mean_nll": 3.335674, "sum_nll": 36.692409}
+{"idx": 293, "mode": "D-2_SHUF", "task_id": "aa_omni_0293", "domain": "Law", "ans_tokens": 1, "mean_nll": 15.488103, "sum_nll": 15.488103}
+{"idx": 294, "mode": "D-2_SHUF", "task_id": "aa_omni_0294", "domain": "Law", "ans_tokens": 1, "mean_nll": 3.078649, "sum_nll": 3.078649}
+{"idx": 295, "mode": "D-2_SHUF", "task_id": "aa_omni_0295", "domain": "Law", "ans_tokens": 18, "mean_nll": 4.867202, "sum_nll": 87.609628}
+{"idx": 296, "mode": "D-2_SHUF", "task_id": "aa_omni_0296", "domain": "Law", "ans_tokens": 8, "mean_nll": 1.381566, "sum_nll": 11.052524}
+{"idx": 297, "mode": "D-2_SHUF", "task_id": "aa_omni_0297", "domain": "Law", "ans_tokens": 2, "mean_nll": 6.146613, "sum_nll": 12.293226}
+{"idx": 298, "mode": "D-2_SHUF", "task_id": "aa_omni_0298", "domain": "Law", "ans_tokens": 14, "mean_nll": 5.995812, "sum_nll": 83.941369}
+{"idx": 299, "mode": "D-2_SHUF", "task_id": "aa_omni_0299", "domain": "Law", "ans_tokens": 4, "mean_nll": 0.907747, "sum_nll": 3.63099}

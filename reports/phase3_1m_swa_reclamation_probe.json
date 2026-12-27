@@ -1,0 +1,54 @@
+{
+  "schema": "hy4-1m-swa-reclamation-probe/v1",
+  "probe_concurrent_tokens": 96000,
+  "probe_sequences": 2,
+  "probe_tokens_per_seq": 48000,
+  "fixed_kv_pool_bytes": 2684354560,
+  "num_gpu_blocks": 1065,
+  "empirical_unified_block_bytes": 2520520,
+  "non_swa_capacity_ceiling_tokens": 83712,
+  "probe_generated_lens": [
+    4,
+    4
+  ],
+  "swa_reclamation_verified_live": true,
+  "probe_elapsed_sec": 52.786,
+  "kv_cache_groups": [
+    {
+      "group_idx": 0,
+      "spec_cls": null,
+      "block_size": null,
+      "page_size_bytes": null,
+      "sliding_window": null,
+      "num_layers": 24
+    },
+    {
+      "group_idx": 1,
+      "spec_cls": null,
+      "block_size": null,
+      "page_size_bytes": null,
+      "sliding_window": null,
+      "num_layers": 12
+    },
+    {
+      "group_idx": 2,
+      "spec_cls": null,
+      "block_size": null,
+      "page_size_bytes": null,
+      "sliding_window": null,
+      "num_layers": 15
+    },
+    {
+      "group_idx": 3,
+      "spec_cls": null,
+      "block_size": null,
+      "page_size_bytes": null,
+      "sliding_window": null,
+      "num_layers": 15
+    }
+  ],
+  "exact_1m_524288x2_pool_blocks_needed": 16388,
+  "exact_1m_524288x2_kv_gib_needed": 38.469,
+  "min_mem_available_gib": 5.3791,
+  "max_swap_delta_mib": 0.0
+}

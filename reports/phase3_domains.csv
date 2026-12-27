@@ -1,0 +1,87 @@
+suite,mode,domain,n,correct,accuracy_pct
+omni,A0,Finance,17,0,0.0
+omni,A0,Health,17,0,0.0
+omni,A0,Humanities and Social Sciences,17,0,0.0
+omni,A0,Law,17,0,0.0
+omni,A0,Science Engineering and Mathematics,16,1,6.25
+omni,A0,Software Engineering,16,1,6.25
+omni,A,Finance,17,0,0.0
+omni,A,Health,17,0,0.0
+omni,A,Humanities and Social Sciences,17,1,5.882
+omni,A,Law,17,0,0.0
+omni,A,Science Engineering and Mathematics,16,3,18.75
+omni,A,Software Engineering,16,3,18.75
+omni,C,Finance,17,0,0.0
+omni,C,Health,17,0,0.0
+omni,C,Humanities and Social Sciences,17,2,11.765
+omni,C,Law,17,0,0.0
+omni,C,Science Engineering and Mathematics,16,2,12.5
+omni,C,Software Engineering,16,3,18.75
+omni,C_SHUF,Finance,17,0,0.0
+omni,C_SHUF,Health,17,0,0.0
+omni,C_SHUF,Humanities and Social Sciences,17,2,11.765
+omni,C_SHUF,Law,17,0,0.0
+omni,C_SHUF,Science Engineering and Mathematics,16,2,12.5
+omni,C_SHUF,Software Engineering,16,3,18.75
+omni,B,Finance,17,0,0.0
+omni,B,Health,17,0,0.0
+omni,B,Humanities and Social Sciences,17,0,0.0
+omni,B,Law,17,0,0.0
+omni,B,Science Engineering and Mathematics,16,2,12.5
+omni,B,Software Engineering,16,1,6.25
+omni,B_SHUF,Finance,17,0,0.0
+omni,B_SHUF,Health,17,0,0.0
+omni,B_SHUF,Humanities and Social Sciences,17,0,0.0
+omni,B_SHUF,Law,17,0,0.0
+omni,B_SHUF,Science Engineering and Mathematics,16,1,6.25
+omni,B_SHUF,Software Engineering,16,1,6.25
+omni,D-2,Finance,17,0,0.0
+omni,D-2,Health,17,0,0.0
+omni,D-2,Humanities and Social Sciences,17,0,0.0
+omni,D-2,Law,17,0,0.0
+omni,D-2,Science Engineering and Mathematics,16,0,0.0
+omni,D-2,Software Engineering,16,2,12.5
+omni,D-2_SHUF,Finance,17,0,0.0
+omni,D-2_SHUF,Health,17,0,0.0
+omni,D-2_SHUF,Humanities and Social Sciences,17,0,0.0
+omni,D-2_SHUF,Law,17,0,0.0
+omni,D-2_SHUF,Science Engineering and Mathematics,16,1,6.25
+omni,D-2_SHUF,Software Engineering,16,1,6.25
+omni,D-1,Finance,17,0,0.0
+omni,D-1,Health,17,0,0.0
+omni,D-1,Humanities and Social Sciences,17,2,11.765
+omni,D-1,Law,17,0,0.0
+omni,D-1,Science Engineering and Mathematics,16,2,12.5
+omni,D-1,Software Engineering,16,3,18.75
+aaii,A0,aa_omniscience,32,4,12.5
+aaii,A0,gpqa_diamond,32,27,84.375
+aaii,A0,hle_gold,32,12,37.5
+aaii,A0,mmlu_prox_ja,32,23,71.875
+aaii,A,aa_omniscience,32,6,18.75
+aaii,A,gpqa_diamond,32,27,84.375
+aaii,A,hle_gold,32,16,50.0
+aaii,A,mmlu_prox_ja,32,24,75.0
+aaii,C,aa_omniscience,32,4,12.5
+aaii,C,gpqa_diamond,32,25,78.125
+aaii,C,hle_gold,32,14,43.75
+aaii,C,mmlu_prox_ja,32,22,68.75
+aaii,C_SHUF,aa_omniscience,32,5,15.625
+aaii,C_SHUF,gpqa_diamond,32,23,71.875
+aaii,C_SHUF,hle_gold,32,17,53.125
+aaii,C_SHUF,mmlu_prox_ja,32,25,78.125
+aaii,B,aa_omniscience,32,3,9.375
+aaii,B,gpqa_diamond,32,24,75.0
+aaii,B,hle_gold,32,14,43.75
+aaii,B,mmlu_prox_ja,32,24,75.0
+aaii,B_SHUF,aa_omniscience,32,6,18.75
+aaii,B_SHUF,gpqa_diamond,32,28,87.5
+aaii,B_SHUF,hle_gold,32,12,37.5
+aaii,B_SHUF,mmlu_prox_ja,32,20,62.5
+aaii,D-2,aa_omniscience,32,6,18.75
+aaii,D-2,gpqa_diamond,32,28,87.5
+aaii,D-2,hle_gold,32,12,37.5
+aaii,D-2,mmlu_prox_ja,32,23,71.875
+aaii,D-2_SHUF,aa_omniscience,32,3,9.375
+aaii,D-2_SHUF,gpqa_diamond,32,26,81.25
+aaii,D-2_SHUF,hle_gold,32,10,31.25
+aaii,D-2_SHUF,mmlu_prox_ja,32,23,71.875

@@ -1,0 +1,134 @@
+{
+  "schema": "graftgram-phase4-equivalence-and-sanity-gate/v1",
+  "executed_at": "2026-12-25T20:44:44+0000",
+  "elapsed_sec": 1767.94,
+  "all_16_mandatory_gates_passed": true,
+  "mandatory_16_checks": {
+    "01_native_provider_equals_phase3_A": true,
+    "02_disabled_provider_equals_phase3_A0": true,
+    "03_d1_single_layer_equals_phase3_B": true,
+    "04_ds_layer14_real_read_verified": true,
+    "05_ds_layer1_and_14_hash_parity_verified": true,
+    "06_ds_row_ids_within_physical_bounds": true,
+    "07_all_4_layers_actively_inject": true,
+    "08_zero_misinjection_on_non_target_layers": true,
+    "09_independent_hidden_state_per_layer": true,
+    "10_independent_gate_recalculation_per_layer": true,
+    "11_native_and_ds_injection_graph_position_identical": true,
+    "12_alpha_zero_equals_corresponding_off": true,
+    "13_prefill_and_decode_both_inject": true,
+    "14_mode_switch_zero_kv_cache_contamination": true,
+    "15_zero_nan_or_inf": true,
+    "16_zero_test_stub_in_production": true
+  },
+  "phase3_baseline_equivalence": {
+    "A0": {
+      "phase3_mode": "A0",
+      "tf300_prefix16_max_abs_diff": 4.7e-07,
+      "aaii_chunk0_16_exact_sha256_matches": 16,
+      "aaii_chunk0_16_verdict_matches": 16,
+      "exact_match": true
+    },
+    "A4": {
+      "phase3_mode": "A",
+      "tf300_prefix16_max_abs_diff": 4.8e-07,
+      "aaii_chunk0_16_exact_sha256_matches": 16,
+      "aaii_chunk0_16_verdict_matches": 16,
+      "exact_match": true
+    },
+    "B1": {
+      "phase3_mode": "B",
+      "tf300_prefix16_max_abs_diff": 5e-07,
+      "aaii_chunk0_16_exact_sha256_matches": 16,
+      "aaii_chunk0_16_verdict_matches": 16,
+      "exact_match": true
+    },
+    "B1_SHUF": {
+      "phase3_mode": "B_SHUF",
+      "tf300_prefix16_max_abs_diff": 4.8e-07,
+      "aaii_chunk0_16_exact_sha256_matches": 16,
+      "aaii_chunk0_16_verdict_matches": 16,
+      "exact_match": true
+    }
+  },
+  "alpha_zero_equivalence": {
+    "F1_alpha0_eq_A0": {
+      "test_mode": "F1",
+      "alpha_override": 0.0,
+      "reference_mode": "A0",
+      "sha256_equal": true,
+      "max_prompt_logprob_abs_diff": 0.0,
+      "passed": true
+    },
+    "F4_SHARED_alpha0_eq_A0": {
+      "test_mode": "F4_SHARED",
+      "alpha_override": 0.0,
+      "reference_mode": "A0",
+      "sha256_equal": true,
+      "max_prompt_logprob_abs_diff": 0.0,
+      "passed": true
+    },
+    "R11_alpha11_0_eq_L11": {
+      "test_mode": "R11",
+      "alpha_override": {
+        "11": 0.0
+      },
+      "reference_mode": "L11",
+      "sha256_equal": true,
+      "max_prompt_logprob_abs_diff": 0.0,
+      "passed": true
+    },
+    "R21_alpha21_0_eq_L21": {
+      "test_mode": "R21",
+      "alpha_override": {
+        "21": 0.0
+      },
+      "reference_mode": "L21",
+      "sha256_equal": true,
+      "max_prompt_logprob_abs_diff": 0.0,
+      "passed": true
+    },
+    "R31_alpha31_0_eq_L31": {
+      "test_mode": "R31",
+      "alpha_override": {
+        "31": 0.0
+      },
+      "reference_mode": "L31",
+      "sha256_equal": true,
+      "max_prompt_logprob_abs_diff": 0.0,
+      "passed": true
+    },
+    "F1_deep_alpha0_eq_B1": {
+      "test_mode": "F1",
+      "alpha_override": {
+        "11": 0.0,
+        "21": 0.0,
+        "31": 0.0
+      },
+      "reference_mode": "B1",
+      "sha256_equal": true,
+      "max_prompt_logprob_abs_diff": 0.0,
+      "passed": true
+    },
+    "C4_ds_alpha0_eq_A4": {
+      "test_mode": "C4",
+      "alpha_override": 0.0,
+      "reference_mode": "A4",
+      "sha256_equal": true,
+      "max_prompt_logprob_abs_diff": 0.0,
+      "passed": true
+    },
+    "B2_NATIVE_alpha0_eq_OFF_CTRL": {
+      "test_mode": "B2_NATIVE",
+      "alpha_override": 0.0,
+      "reference_mode": "B2_NATIVE_OFF_CTRL",
+      "sha256_equal": true,
+      "max_prompt_logprob_abs_diff": 0.0,
+      "passed": true
+    },
+    "B2_NATIVE_OFF_CTRL_vs_A0_diagnostic": {
+      "sha256_equal": true,
+      "max_prompt_logprob_abs_diff": 0.0
+    }
+  }
+}

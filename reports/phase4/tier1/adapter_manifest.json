@@ -1,0 +1,1517 @@
+{
+  "schema": "graftgram-phase4-adapter-manifest/v1",
+  "generated_at": "2026-12-25T20:12:31+0000",
+  "elapsed_sec": 2296.94,
+  "zero_benchmark_leakage_audit": {
+    "train_segments": 94,
+    "val_segments": 15,
+    "benchmark_files_checked": {
+      "aa_omniscience_all.jsonl": 300,
+      "aa_omniscience_100.jsonl": 100,
+      "aaii_128.jsonl": 128
+    },
+    "overlap_count": 0
+  },
+  "ds1214_two_table_official_parity_audit": {
+    "slot_0_bounds": [
+      0,
+      384006168
+    ],
+    "slot_1_bounds": [
+      384006168,
+      768022850
+    ],
+    "cross_slot_0_into_1_rejected_rc_minus11": true,
+    "cross_slot_1_into_0_rejected_rc_minus11": true,
+    "slots": {
+      "0": {
+        "donor_block": "blk1",
+        "observed_min_row_id": 0,
+        "observed_max_row_id": 384005464,
+        "total_val_lookups": 77232,
+        "dot_pearson_r_vs_official_llamacpp": 0.996338,
+        "gate_pearson_r_vs_official_llamacpp": 0.990775,
+        "gate_mean_abs_diff_vs_official_llamacpp": 0.002246
+      },
+      "1": {
+        "donor_block": "blk14",
+        "observed_min_row_id": 384006168,
+        "observed_max_row_id": 768021170,
+        "total_val_lookups": 77232,
+        "dot_pearson_r_vs_official_llamacpp": 0.964437,
+        "gate_pearson_r_vs_official_llamacpp": 0.998245,
+        "gate_mean_abs_diff_vs_official_llamacpp": 0.001204
+      }
+    }
+  },
+  "frozen_invariants": {
+    "recipient_backbone_frozen": true,
+    "donor_engram_frozen": true,
+    "native_engram_frozen": true,
+    "joint_retraining": false,
+    "evaluation_data_used_for_fitting_or_alpha_or_tau": false
+  },
+  "readout_prior_4stream": [
+    0.212041,
+    0.248503,
+    0.290892,
+    0.248564
+  ],
+  "adapters": [
+    {
+      "pair_id": "fitted_pure_a0_diag/D1_H1",
+      "adapter_dir": "/work/adapters/phase4_registry/diag_pure_a0_d1_h1",
+      "weights_sha256": "aa8fb1bfcbc221518e0d8645fc9d52c02b4eaf47323f508e78135a60240fa9fb",
+      "donor_table": "D1",
+      "donor_slot": 0,
+      "recipient_layer_0based": 1,
+      "distillation_used": false,
+      "shared_subspace": false,
+      "projection_dimensions": {
+        "w_key": [
+          4,
+          3072,
+          6144
+        ],
+        "w_value": [
+          3072,
+          6144
+        ],
+        "w_kv_packed_fp16": [
+          15360,
+          6144
+        ],
+        "w_gate_fp32": [
+          4,
+          3072
+        ]
+      },
+      "calibration_sample_count": 18227,
+      "held_out_sample_count": 3175,
+      "held_out_unseen_sample_count": 2453,
+      "best_gate_epoch": 45,
+      "projection_r2_pure_block_du": 0.714358,
+      "lexical_retrieval_emb": {
+        "top1": 0.9746,
+        "top5": 0.9941
+      },
+      "lexical_retrieval_out": {
+        "top1": 0.9971,
+        "top5": 1.0
+      },
+      "cosine_similarity_unseen_value_vs_block_du": 0.281546,
+      "cosine_similarity_pre_vs_post_residual": 0.999962,
+      "gate_pass_rate_val_true": 0.202205,
+      "gate_pass_rate_val_shuffled_splitmix64": {
+        "42": 0.000945,
+        "43": 0.000315,
+        "44": 0.000945
+      },
+      "raw_gate_distribution_val": {
+        "mean": 0.028582,
+        "std": 0.042248,
+        "p50": 0.018962,
+        "p90": 0.049561,
+        "p99": 0.188161,
+        "max": 0.82404
+      },
+      "effective_gate_distribution_val": {
+        "mean": 0.001537,
+        "p90": 0.0,
+        "p99": 0.038998,
+        "max": 0.24837
+      },
+      "stream_mask": [
+        0.059153,
+        0.320875,
+        0.532092,
+        0.08788
+      ],
+      "stream_wise_gate_pass_rate_val": [
+        0.11748,
+        0.200315,
+        0.044094,
+        0.032756
+      ],
+      "per_stream_pre_residual_rms_val": [
+        0.043597,
+        0.055435,
+        0.043724,
+        0.069709
+      ],
+      "per_stream_delta_rms_val": [
+        3e-05,
+        0.000529,
+        8.4e-05,
+        5e-06
+      ],
+      "pre_injection_residual_rms_val": 0.054187,
+      "injection_delta_rms_all_val": 0.000268,
+      "injection_delta_rms_active_val": 0.000597,
+      "post_injection_residual_rms_val": 0.054187,
+      "delta_to_residual_rms_ratio_all_val": 0.004951,
+      "delta_to_residual_rms_ratio_active_val": 0.011011,
+      "alpha_primary_fixed": 0.0236,
+      "alpha_native_rms_matched_train": 0.0967,
+      "native_dynamic_delta_rms_train": 0.028282
+    },
+    {
+      "pair_id": "fitted/D1_H1 (pinned_phase3_slot0_exact)",
+      "adapter_dir": "/work/adapters/phase4_registry/fitted/D1_H1",
+      "weights_sha256": "2d0f141d42d106082b47368afbf1c2ce606d1acd95a29082ce7136683396e52a",
+      "donor_table": "D1",
+      "donor_slot": 0,
+      "recipient_layer_0based": 1,
+      "distillation_used": false,
+      "shared_subspace": false,
+      "projection_dimensions": {
+        "w_key": [
+          4,
+          3072,
+          6144
+        ],
+        "w_value": [
+          3072,
+          6144
+        ],
+        "w_kv_packed_fp16": [
+          15360,
+          6144
+        ],
+        "w_gate_fp32": [
+          4,
+          3072
+        ]
+      },
+      "calibration_sample_count": 18227,
+      "held_out_sample_count": 3175,
+      "held_out_unseen_sample_count": 2453,
+      "best_gate_epoch": 45,
+      "projection_r2_pure_block_du": 0.714358,
+      "lexical_retrieval_emb": {
+        "top1": 0.9746,
+        "top5": 0.9941
+      },
+      "lexical_retrieval_out": {
+        "top1": 0.9971,
+        "top5": 1.0
+      },
+      "cosine_similarity_unseen_value_vs_block_du": 0.281546,
+      "cosine_similarity_pre_vs_post_residual": 0.999962,
+      "gate_pass_rate_val_true": 0.202205,
+      "gate_pass_rate_val_shuffled_splitmix64": {
+        "42": 0.000945,
+        "43": 0.000315,
+        "44": 0.000945
+      },
+      "raw_gate_distribution_val": {
+        "mean": 0.028582,
+        "std": 0.042248,
+        "p50": 0.018962,
+        "p90": 0.049561,
+        "p99": 0.188161,
+        "max": 0.82404
+      },
+      "effective_gate_distribution_val": {
+        "mean": 0.001537,
+        "p90": 0.0,
+        "p99": 0.038998,
+        "max": 0.24837
+      },
+      "stream_mask": [
+        0.091404,
+        0.256247,
+        0.513766,
+        0.138582
+      ],
+      "stream_wise_gate_pass_rate_val": [
+        0.11748,
+        0.200315,
+        0.044094,
+        0.032756
+      ],
+      "per_stream_pre_residual_rms_val": [
+        0.043597,
+        0.055435,
+        0.043724,
+        0.069709
+      ],
+      "per_stream_delta_rms_val": [
+        3e-05,
+        0.000529,
+        8.4e-05,
+        5e-06
+      ],
+      "pre_injection_residual_rms_val": 0.054187,
+      "injection_delta_rms_all_val": 0.000268,
+      "injection_delta_rms_active_val": 0.000597,
+      "post_injection_residual_rms_val": 0.054187,
+      "delta_to_residual_rms_ratio_all_val": 0.004951,
+      "delta_to_residual_rms_ratio_active_val": 0.011011,
+      "alpha_primary_fixed": 0.0236,
+      "alpha_native_rms_matched_train": 0.0967,
+      "native_dynamic_delta_rms_train": 0.028282
+    },
+    {
+      "pair_id": "shared/D14",
+      "adapter_dir": "/work/adapters/phase4_registry/shared/D14",
+      "weights_sha256": "b514cc6cb4609c31d301d8cdaf9ba8fbc4b50fbd2fa4f129ca9dcc6ddd706fb6",
+      "donor_table": "D14",
+      "donor_slot": 1,
+      "recipient_layer_0based": 1,
+      "distillation_used": false,
+      "shared_subspace": true,
+      "projection_dimensions": {
+        "w_key": [
+          4,
+          3072,
+          6144
+        ],
+        "w_value": [
+          3072,
+          6144
+        ],
+        "w_kv_packed_fp16": [
+          15360,
+          6144
+        ],
+        "w_gate_fp32": [
+          4,
+          3072
+        ]
+      },
+      "calibration_sample_count": 18227,
+      "held_out_sample_count": 3175,
+      "held_out_unseen_sample_count": 2453,
+      "best_gate_epoch": 45,
+      "projection_r2_pure_block_du": 0.714358,
+      "lexical_retrieval_emb": {
+        "top1": 0.9746,
+        "top5": 0.9941
+      },
+      "lexical_retrieval_out": {
+        "top1": 0.9971,
+        "top5": 1.0
+      },
+      "cosine_similarity_unseen_value_vs_block_du": -0.000488,
+      "cosine_similarity_pre_vs_post_residual": 0.992077,
+      "gate_pass_rate_val_true": 1.0,
+      "gate_pass_rate_val_shuffled_splitmix64": {
+        "42": 1.0,
+        "43": 1.0,
+        "44": 1.0
+      },
+      "raw_gate_distribution_val": {
+        "mean": 0.52686,
+        "std": 0.303879,
+        "p50": 0.628374,
+        "p90": 0.884899,
+        "p99": 0.932969,
+        "max": 0.970571
+      },
+      "effective_gate_distribution_val": {
+        "mean": 0.104418,
+        "p90": 0.355641,
+        "p99": 0.466534,
+        "max": 0.489829
+      },
+      "stream_mask": [
+        0.059153,
+        0.320875,
+        0.532092,
+        0.08788
+      ],
+      "stream_wise_gate_pass_rate_val": [
+        1.0,
+        0.997795,
+        0.975433,
+        1.0
+      ],
+      "per_stream_pre_residual_rms_val": [
+        0.043597,
+        0.055435,
+        0.043724,
+        0.069709
+      ],
+      "per_stream_delta_rms_val": [
+        0.001003,
+        0.003077,
+        0.006945,
+        0.001119
+      ],
+      "pre_injection_residual_rms_val": 0.054187,
+      "injection_delta_rms_all_val": 0.003872,
+      "injection_delta_rms_active_val": 0.003872,
+      "post_injection_residual_rms_val": 0.054336,
+      "delta_to_residual_rms_ratio_all_val": 0.071453,
+      "delta_to_residual_rms_ratio_active_val": 0.071453,
+      "alpha_primary_fixed": 0.0236,
+      "alpha_native_rms_matched_train": 0.0173,
+      "native_dynamic_delta_rms_train": 0.028282
+    },
+    {
+      "pair_id": "fitted/D14_H11",
+      "adapter_dir": "/work/adapters/phase4_registry/fitted/D14_H11",
+      "weights_sha256": "b333252f8d29d215e4f0ee5a0871d9a3f051b6280783eb5b73e77fa3948b55df",
+      "donor_table": "D14",
+      "donor_slot": 1,
+      "recipient_layer_0based": 11,
+      "distillation_used": false,
+      "shared_subspace": false,
+      "projection_dimensions": {
+        "w_key": [
+          4,
+          3072,
+          6144
+        ],
+        "w_value": [
+          3072,
+          6144
+        ],
+        "w_kv_packed_fp16": [
+          15360,
+          6144
+        ],
+        "w_gate_fp32": [
+          4,
+          3072
+        ]
+      },
+      "calibration_sample_count": 18227,
+      "held_out_sample_count": 3175,
+      "held_out_unseen_sample_count": 2453,
+      "best_gate_epoch": 5,
+      "projection_r2_pure_block_du": 0.285577,
+      "lexical_retrieval_emb": {
+        "top1": 0.981,
+        "top5": 0.998
+      },
+      "lexical_retrieval_out": {
+        "top1": 0.9976,
+        "top5": 1.0
+      },
+      "cosine_similarity_unseen_value_vs_block_du": 0.052097,
+      "cosine_similarity_pre_vs_post_residual": 1.0,
+      "gate_pass_rate_val_true": 0.172598,
+      "gate_pass_rate_val_shuffled_splitmix64": {
+        "42": 0.00378,
+        "43": 0.000945,
+        "44": 0.005669
+      },
+      "raw_gate_distribution_val": {
+        "mean": 0.031651,
+        "std": 0.038634,
+        "p50": 0.024121,
+        "p90": 0.05141,
+        "p99": 0.135955,
+        "max": 0.902951
+      },
+      "effective_gate_distribution_val": {
+        "mean": 0.000769,
+        "p90": 0.000117,
+        "p99": 0.018703,
+        "max": 0.288163
+      },
+      "stream_mask": [
+        0.277085,
+        0.429778,
+        0.270025,
+        0.023111
+      ],
+      "stream_wise_gate_pass_rate_val": [
+        0.073701,
+        0.104252,
+        0.115276,
+        0.129449
+      ],
+      "per_stream_pre_residual_rms_val": [
+        0.129718,
+        0.657258,
+        0.077717,
+        0.09776
+      ],
+      "per_stream_delta_rms_val": [
+        5.8e-05,
+        0.000205,
+        0.000114,
+        3.4e-05
+      ],
+      "pre_injection_residual_rms_val": 0.340739,
+      "injection_delta_rms_all_val": 0.000122,
+      "injection_delta_rms_active_val": 0.000294,
+      "post_injection_residual_rms_val": 0.340739,
+      "delta_to_residual_rms_ratio_all_val": 0.000358,
+      "delta_to_residual_rms_ratio_active_val": 0.000863,
+      "alpha_primary_fixed": 0.0236,
+      "alpha_native_rms_matched_train": 1.2653,
+      "native_dynamic_delta_rms_train": 0.051293
+    },
+    {
+      "pair_id": "fitted/D14_H21",
+      "adapter_dir": "/work/adapters/phase4_registry/fitted/D14_H21",
+      "weights_sha256": "93b8b108c745dd18699c850522d91394ece79e584a1758b1aa0c0584c644a032",
+      "donor_table": "D14",
+      "donor_slot": 1,
+      "recipient_layer_0based": 21,
+      "distillation_used": false,
+      "shared_subspace": false,
+      "projection_dimensions": {
+        "w_key": [
+          4,
+          3072,
+          6144
+        ],
+        "w_value": [
+          3072,
+          6144
+        ],
+        "w_kv_packed_fp16": [
+          15360,
+          6144
+        ],
+        "w_gate_fp32": [
+          4,
+          3072
+        ]
+      },
+      "calibration_sample_count": 18227,
+      "held_out_sample_count": 3175,
+      "held_out_unseen_sample_count": 2453,
+      "best_gate_epoch": 5,
+      "projection_r2_pure_block_du": 0.172399,
+      "lexical_retrieval_emb": {
+        "top1": 0.9814,
+        "top5": 0.999
+      },
+      "lexical_retrieval_out": {
+        "top1": 0.9966,
+        "top5": 1.0
+      },
+      "cosine_similarity_unseen_value_vs_block_du": 0.021514,
+      "cosine_similarity_pre_vs_post_residual": 1.0,
+      "gate_pass_rate_val_true": 0.187717,
+      "gate_pass_rate_val_shuffled_splitmix64": {
+        "42": 0.007559,
+        "43": 0.003465,
+        "44": 0.008189
+      },
+      "raw_gate_distribution_val": {
+        "mean": 0.033264,
+        "std": 0.048842,
+        "p50": 0.025849,
+        "p90": 0.048384,
+        "p99": 0.137845,
+        "max": 0.958222
+      },
+      "effective_gate_distribution_val": {
+        "mean": 0.001864,
+        "p90": 0.0,
+        "p99": 0.035568,
+        "max": 0.611696
+      },
+      "stream_mask": [
+        0.28699,
+        0.673509,
+        0.032356,
+        0.007145
+      ],
+      "stream_wise_gate_pass_rate_val": [
+        0.039055,
+        0.139528,
+        0.07874,
+        0.111811
+      ],
+      "per_stream_pre_residual_rms_val": [
+        1.674116,
+        0.96201,
+        0.29179,
+        0.153829
+      ],
+      "per_stream_delta_rms_val": [
+        0.000264,
+        0.00101,
+        2.3e-05,
+        7e-06
+      ],
+      "pre_injection_residual_rms_val": 0.979405,
+      "injection_delta_rms_all_val": 0.000522,
+      "injection_delta_rms_active_val": 0.001206,
+      "post_injection_residual_rms_val": 0.979405,
+      "delta_to_residual_rms_ratio_all_val": 0.000533,
+      "delta_to_residual_rms_ratio_active_val": 0.001231,
+      "alpha_primary_fixed": 0.0236,
+      "alpha_native_rms_matched_train": 0.8752,
+      "native_dynamic_delta_rms_train": 0.085175
+    },
+    {
+      "pair_id": "fitted/D14_H31",
+      "adapter_dir": "/work/adapters/phase4_registry/fitted/D14_H31",
+      "weights_sha256": "10753f9b54e109eadda49ef6c150b4480ec4d5d5ffb1aa019973201e72bbd1b3",
+      "donor_table": "D14",
+      "donor_slot": 1,
+      "recipient_layer_0based": 31,
+      "distillation_used": false,
+      "shared_subspace": false,
+      "projection_dimensions": {
+        "w_key": [
+          4,
+          3072,
+          6144
+        ],
+        "w_value": [
+          3072,
+          6144
+        ],
+        "w_kv_packed_fp16": [
+          15360,
+          6144
+        ],
+        "w_gate_fp32": [
+          4,
+          3072
+        ]
+      },
+      "calibration_sample_count": 18227,
+      "held_out_sample_count": 3175,
+      "held_out_unseen_sample_count": 2453,
+      "best_gate_epoch": 15,
+      "projection_r2_pure_block_du": 0.195866,
+      "lexical_retrieval_emb": {
+        "top1": 0.9805,
+        "top5": 0.999
+      },
+      "lexical_retrieval_out": {
+        "top1": 0.9966,
+        "top5": 0.9995
+      },
+      "cosine_similarity_unseen_value_vs_block_du": 0.03486,
+      "cosine_similarity_pre_vs_post_residual": 1.0,
+      "gate_pass_rate_val_true": 0.065512,
+      "gate_pass_rate_val_shuffled_splitmix64": {
+        "42": 0.00126,
+        "43": 0.002205,
+        "44": 0.001575
+      },
+      "raw_gate_distribution_val": {
+        "mean": 0.023887,
+        "std": 0.039519,
+        "p50": 0.019171,
+        "p90": 0.03471,
+        "p99": 0.076412,
+        "max": 0.934025
+      },
+      "effective_gate_distribution_val": {
+        "mean": 0.000613,
+        "p90": 0.0,
+        "p99": 0.006378,
+        "max": 0.247914
+      },
+      "stream_mask": [
+        0.286421,
+        0.153351,
+        0.280438,
+        0.27979
+      ],
+      "stream_wise_gate_pass_rate_val": [
+        0.018583,
+        0.037165,
+        0.026142,
+        0.034646
+      ],
+      "per_stream_pre_residual_rms_val": [
+        11.559362,
+        3.662058,
+        1.30924,
+        1.715442
+      ],
+      "per_stream_delta_rms_val": [
+        0.000214,
+        0.000135,
+        0.00026,
+        0.000247
+      ],
+      "pre_injection_residual_rms_val": 6.158051,
+      "injection_delta_rms_all_val": 0.000219,
+      "injection_delta_rms_active_val": 0.000857,
+      "post_injection_residual_rms_val": 6.158051,
+      "delta_to_residual_rms_ratio_all_val": 3.6e-05,
+      "delta_to_residual_rms_ratio_active_val": 0.000139,
+      "alpha_primary_fixed": 0.0236,
+      "alpha_native_rms_matched_train": 4.0,
+      "native_dynamic_delta_rms_train": 0.314552
+    },
+    {
+      "pair_id": "fitted/D14_H14",
+      "adapter_dir": "/work/adapters/phase4_registry/fitted/D14_H14",
+      "weights_sha256": "b4c499b1c836c8baca168af05c0b015330f271ce34a60e6ee0628a3f962bd4c7",
+      "donor_table": "D14",
+      "donor_slot": 1,
+      "recipient_layer_0based": 14,
+      "distillation_used": false,
+      "shared_subspace": false,
+      "projection_dimensions": {
+        "w_key": [
+          4,
+          3072,
+          6144
+        ],
+        "w_value": [
+          3072,
+          6144
+        ],
+        "w_kv_packed_fp16": [
+          15360,
+          6144
+        ],
+        "w_gate_fp32": [
+          4,
+          3072
+        ]
+      },
+      "calibration_sample_count": 18227,
+      "held_out_sample_count": 3175,
+      "held_out_unseen_sample_count": 2453,
+      "best_gate_epoch": 5,
+      "projection_r2_pure_block_du": 0.25627,
+      "lexical_retrieval_emb": {
+        "top1": 0.9795,
+        "top5": 0.998
+      },
+      "lexical_retrieval_out": {
+        "top1": 0.9966,
+        "top5": 1.0
+      },
+      "cosine_similarity_unseen_value_vs_block_du": 0.039933,
+      "cosine_similarity_pre_vs_post_residual": 1.0,
+      "gate_pass_rate_val_true": 0.167244,
+      "gate_pass_rate_val_shuffled_splitmix64": {
+        "42": 0.00252,
+        "43": 0.005354,
+        "44": 0.013858
+      },
+      "raw_gate_distribution_val": {
+        "mean": 0.030458,
+        "std": 0.03545,
+        "p50": 0.024182,
+        "p90": 0.047083,
+        "p99": 0.114794,
+        "max": 0.896505
+      },
+      "effective_gate_distribution_val": {
+        "mean": 0.000574,
+        "p90": 0.0,
+        "p99": 0.01001,
+        "max": 0.273703
+      },
+      "stream_mask": [
+        0.398061,
+        0.240533,
+        0.336249,
+        0.025157
+      ],
+      "stream_wise_gate_pass_rate_val": [
+        0.064252,
+        0.070236,
+        0.070236,
+        0.138583
+      ],
+      "per_stream_pre_residual_rms_val": [
+        0.245427,
+        0.722039,
+        0.165546,
+        0.107391
+      ],
+      "per_stream_delta_rms_val": [
+        9.2e-05,
+        0.000183,
+        0.000263,
+        2.5e-05
+      ],
+      "pre_injection_residual_rms_val": 0.393863,
+      "injection_delta_rms_all_val": 0.000167,
+      "injection_delta_rms_active_val": 0.000409,
+      "post_injection_residual_rms_val": 0.393864,
+      "delta_to_residual_rms_ratio_all_val": 0.000424,
+      "delta_to_residual_rms_ratio_active_val": 0.001037,
+      "alpha_primary_fixed": 0.0236,
+      "alpha_native_rms_matched_train": 0.0236,
+      "native_dynamic_delta_rms_train": null
+    },
+    {
+      "pair_id": "fitted/D14_H1",
+      "adapter_dir": "/work/adapters/phase4_registry/fitted/D14_H1",
+      "weights_sha256": "98b662e542395a93dbd0f007d49e5c2e3d8fd0717b7115b27b5d5ada577216ca",
+      "donor_table": "D14",
+      "donor_slot": 1,
+      "recipient_layer_0based": 1,
+      "distillation_used": false,
+      "shared_subspace": false,
+      "projection_dimensions": {
+        "w_key": [
+          4,
+          3072,
+          6144
+        ],
+        "w_value": [
+          3072,
+          6144
+        ],
+        "w_kv_packed_fp16": [
+          15360,
+          6144
+        ],
+        "w_gate_fp32": [
+          4,
+          3072
+        ]
+      },
+      "calibration_sample_count": 18227,
+      "held_out_sample_count": 3175,
+      "held_out_unseen_sample_count": 2453,
+      "best_gate_epoch": 30,
+      "projection_r2_pure_block_du": 0.657653,
+      "lexical_retrieval_emb": {
+        "top1": 0.98,
+        "top5": 0.999
+      },
+      "lexical_retrieval_out": {
+        "top1": 0.9966,
+        "top5": 0.9995
+      },
+      "cosine_similarity_unseen_value_vs_block_du": 0.103676,
+      "cosine_similarity_pre_vs_post_residual": 0.999993,
+      "gate_pass_rate_val_true": 0.210394,
+      "gate_pass_rate_val_shuffled_splitmix64": {
+        "42": 0.002205,
+        "43": 0.00252,
+        "44": 0.003465
+      },
+      "raw_gate_distribution_val": {
+        "mean": 0.029461,
+        "std": 0.04674,
+        "p50": 0.019103,
+        "p90": 0.052175,
+        "p99": 0.183432,
+        "max": 0.861774
+      },
+      "effective_gate_distribution_val": {
+        "mean": 0.000731,
+        "p90": 0.000264,
+        "p99": 0.016747,
+        "max": 0.097064
+      },
+      "stream_mask": [
+        0.059153,
+        0.320875,
+        0.532092,
+        0.08788
+      ],
+      "stream_wise_gate_pass_rate_val": [
+        0.07937,
+        0.087874,
+        0.067717,
+        0.205669
+      ],
+      "per_stream_pre_residual_rms_val": [
+        0.043597,
+        0.055435,
+        0.043724,
+        0.069709
+      ],
+      "per_stream_delta_rms_val": [
+        7e-06,
+        4.8e-05,
+        0.000108,
+        0.000171
+      ],
+      "pre_injection_residual_rms_val": 0.054187,
+      "injection_delta_rms_all_val": 0.000104,
+      "injection_delta_rms_active_val": 0.000226,
+      "post_injection_residual_rms_val": 0.054187,
+      "delta_to_residual_rms_ratio_all_val": 0.001916,
+      "delta_to_residual_rms_ratio_active_val": 0.004178,
+      "alpha_primary_fixed": 0.0236,
+      "alpha_native_rms_matched_train": 0.2076,
+      "native_dynamic_delta_rms_train": 0.028282
+    },
+    {
+      "pair_id": "fitted/D1_H11",
+      "adapter_dir": "/work/adapters/phase4_registry/fitted/D1_H11",
+      "weights_sha256": "4975e562dd529ddf1134f4016c9fb3b6d7e327900e02e5a32be1e5f11e863173",
+      "donor_table": "D1",
+      "donor_slot": 0,
+      "recipient_layer_0based": 11,
+      "distillation_used": false,
+      "shared_subspace": false,
+      "projection_dimensions": {
+        "w_key": [
+          4,
+          3072,
+          6144
+        ],
+        "w_value": [
+          3072,
+          6144
+        ],
+        "w_kv_packed_fp16": [
+          15360,
+          6144
+        ],
+        "w_gate_fp32": [
+          4,
+          3072
+        ]
+      },
+      "calibration_sample_count": 18227,
+      "held_out_sample_count": 3175,
+      "held_out_unseen_sample_count": 2453,
+      "best_gate_epoch": 30,
+      "projection_r2_pure_block_du": 0.357296,
+      "lexical_retrieval_emb": {
+        "top1": 0.9683,
+        "top5": 0.9951
+      },
+      "lexical_retrieval_out": {
+        "top1": 0.998,
+        "top5": 1.0
+      },
+      "cosine_similarity_unseen_value_vs_block_du": 0.090703,
+      "cosine_similarity_pre_vs_post_residual": 0.999999,
+      "gate_pass_rate_val_true": 0.214488,
+      "gate_pass_rate_val_shuffled_splitmix64": {
+        "42": 0.00063,
+        "43": 0.00189,
+        "44": 0.0
+      },
+      "raw_gate_distribution_val": {
+        "mean": 0.027876,
+        "std": 0.034714,
+        "p50": 0.019951,
+        "p90": 0.047978,
+        "p99": 0.150535,
+        "max": 0.802854
+      },
+      "effective_gate_distribution_val": {
+        "mean": 0.00161,
+        "p90": 0.0,
+        "p99": 0.039507,
+        "max": 0.32356
+      },
+      "stream_mask": [
+        0.277085,
+        0.429778,
+        0.270025,
+        0.023111
+      ],
+      "stream_wise_gate_pass_rate_val": [
+        0.082835,
+        0.204409,
+        0.04126,
+        0.034646
+      ],
+      "per_stream_pre_residual_rms_val": [
+        0.129718,
+        0.657258,
+        0.077717,
+        0.09776
+      ],
+      "per_stream_delta_rms_val": [
+        0.0001,
+        0.000565,
+        3.6e-05,
+        1e-06
+      ],
+      "pre_injection_residual_rms_val": 0.340739,
+      "injection_delta_rms_all_val": 0.000287,
+      "injection_delta_rms_active_val": 0.00062,
+      "post_injection_residual_rms_val": 0.340741,
+      "delta_to_residual_rms_ratio_all_val": 0.000843,
+      "delta_to_residual_rms_ratio_active_val": 0.001821,
+      "alpha_primary_fixed": 0.0236,
+      "alpha_native_rms_matched_train": 0.3597,
+      "native_dynamic_delta_rms_train": 0.051293
+    },
+    {
+      "pair_id": "fitted/D1_H21",
+      "adapter_dir": "/work/adapters/phase4_registry/fitted/D1_H21",
+      "weights_sha256": "a7e5424e4debb210e9302fe428e40d2b990dbf6e41124189e524c20685ee68d2",
+      "donor_table": "D1",
+      "donor_slot": 0,
+      "recipient_layer_0based": 21,
+      "distillation_used": false,
+      "shared_subspace": false,
+      "projection_dimensions": {
+        "w_key": [
+          4,
+          3072,
+          6144
+        ],
+        "w_value": [
+          3072,
+          6144
+        ],
+        "w_kv_packed_fp16": [
+          15360,
+          6144
+        ],
+        "w_gate_fp32": [
+          4,
+          3072
+        ]
+      },
+      "calibration_sample_count": 18227,
+      "held_out_sample_count": 3175,
+      "held_out_unseen_sample_count": 2453,
+      "best_gate_epoch": 40,
+      "projection_r2_pure_block_du": 0.215464,
+      "lexical_retrieval_emb": {
+        "top1": 0.9678,
+        "top5": 0.9961
+      },
+      "lexical_retrieval_out": {
+        "top1": 0.9976,
+        "top5": 1.0
+      },
+      "cosine_similarity_unseen_value_vs_block_du": 0.076526,
+      "cosine_similarity_pre_vs_post_residual": 1.0,
+      "gate_pass_rate_val_true": 0.132283,
+      "gate_pass_rate_val_shuffled_splitmix64": {
+        "42": 0.000315,
+        "43": 0.00063,
+        "44": 0.000315
+      },
+      "raw_gate_distribution_val": {
+        "mean": 0.020977,
+        "std": 0.024851,
+        "p50": 0.015769,
+        "p90": 0.034024,
+        "p99": 0.103542,
+        "max": 0.747306
+      },
+      "effective_gate_distribution_val": {
+        "mean": 0.001153,
+        "p90": 0.0,
+        "p99": 0.031835,
+        "max": 0.469642
+      },
+      "stream_mask": [
+        0.28699,
+        0.673509,
+        0.032356,
+        0.007145
+      ],
+      "stream_wise_gate_pass_rate_val": [
+        0.026142,
+        0.129134,
+        0.006614,
+        0.003465
+      ],
+      "per_stream_pre_residual_rms_val": [
+        1.674116,
+        0.96201,
+        0.29179,
+        0.153829
+      ],
+      "per_stream_delta_rms_val": [
+        0.000135,
+        0.000541,
+        1e-06,
+        0.0
+      ],
+      "pre_injection_residual_rms_val": 0.979405,
+      "injection_delta_rms_all_val": 0.000279,
+      "injection_delta_rms_active_val": 0.000767,
+      "post_injection_residual_rms_val": 0.979404,
+      "delta_to_residual_rms_ratio_all_val": 0.000285,
+      "delta_to_residual_rms_ratio_active_val": 0.000783,
+      "alpha_primary_fixed": 0.0236,
+      "alpha_native_rms_matched_train": 0.6609,
+      "native_dynamic_delta_rms_train": 0.085175
+    },
+    {
+      "pair_id": "fitted/D1_H31",
+      "adapter_dir": "/work/adapters/phase4_registry/fitted/D1_H31",
+      "weights_sha256": "658b27ade446894e331d4969bdd13caf9b035e6da50c992ece41ee1385609184",
+      "donor_table": "D1",
+      "donor_slot": 0,
+      "recipient_layer_0based": 31,
+      "distillation_used": false,
+      "shared_subspace": false,
+      "projection_dimensions": {
+        "w_key": [
+          4,
+          3072,
+          6144
+        ],
+        "w_value": [
+          3072,
+          6144
+        ],
+        "w_kv_packed_fp16": [
+          15360,
+          6144
+        ],
+        "w_gate_fp32": [
+          4,
+          3072
+        ]
+      },
+      "calibration_sample_count": 18227,
+      "held_out_sample_count": 3175,
+      "held_out_unseen_sample_count": 2453,
+      "best_gate_epoch": 40,
+      "projection_r2_pure_block_du": 0.197104,
+      "lexical_retrieval_emb": {
+        "top1": 0.9678,
+        "top5": 0.9956
+      },
+      "lexical_retrieval_out": {
+        "top1": 0.9976,
+        "top5": 1.0
+      },
+      "cosine_similarity_unseen_value_vs_block_du": 0.113213,
+      "cosine_similarity_pre_vs_post_residual": 1.0,
+      "gate_pass_rate_val_true": 0.104252,
+      "gate_pass_rate_val_shuffled_splitmix64": {
+        "42": 0.00063,
+        "43": 0.000315,
+        "44": 0.000315
+      },
+      "raw_gate_distribution_val": {
+        "mean": 0.020265,
+        "std": 0.023439,
+        "p50": 0.015716,
+        "p90": 0.032391,
+        "p99": 0.087611,
+        "max": 0.891058
+      },
+      "effective_gate_distribution_val": {
+        "mean": 0.00029,
+        "p90": 0.0,
+        "p99": 0.006116,
+        "max": 0.176176
+      },
+      "stream_mask": [
+        0.286421,
+        0.153351,
+        0.280438,
+        0.27979
+      ],
+      "stream_wise_gate_pass_rate_val": [
+        0.020787,
+        0.099213,
+        0.005039,
+        0.003465
+      ],
+      "per_stream_pre_residual_rms_val": [
+        11.559362,
+        3.662058,
+        1.30924,
+        1.715442
+      ],
+      "per_stream_delta_rms_val": [
+        0.000127,
+        0.000118,
+        5e-06,
+        3e-06
+      ],
+      "pre_injection_residual_rms_val": 6.158051,
+      "injection_delta_rms_all_val": 8.7e-05,
+      "injection_delta_rms_active_val": 0.000269,
+      "post_injection_residual_rms_val": 6.158051,
+      "delta_to_residual_rms_ratio_all_val": 1.4e-05,
+      "delta_to_residual_rms_ratio_active_val": 4.4e-05,
+      "alpha_primary_fixed": 0.0236,
+      "alpha_native_rms_matched_train": 4.0,
+      "native_dynamic_delta_rms_train": 0.314552
+    },
+    {
+      "pair_id": "distilled/D1_H1",
+      "adapter_dir": "/work/adapters/phase4_registry/distilled/D1_H1",
+      "weights_sha256": "d8c5cacf3a6bb1d4b4bb7bcacbff52df90a1bc1b42e16ec5c1a9ebecfc810007",
+      "donor_table": "D1",
+      "donor_slot": 0,
+      "recipient_layer_0based": 1,
+      "distillation_used": true,
+      "shared_subspace": false,
+      "projection_dimensions": {
+        "w_key": [
+          4,
+          3072,
+          6144
+        ],
+        "w_value": [
+          3072,
+          6144
+        ],
+        "w_kv_packed_fp16": [
+          15360,
+          6144
+        ],
+        "w_gate_fp32": [
+          4,
+          3072
+        ]
+      },
+      "calibration_sample_count": 18227,
+      "held_out_sample_count": 3175,
+      "held_out_unseen_sample_count": 2453,
+      "best_gate_epoch": 45,
+      "projection_r2_pure_block_du": 0.734556,
+      "lexical_retrieval_emb": {
+        "top1": 0.9155,
+        "top5": 0.9873
+      },
+      "lexical_retrieval_out": {
+        "top1": 0.9971,
+        "top5": 1.0
+      },
+      "cosine_similarity_unseen_value_vs_block_du": 0.080096,
+      "cosine_similarity_pre_vs_post_residual": 0.999962,
+      "gate_pass_rate_val_true": 0.202205,
+      "gate_pass_rate_val_shuffled_splitmix64": {
+        "42": 0.000945,
+        "43": 0.000315,
+        "44": 0.000945
+      },
+      "raw_gate_distribution_val": {
+        "mean": 0.028582,
+        "std": 0.042248,
+        "p50": 0.018962,
+        "p90": 0.049561,
+        "p99": 0.188161,
+        "max": 0.82404
+      },
+      "effective_gate_distribution_val": {
+        "mean": 0.001537,
+        "p90": 0.0,
+        "p99": 0.038998,
+        "max": 0.24837
+      },
+      "stream_mask": [
+        0.059153,
+        0.320875,
+        0.532092,
+        0.08788
+      ],
+      "stream_wise_gate_pass_rate_val": [
+        0.11748,
+        0.200315,
+        0.044094,
+        0.032756
+      ],
+      "per_stream_pre_residual_rms_val": [
+        0.043597,
+        0.055435,
+        0.043724,
+        0.069709
+      ],
+      "per_stream_delta_rms_val": [
+        3e-05,
+        0.000529,
+        8.4e-05,
+        5e-06
+      ],
+      "pre_injection_residual_rms_val": 0.054187,
+      "injection_delta_rms_all_val": 0.000268,
+      "injection_delta_rms_active_val": 0.000597,
+      "post_injection_residual_rms_val": 0.054187,
+      "delta_to_residual_rms_ratio_all_val": 0.004951,
+      "delta_to_residual_rms_ratio_active_val": 0.011011,
+      "alpha_primary_fixed": 0.0236,
+      "alpha_native_rms_matched_train": 0.0967,
+      "native_dynamic_delta_rms_train": 0.028282
+    },
+    {
+      "pair_id": "distilled/D14_H11",
+      "adapter_dir": "/work/adapters/phase4_registry/distilled/D14_H11",
+      "weights_sha256": "8c98e6ba362fce6ef1b480d6d3d3a67d05a2ad289ce06b9537b413d60c300d17",
+      "donor_table": "D14",
+      "donor_slot": 1,
+      "recipient_layer_0based": 11,
+      "distillation_used": true,
+      "shared_subspace": false,
+      "projection_dimensions": {
+        "w_key": [
+          4,
+          3072,
+          6144
+        ],
+        "w_value": [
+          3072,
+          6144
+        ],
+        "w_kv_packed_fp16": [
+          15360,
+          6144
+        ],
+        "w_gate_fp32": [
+          4,
+          3072
+        ]
+      },
+      "calibration_sample_count": 18227,
+      "held_out_sample_count": 3175,
+      "held_out_unseen_sample_count": 2453,
+      "best_gate_epoch": 5,
+      "projection_r2_pure_block_du": 0.301419,
+      "lexical_retrieval_emb": {
+        "top1": 0.9512,
+        "top5": 0.9922
+      },
+      "lexical_retrieval_out": {
+        "top1": 0.9956,
+        "top5": 0.998
+      },
+      "cosine_similarity_unseen_value_vs_block_du": 0.111803,
+      "cosine_similarity_pre_vs_post_residual": 1.0,
+      "gate_pass_rate_val_true": 0.172598,
+      "gate_pass_rate_val_shuffled_splitmix64": {
+        "42": 0.00378,
+        "43": 0.000945,
+        "44": 0.005669
+      },
+      "raw_gate_distribution_val": {
+        "mean": 0.031651,
+        "std": 0.038634,
+        "p50": 0.024121,
+        "p90": 0.05141,
+        "p99": 0.135955,
+        "max": 0.902951
+      },
+      "effective_gate_distribution_val": {
+        "mean": 0.000769,
+        "p90": 0.000117,
+        "p99": 0.018703,
+        "max": 0.288163
+      },
+      "stream_mask": [
+        0.277085,
+        0.429778,
+        0.270025,
+        0.023111
+      ],
+      "stream_wise_gate_pass_rate_val": [
+        0.073701,
+        0.104252,
+        0.115276,
+        0.129449
+      ],
+      "per_stream_pre_residual_rms_val": [
+        0.129718,
+        0.657258,
+        0.077717,
+        0.09776
+      ],
+      "per_stream_delta_rms_val": [
+        5.8e-05,
+        0.000205,
+        0.000114,
+        3.4e-05
+      ],
+      "pre_injection_residual_rms_val": 0.340739,
+      "injection_delta_rms_all_val": 0.000122,
+      "injection_delta_rms_active_val": 0.000294,
+      "post_injection_residual_rms_val": 0.34074,
+      "delta_to_residual_rms_ratio_all_val": 0.000358,
+      "delta_to_residual_rms_ratio_active_val": 0.000863,
+      "alpha_primary_fixed": 0.0236,
+      "alpha_native_rms_matched_train": 1.2653,
+      "native_dynamic_delta_rms_train": 0.051293
+    },
+    {
+      "pair_id": "distilled/D14_H21",
+      "adapter_dir": "/work/adapters/phase4_registry/distilled/D14_H21",
+      "weights_sha256": "02727012f3668463eb4a3507c0a5ce6da8a382b4db48e0dec23051dbec931995",
+      "donor_table": "D14",
+      "donor_slot": 1,
+      "recipient_layer_0based": 21,
+      "distillation_used": true,
+      "shared_subspace": false,
+      "projection_dimensions": {
+        "w_key": [
+          4,
+          3072,
+          6144
+        ],
+        "w_value": [
+          3072,
+          6144
+        ],
+        "w_kv_packed_fp16": [
+          15360,
+          6144
+        ],
+        "w_gate_fp32": [
+          4,
+          3072
+        ]
+      },
+      "calibration_sample_count": 18227,
+      "held_out_sample_count": 3175,
+      "held_out_unseen_sample_count": 2453,
+      "best_gate_epoch": 5,
+      "projection_r2_pure_block_du": 0.189152,
+      "lexical_retrieval_emb": {
+        "top1": 0.957,
+        "top5": 0.9951
+      },
+      "lexical_retrieval_out": {
+        "top1": 0.9956,
+        "top5": 0.999
+      },
+      "cosine_similarity_unseen_value_vs_block_du": -0.000426,
+      "cosine_similarity_pre_vs_post_residual": 1.0,
+      "gate_pass_rate_val_true": 0.187717,
+      "gate_pass_rate_val_shuffled_splitmix64": {
+        "42": 0.007559,
+        "43": 0.003465,
+        "44": 0.008189
+      },
+      "raw_gate_distribution_val": {
+        "mean": 0.033264,
+        "std": 0.048842,
+        "p50": 0.025849,
+        "p90": 0.048384,
+        "p99": 0.137845,
+        "max": 0.958222
+      },
+      "effective_gate_distribution_val": {
+        "mean": 0.001864,
+        "p90": 0.0,
+        "p99": 0.035568,
+        "max": 0.611696
+      },
+      "stream_mask": [
+        0.28699,
+        0.673509,
+        0.032356,
+        0.007145
+      ],
+      "stream_wise_gate_pass_rate_val": [
+        0.039055,
+        0.139528,
+        0.07874,
+        0.111811
+      ],
+      "per_stream_pre_residual_rms_val": [
+        1.674116,
+        0.96201,
+        0.29179,
+        0.153829
+      ],
+      "per_stream_delta_rms_val": [
+        0.000264,
+        0.00101,
+        2.3e-05,
+        7e-06
+      ],
+      "pre_injection_residual_rms_val": 0.979405,
+      "injection_delta_rms_all_val": 0.000522,
+      "injection_delta_rms_active_val": 0.001206,
+      "post_injection_residual_rms_val": 0.979405,
+      "delta_to_residual_rms_ratio_all_val": 0.000533,
+      "delta_to_residual_rms_ratio_active_val": 0.001231,
+      "alpha_primary_fixed": 0.0236,
+      "alpha_native_rms_matched_train": 0.8752,
+      "native_dynamic_delta_rms_train": 0.085175
+    },
+    {
+      "pair_id": "distilled/D14_H31",
+      "adapter_dir": "/work/adapters/phase4_registry/distilled/D14_H31",
+      "weights_sha256": "16018a45389fcaab07385015fd02ec10faf7251d4896165a11b83ebc54a75cd1",
+      "donor_table": "D14",
+      "donor_slot": 1,
+      "recipient_layer_0based": 31,
+      "distillation_used": true,
+      "shared_subspace": false,
+      "projection_dimensions": {
+        "w_key": [
+          4,
+          3072,
+          6144
+        ],
+        "w_value": [
+          3072,
+          6144
+        ],
+        "w_kv_packed_fp16": [
+          15360,
+          6144
+        ],
+        "w_gate_fp32": [
+          4,
+          3072
+        ]
+      },
+      "calibration_sample_count": 18227,
+      "held_out_sample_count": 3175,
+      "held_out_unseen_sample_count": 2453,
+      "best_gate_epoch": 15,
+      "projection_r2_pure_block_du": 0.217554,
+      "lexical_retrieval_emb": {
+        "top1": 0.9541,
+        "top5": 0.9937
+      },
+      "lexical_retrieval_out": {
+        "top1": 0.9956,
+        "top5": 0.998
+      },
+      "cosine_similarity_unseen_value_vs_block_du": 0.089207,
+      "cosine_similarity_pre_vs_post_residual": 1.0,
+      "gate_pass_rate_val_true": 0.065512,
+      "gate_pass_rate_val_shuffled_splitmix64": {
+        "42": 0.00126,
+        "43": 0.002205,
+        "44": 0.001575
+      },
+      "raw_gate_distribution_val": {
+        "mean": 0.023887,
+        "std": 0.039519,
+        "p50": 0.019171,
+        "p90": 0.03471,
+        "p99": 0.076412,
+        "max": 0.934025
+      },
+      "effective_gate_distribution_val": {
+        "mean": 0.000613,
+        "p90": 0.0,
+        "p99": 0.006378,
+        "max": 0.247914
+      },
+      "stream_mask": [
+        0.286421,
+        0.153351,
+        0.280438,
+        0.27979
+      ],
+      "stream_wise_gate_pass_rate_val": [
+        0.018583,
+        0.037165,
+        0.026142,
+        0.034646
+      ],
+      "per_stream_pre_residual_rms_val": [
+        11.559362,
+        3.662058,
+        1.30924,
+        1.715442
+      ],
+      "per_stream_delta_rms_val": [
+        0.000214,
+        0.000135,
+        0.00026,
+        0.000247
+      ],
+      "pre_injection_residual_rms_val": 6.158051,
+      "injection_delta_rms_all_val": 0.000219,
+      "injection_delta_rms_active_val": 0.000857,
+      "post_injection_residual_rms_val": 6.158051,
+      "delta_to_residual_rms_ratio_all_val": 3.6e-05,
+      "delta_to_residual_rms_ratio_active_val": 0.000139,
+      "alpha_primary_fixed": 0.0236,
+      "alpha_native_rms_matched_train": 4.0,
+      "native_dynamic_delta_rms_train": 0.314552
+    }
+  ]
+}

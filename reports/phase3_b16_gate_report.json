@@ -1,0 +1,17 @@
+{
+  "schema": "hy4-b16-determinism-gate/v1",
+  "batch_size": 16,
+  "n_items": 16,
+  "repeat_sha256_mismatches": 0,
+  "chunk_wall_sec": 432.032,
+  "aggregate_decode_tps": 76.137,
+  "projected_full_128_mode_min": 57.6,
+  "width1_concordance": {
+    "width1_anchor_available": true,
+    "n_compared": 16,
+    "width1_correct": 3,
+    "batch16_correct": 3,
+    "verdict_agreement_items": 14,
+    "exact_token_sha_agreement_items": 0
+  }
+}
